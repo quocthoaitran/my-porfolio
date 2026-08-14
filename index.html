@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tran Quoc Thoai — Fullstack JavaScript Engineer (Next.js / Nest.js)</title>
+
+<!-- SEO -->
+<meta name="description" content="Tran Quoc Thoai — Fullstack JavaScript Engineer in Da Nang, Vietnam. 6+ years building multi-tenant SaaS, micro-frontends and design systems with Next.js, Nest.js, React and TypeScript for teams in the UK, Malaysia, Australia and Hong Kong." />
+<meta name="keywords" content="Tran Quoc Thoai, Fullstack JavaScript Developer, Next.js developer, Nest.js, React, TypeScript, micro frontend, multi-tenant SaaS, Da Nang, Vietnam, freelance frontend engineer" />
+<meta name="author" content="Tran Quoc Thoai" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://thoaitran.dev/" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%230080FF'/><stop offset='0.5' stop-color='%23FF1493'/><stop offset='1' stop-color='%2300FFFF'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text x='50' y='68' font-family='sans-serif' font-size='52' font-weight='700' fill='white' text-anchor='middle'>T</text></svg>" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://thoaitran.dev/" />
+<meta property="og:title" content="Tran Quoc Thoai — Fullstack JavaScript Engineer" />
+<meta property="og:description" content="6+ years shipping multi-tenant SaaS, micro-frontends and booking platforms with Next.js, Nest.js and TypeScript. Available for fullstack product work." />
+<meta property="og:image" content="https://thoaitran.dev/og-cover.png" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="Tran Quoc Thoai" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Tran Quoc Thoai — Fullstack JavaScript Engineer" />
+<meta name="twitter:description" content="Next.js · Nest.js · React · TypeScript. Multi-tenant SaaS, micro-frontends, design systems." />
+<meta name="twitter:image" content="https://thoaitran.dev/og-cover.png" />
+<meta name="theme-color" content="#0a0b12" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          electric: '#0080FF',
+          magenta: '#FF1493',
+          cyanic: '#00FFFF',
+          amberic: '#FFB020',
+        },
+        borderRadius: { xl2: '0.75rem' },
+        fontFamily: {
+          sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Inter', 'sans-serif'],
+          mono: ['JetBrains Mono', 'SFMono-Regular', 'Menlo', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+/* ============================================================
+   AURORA UI — Design System Tokens
+   ============================================================ */
+:root{
+  --grad-a:#0080FF;      /* electric blue  */
+  --grad-b:#FF1493;      /* magenta        */
+  --grad-c:#00FFFF;      /* cyan           */
+  --grad-d:#FFB020;      /* complementary amber (blue-orange pair) */
+  --grad-e:#8B5CF6;      /* violet (purple-yellow pair)            */
+  --animation-duration:11s;
+  --blend-mode:screen;
+  --color-saturation:1.2;
+  --radius:0.75rem;
+  --shadow-card:0 2px 12px rgba(0,0,0,.06);
+  --maxw:1280px;
+
+  /* light theme surfaces */
+  --bg:#f4f6fb;
+  --bg-deep:#eaeefb;
+  --surface:rgba(255,255,255,.72);
+  --surface-solid:#ffffff;
+  --border:rgba(16,24,40,.10);
+  --text:#111420;
+  --muted:#4d546a;
+  --faint:#6b7183;
+  --aurora-opacity:.55;
+  --blend:multiply;
+}
+html.dark{
+  --bg:#080910;
+  --bg-deep:#0d0f1c;
+  --surface:rgba(255,255,255,.045);
+  --surface-solid:#101223;
+  --border:rgba(255,255,255,.10);
+  --text:#f2f4fb;
+  --muted:#b3b9cd;
+  --faint:#8c93aa;
+  --aurora-opacity:.85;
+  --blend:screen;
+  --shadow-card:0 2px 24px rgba(0,0,0,.45);
+}
+*{ -webkit-tap-highlight-color:transparent; }
+html{ scroll-padding-top:96px; }
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:background-color .4s ease, color .4s ease;
+}
+::selection{ background:rgba(255,20,147,.35); color:#fff; }
+
+/* ---------- Aurora field: flowing mesh gradient background ---------- */
+.aurora-field{
+  position:fixed; inset:-20%;
+  z-index:0; pointer-events:none;
+  filter:saturate(var(--color-saturation)) blur(30px);
+  opacity:var(--aurora-opacity);
+  transition:opacity .5s ease;
+}
+.aurora-blob{
+  position:absolute; border-radius:50%;
+  mix-blend-mode:var(--blend);
+  will-change:transform;
+}
+.blob-1{
+  width:58vw; height:58vw; top:-8%; left:-6%;
+  background:radial-gradient(circle at 30% 30%, var(--grad-a) 0%, rgba(0,128,255,0) 68%);
+  animation:drift-1 var(--animation-duration) ease-in-out infinite alternate;
+}
+.blob-2{
+  width:52vw; height:52vw; top:6%; right:-10%;
+  background:radial-gradient(circle at 60% 40%, var(--grad-b) 0%, rgba(255,20,147,0) 66%);
+  animation:drift-2 calc(var(--animation-duration) + 1s) ease-in-out infinite alternate;
+}
+.blob-3{
+  width:60vw; height:60vw; bottom:-16%; left:12%;
+  background:radial-gradient(circle at 40% 60%, var(--grad-c) 0%, rgba(0,255,255,0) 65%);
+  animation:drift-3 calc(var(--animation-duration) - 1s) ease-in-out infinite alternate;
+}
+.blob-4{
+  width:40vw; height:40vw; bottom:2%; right:4%;
+  background:radial-gradient(circle at 50% 50%, var(--grad-d) 0%, rgba(255,176,32,0) 62%);
+  animation:drift-2 calc(var(--animation-duration) + 1s) ease-in-out infinite alternate-reverse;
+}
+.blob-5{
+  width:46vw; height:46vw; top:36%; left:34%;
+  background:conic-gradient(from 0deg, var(--grad-e), var(--grad-a), var(--grad-c), var(--grad-b), var(--grad-e));
+  opacity:.35;
+  animation:spin-slow calc(var(--animation-duration) * 3) linear infinite;
+}
+@keyframes drift-1{
+  0%{ transform:translate3d(0,0,0) scale(1); }
+  50%{ transform:translate3d(6vw,4vh,0) scale(1.12); }
+  100%{ transform:translate3d(-3vw,7vh,0) scale(1.04); }
+}
+@keyframes drift-2{
+  0%{ transform:translate3d(0,0,0) scale(1.05); }
+  50%{ transform:translate3d(-7vw,5vh,0) scale(.94); }
+  100%{ transform:translate3d(-2vw,-5vh,0) scale(1.1); }
+}
+@keyframes drift-3{
+  0%{ transform:translate3d(0,0,0) scale(.98); }
+  50%{ transform:translate3d(8vw,-6vh,0) scale(1.14); }
+  100%{ transform:translate3d(-5vw,-2vh,0) scale(1); }
+}
+@keyframes spin-slow{ to{ transform:rotate(360deg); } }
+
+/* ---------- Gradient text & animated strokes ---------- */
+.text-aurora{
+  background:linear-gradient(100deg, var(--grad-a), var(--grad-e), var(--grad-b), var(--grad-c), var(--grad-a));
+  background-size:300% 300%;
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent;
+  animation:gradient-pan var(--animation-duration) ease-in-out infinite;
+  filter:saturate(var(--color-saturation));
+}
+.text-aurora-warm{
+  background:linear-gradient(100deg, var(--grad-d), var(--grad-b), var(--grad-e), var(--grad-d));
+  background-size:280% 280%;
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent;
+  animation:gradient-pan calc(var(--animation-duration) - 2s) ease-in-out infinite;
+}
+@keyframes gradient-pan{
+  0%{ background-position:0% 50%; }
+  50%{ background-position:100% 50%; }
+  100%{ background-position:0% 50%; }
+}
+
+/* ---------- Glass surfaces ---------- */
+.glass{
+  background:var(--surface);
+  backdrop-filter:blur(20px) saturate(1.6);
+  -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-card);
+}
+.glass-nav{
+  background:color-mix(in srgb, var(--bg) 62%, transparent);
+  backdrop-filter:blur(24px) saturate(1.7);
+  -webkit-backdrop-filter:blur(24px) saturate(1.7);
+  border-bottom:1px solid var(--border);
+}
+/* iridescent hairline that traces card edges */
+.iris-edge{ position:relative; isolation:isolate; }
+.iris-edge::before{
+  content:''; position:absolute; inset:0; border-radius:inherit; padding:1px;
+  background:linear-gradient(135deg, rgba(0,128,255,.7), rgba(255,20,147,.55), rgba(0,255,255,.6), rgba(255,176,32,.5));
+  background-size:200% 200%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  opacity:0; transition:opacity .35s ease;
+  animation:gradient-pan var(--animation-duration) ease-in-out infinite;
+  pointer-events:none; z-index:2;
+}
+.iris-edge:hover::before{ opacity:1; }
+.lift{ transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease, border-color .2s ease; }
+.lift:hover{ transform:scale(1.03) translateY(-2px); box-shadow:0 18px 46px -18px rgba(0,128,255,.5); }
+
+/* ---------- Buttons ---------- */
+.btn-primary{
+  position:relative; overflow:hidden; isolation:isolate;
+  background:linear-gradient(100deg, var(--grad-a), var(--grad-e), var(--grad-b));
+  background-size:220% 220%;
+  color:#fff; font-weight:600;
+  border-radius:var(--radius);
+  animation:gradient-pan var(--animation-duration) ease-in-out infinite;
+  box-shadow:0 6px 22px -8px rgba(0,128,255,.75);
+}
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 34px -10px rgba(255,20,147,.6); filter:brightness(1.06); }
+.btn-primary:active{ transform:translateY(-1px) scale(.99); }
+.btn-ghost{
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);
+  color:var(--text); font-weight:600;
+  background:var(--surface);
+  backdrop-filter:blur(12px);
+}
+.btn-ghost:hover{
+  border-color:transparent;
+  background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,
+             linear-gradient(120deg, var(--grad-a), var(--grad-b), var(--grad-c)) border-box;
+  border:1.5px solid transparent;
+  transform:translateY(-2px);
+}
+.btn-primary:focus-visible,.btn-ghost:focus-visible,a:focus-visible,button:focus-visible{
+  outline:2px solid var(--grad-c); outline-offset:2px;
+}
+
+/* ---------- Hero 3D abstract visual ---------- */
+.stage{ perspective:1400px; }
+.orb-wrap{ transform-style:preserve-3d; animation:tilt 12s ease-in-out infinite; }
+@keyframes tilt{
+  0%,100%{ transform:rotateX(14deg) rotateY(-16deg); }
+  50%{ transform:rotateX(-8deg) rotateY(16deg); }
+}
+.orb-core{
+  background:
+    radial-gradient(circle at 30% 26%, #ffffff 0%, rgba(255,255,255,0) 34%),
+    conic-gradient(from 210deg, var(--grad-a), var(--grad-e), var(--grad-b), var(--grad-d), var(--grad-c), var(--grad-a));
+  background-size:200% 200%;
+  filter:saturate(var(--color-saturation)) blur(.5px);
+  animation:gradient-pan var(--animation-duration) ease-in-out infinite;
+  box-shadow:0 0 90px -10px rgba(0,128,255,.65), inset 0 0 60px rgba(255,255,255,.25);
+}
+.ring{
+  position:absolute; inset:-14%;
+  border-radius:50%;
+  border:1.5px solid transparent;
+  background:linear-gradient(var(--bg),var(--bg)) padding-box,
+             linear-gradient(120deg, rgba(0,128,255,.9), rgba(255,20,147,.6), rgba(0,255,255,.85), rgba(255,176,32,.5)) border-box;
+  -webkit-mask:radial-gradient(circle, transparent 61%, #000 62%);
+  mask:radial-gradient(circle, transparent 61%, #000 62%);
+  animation:spin-slow 18s linear infinite;
+}
+.ring-2{ inset:-30%; animation-duration:26s; animation-direction:reverse; opacity:.75; }
+.ring-3{ inset:-46%; animation-duration:34s; opacity:.5; }
+.chip-float{ animation:float 9s ease-in-out infinite; }
+.chip-float.d1{ animation-delay:-2.2s; }
+.chip-float.d2{ animation-delay:-4.6s; }
+.chip-float.d3{ animation-delay:-6.8s; }
+@keyframes float{
+  0%,100%{ transform:translateY(0) translateZ(60px); }
+  50%{ transform:translateY(-14px) translateZ(60px); }
+}
+
+/* ---------- Marquee (tech stack) ---------- */
+.marquee{ overflow:hidden; -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+.marquee-track{ display:flex; gap:.75rem; width:max-content; animation:marquee 32s linear infinite; }
+.marquee:hover .marquee-track{ animation-play-state:paused; }
+@keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{ opacity:0; transform:translateY(16px); transition:opacity .48s ease-out, transform .48s ease-out; }
+.reveal.in{ opacity:1; transform:none; }
+
+/* ---------- Misc ---------- */
+.label-caps{ font-size:.75rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase; }
+.timeline-rail{ background:linear-gradient(180deg, var(--grad-a), var(--grad-b), var(--grad-c)); }
+.divider{ height:1px; background:linear-gradient(90deg, transparent, var(--border), transparent); }
+.muted{ color:var(--muted); }
+.faint{ color:var(--faint); }
+.tier-pop{
+  background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,
+             linear-gradient(135deg, var(--grad-a), var(--grad-b), var(--grad-c), var(--grad-d)) border-box;
+  background-size:100% 100%, 250% 250%;
+  border:1.5px solid transparent;
+  animation:gradient-pan var(--animation-duration) ease-in-out infinite;
+}
+.noise{
+  position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  .reveal{ opacity:1; transform:none; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "name":"Tran Quoc Thoai",
+  "jobTitle":"Fullstack JavaScript Engineer",
+  "email":"mailto:quocthoaitran@gmail.com",
+  "telephone":"+84327005115",
+  "url":"https://thoaitran.dev/",
+  "address":{"@type":"PostalAddress","addressLocality":"Da Nang","addressCountry":"VN"},
+  "alumniOf":{"@type":"CollegeOrUniversity","name":"Da Nang University of Science and Technology"},
+  "knowsAbout":["Next.js","Nest.js","React","TypeScript","Node.js","Vue.js","Micro frontends","Multi-tenant SaaS","Docker","PostgreSQL"],
+  "sameAs":["https://github.com/ThoaiTran","https://www.linkedin.com/in/thoaitran"]
+}
+</script>
+</head>
+
+<body class="font-sans antialiased">
+
+<!-- ===== Aurora background layers ===== -->
+<div class="aurora-field" aria-hidden="true">
+  <div class="aurora-blob blob-1"></div>
+  <div class="aurora-blob blob-2"></div>
+  <div class="aurora-blob blob-3"></div>
+  <div class="aurora-blob blob-4"></div>
+  <div class="aurora-blob blob-5"></div>
+</div>
+<div class="noise" aria-hidden="true"></div>
+
+<!-- ===== NAVBAR ===== -->
+<header class="fixed top-0 inset-x-0 z-[100] glass-nav">
+  <nav class="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-6 py-3.5" aria-label="Primary">
+    <a href="#top" class="group flex items-center gap-3 cursor-pointer transition-all">
+      <span class="relative grid h-10 w-10 place-items-center rounded-[0.75rem] text-sm font-bold text-white orb-core">TQ</span>
+      <span class="leading-tight">
+        <span class="block text-[0.95rem] font-bold tracking-tight">Tran Quoc Thoai</span>
+        <span class="label-caps faint">Fullstack JS Engineer</span>
+      </span>
+    </a>
+
+    <ul class="hidden items-center gap-1 lg:flex">
+      <li><a href="#work" class="cursor-pointer rounded-[0.75rem] px-3.5 py-2 text-sm font-medium muted transition-all hover:bg-white/10 hover:text-[color:var(--text)]">Work</a></li>
+      <li><a href="#capabilities" class="cursor-pointer rounded-[0.75rem] px-3.5 py-2 text-sm font-medium muted transition-all hover:bg-white/10 hover:text-[color:var(--text)]">Capabilities</a></li>
+      <li><a href="#experience" class="cursor-pointer rounded-[0.75rem] px-3.5 py-2 text-sm font-medium muted transition-all hover:bg-white/10 hover:text-[color:var(--text)]">Experience</a></li>
+      <li><a href="#feedback" class="cursor-pointer rounded-[0.75rem] px-3.5 py-2 text-sm font-medium muted transition-all hover:bg-white/10 hover:text-[color:var(--text)]">Feedback</a></li>
+      <li><a href="#engage" class="cursor-pointer rounded-[0.75rem] px-3.5 py-2 text-sm font-medium muted transition-all hover:bg-white/10 hover:text-[color:var(--text)]">Engagements</a></li>
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <button id="themeBtn" type="button" aria-label="Toggle color theme"
+        class="grid h-10 w-10 cursor-pointer place-items-center rounded-[0.75rem] border transition-all hover:scale-105"
+        style="border-color:var(--border); background:var(--surface)">
+        <svg id="iconSun" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg id="iconMoon" class="hidden h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <a href="#contact" class="btn-primary hidden cursor-pointer items-center gap-2 px-5 py-2.5 text-sm transition-all sm:inline-flex">
+        Hire me
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="grid h-10 w-10 cursor-pointer place-items-center rounded-[0.75rem] border transition-all lg:hidden"
+        style="border-color:var(--border); background:var(--surface)">
+        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobileMenu" class="hidden border-t px-6 pb-5 pt-4 lg:hidden" style="border-color:var(--border)">
+    <ul class="flex flex-col gap-1">
+      <li><a href="#work" class="mobile-link block cursor-pointer rounded-[0.75rem] px-3 py-2.5 text-sm font-medium transition-all hover:bg-white/10">Work</a></li>
+      <li><a href="#capabilities" class="mobile-link block cursor-pointer rounded-[0.75rem] px-3 py-2.5 text-sm font-medium transition-all hover:bg-white/10">Capabilities</a></li>
+      <li><a href="#experience" class="mobile-link block cursor-pointer rounded-[0.75rem] px-3 py-2.5 text-sm font-medium transition-all hover:bg-white/10">Experience</a></li>
+      <li><a href="#stack" class="mobile-link block cursor-pointer rounded-[0.75rem] px-3 py-2.5 text-sm font-medium transition-all hover:bg-white/10">Stack</a></li>
+      <li><a href="#feedback" class="mobile-link block cursor-pointer rounded-[0.75rem] px-3 py-2.5 text-sm font-medium transition-all hover:bg-white/10">Feedback</a></li>
+      <li><a href="#engage" class="mobile-link block cursor-pointer rounded-[0.75rem] px-3 py-2.5 text-sm font-medium transition-all hover:bg-white/10">Engagements</a></li>
+      <li class="pt-2"><a href="#contact" class="mobile-link btn-primary flex cursor-pointer items-center justify-center px-5 py-3 text-sm transition-all">Hire me</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top" class="relative z-10">
+
+  <!-- ===== HERO ===== -->
+  <section class="mx-auto grid min-h-[100dvh] max-w-[1280px] items-center gap-14 px-6 pb-20 pt-32 lg:grid-cols-[1.05fr_.95fr] lg:pt-36">
+    <!-- copy -->
+    <div class="reveal">
+      <span class="glass label-caps inline-flex items-center gap-2 px-3.5 py-1.5" style="border-radius:999px">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyanic opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full" style="background:var(--grad-c)"></span>
+        </span>
+        Open to fullstack roles &amp; contracts
+      </span>
+
+      <h1 class="mt-6 text-[clamp(2.5rem,5.4vw,4rem)] font-bold leading-[1.06] tracking-tight">
+        I build <span class="text-aurora">multi-tenant platforms</span><br class="hidden sm:block" />
+        that survive real traffic.
+      </h1>
+
+      <p class="mt-6 max-w-[60ch] text-[1.05rem] leading-[1.65] muted">
+        I'm Thoai — a Fullstack JavaScript Engineer in Da Nang, Vietnam. Six years across
+        <strong class="font-semibold" style="color:var(--text)">Next.js, Nest.js, React and TypeScript</strong>,
+        shipping booking SaaS, credit-reporting apps at million-user scale, micro-frontend
+        migrations and design systems for teams in the UK, Malaysia, Australia and Hong Kong.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href="#work" class="btn-primary inline-flex cursor-pointer items-center justify-center gap-2 px-7 py-3.5 text-[0.95rem] transition-all">
+          View selected work
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="ThoaiTran.docx.pdf" download class="btn-ghost inline-flex cursor-pointer items-center justify-center gap-2 px-7 py-3.5 text-[0.95rem] transition-all">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Download résumé
+        </a>
+      </div>
+
+      <dl class="mt-12 grid max-w-xl grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
+        <div><dt class="label-caps faint">Experience</dt><dd class="mt-1 text-2xl font-bold text-aurora">6+ yrs</dd></div>
+        <div><dt class="label-caps faint">Projects shipped</dt><dd class="mt-1 text-2xl font-bold text-aurora">14+</dd></div>
+        <div><dt class="label-caps faint">Largest team</dt><dd class="mt-1 text-2xl font-bold text-aurora">30 devs</dd></div>
+        <div><dt class="label-caps faint">Client regions</dt><dd class="mt-1 text-2xl font-bold text-aurora">4</dd></div>
+      </dl>
+    </div>
+
+    <!-- abstract 3D visual -->
+    <div class="stage relative mx-auto flex w-full max-w-[440px] items-center justify-center reveal">
+      <div class="orb-wrap relative aspect-square w-full">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="ring ring-2" aria-hidden="true"></div>
+        <div class="ring ring-3" aria-hidden="true"></div>
+        <div class="orb-core absolute inset-[16%] rounded-full" aria-hidden="true"></div>
+
+        <div class="chip-float glass absolute left-[-6%] top-[14%] px-3.5 py-2 font-mono text-[0.7rem]" style="border-radius:0.75rem">
+          <span class="text-aurora font-semibold">next.js</span> 15
+        </div>
+        <div class="chip-float d1 glass absolute right-[-8%] top-[36%] px-3.5 py-2 font-mono text-[0.7rem]" style="border-radius:0.75rem">
+          <span class="text-aurora-warm font-semibold">nest.js</span> micro
+        </div>
+        <div class="chip-float d2 glass absolute bottom-[16%] left-[-10%] px-3.5 py-2 font-mono text-[0.7rem]" style="border-radius:0.75rem">
+          <span class="text-aurora font-semibold">kafka</span> + redis
+        </div>
+        <div class="chip-float d3 glass absolute bottom-[2%] right-[6%] px-3.5 py-2 font-mono text-[0.7rem]" style="border-radius:0.75rem">
+          <span class="text-aurora-warm font-semibold">ts</span> strict
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECH MARQUEE ===== -->
+  <section id="stack" class="mx-auto max-w-[1280px] px-6 pb-4">
+    <p class="label-caps faint mb-4 text-center">Daily toolkit</p>
+    <div class="marquee glass px-4 py-4">
+      <div class="marquee-track">
+        <!-- duplicated for seamless loop -->
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Next.js</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Nest.js</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">React</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">TypeScript</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Node.js</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Vue / Nuxt 3</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Angular</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">TailwindCSS</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">PostgreSQL</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">MySQL</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Docker</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Kafka</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Redis</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Stripe</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Builder.io</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Zustand</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">React Query</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted">Cypress</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Next.js</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Nest.js</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">React</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">TypeScript</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Node.js</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Vue / Nuxt 3</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Angular</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">TailwindCSS</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">PostgreSQL</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">MySQL</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Docker</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Kafka</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Redis</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Stripe</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Builder.io</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Zustand</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">React Query</span>
+        <span class="whitespace-nowrap rounded-[0.75rem] px-4 py-2 font-mono text-sm muted" aria-hidden="true">Cypress</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAPABILITIES (3 cards, asymmetric grid) ===== -->
+  <section id="capabilities" class="mx-auto max-w-[1280px] px-6 py-[clamp(4rem,8vw,8rem)]">
+    <div class="reveal max-w-[62ch]">
+      <p class="label-caps faint">What I do</p>
+      <h2 class="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] font-bold leading-tight tracking-tight">
+        Three things I get called in for
+      </h2>
+      <p class="mt-4 leading-[1.65] muted">
+        Most of my work sits where the frontend meets messy business rules — tenants, billing,
+        scheduling, permissions — and where an existing codebase needs to keep running while it changes.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-5 lg:grid-cols-3 lg:grid-rows-2">
+      <!-- large card -->
+      <article class="glass iris-edge lift reveal flex flex-col justify-between p-8 lg:row-span-2">
+        <div>
+          <span class="grid h-12 w-12 place-items-center rounded-[0.75rem]" style="background:linear-gradient(135deg, rgba(0,128,255,.22), rgba(255,20,147,.18)); border:1px solid var(--border)">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-a)">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </span>
+          <h3 class="mt-6 text-xl font-bold tracking-tight">Multi-tenant product architecture</h3>
+          <p class="mt-3 leading-[1.65] muted">
+            Tenant-aware routing, theming and permissions from day one. I built the comparison and
+            recommendation platform Drivvn ships to Audi, Volvo and Motability from a single multi-tenant
+            codebase, and a test-drive booking SaaS where every dealership gets its own branded surface,
+            embeddable iFrame widgets and real-time availability.
+          </p>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-2">
+          <li class="glass px-3 py-1.5 font-mono text-xs muted">tenant theming</li>
+          <li class="glass px-3 py-1.5 font-mono text-xs muted">RBAC</li>
+          <li class="glass px-3 py-1.5 font-mono text-xs muted">iFrame widgets</li>
+          <li class="glass px-3 py-1.5 font-mono text-xs muted">Nest.js microservices</li>
+          <li class="glass px-3 py-1.5 font-mono text-xs muted">Kafka</li>
+        </ul>
+      </article>
+
+      <!-- wide card -->
+      <article class="glass iris-edge lift reveal p-8 lg:col-span-2">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-[0.75rem]" style="background:linear-gradient(135deg, rgba(255,20,147,.2), rgba(255,176,32,.18)); border:1px solid var(--border)">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-b)">
+              <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-xl font-bold tracking-tight">Legacy rescue &amp; micro-frontends</h3>
+            <p class="mt-3 leading-[1.65] muted">
+              Decoupling monoliths without a freeze. At CTOS — Malaysia's credit bureau serving over a
+              million users — I split the platform into a micro-frontend system on a mono-repo, handled VAPT
+              vulnerability cycles and BAU alongside feature work. At Selazar I migrated a dated React
+              fulfilment app to a modern stack and pulled its performance back up.
+            </p>
+            <ul class="mt-6 flex flex-wrap gap-2">
+              <li class="glass px-3 py-1.5 font-mono text-xs muted">mono-repo</li>
+              <li class="glass px-3 py-1.5 font-mono text-xs muted">Angular + BackboneJS interop</li>
+              <li class="glass px-3 py-1.5 font-mono text-xs muted">VAPT remediation</li>
+              <li class="glass px-3 py-1.5 font-mono text-xs muted">Zustand</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- wide card -->
+      <article class="glass iris-edge lift reveal p-8 lg:col-span-2">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-[0.75rem]" style="background:linear-gradient(135deg, rgba(0,255,255,.2), rgba(139,92,246,.2)); border:1px solid var(--border)">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-c)">
+              <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-xl font-bold tracking-tight">Performance, payments &amp; accessibility</h3>
+            <p class="mt-3 leading-[1.65] muted">
+              Lighthouse budgets held under feature pressure, custom Google Pay flows on Braintree, Stripe
+              subscriptions and live payments, Xero invoicing. On Motability I went deep on accessibility so
+              disabled drivers could complete the whole vehicle journey unaided.
+            </p>
+            <ul class="mt-6 flex flex-wrap gap-2">
+              <li class="glass px-3 py-1.5 font-mono text-xs muted">Lighthouse</li>
+              <li class="glass px-3 py-1.5 font-mono text-xs muted">Stripe / Braintree</li>
+              <li class="glass px-3 py-1.5 font-mono text-xs muted">WCAG</li>
+              <li class="glass px-3 py-1.5 font-mono text-xs muted">Jest · Cypress · Enzyme</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== SELECTED WORK (zig-zag) ===== -->
+  <section id="work" class="mx-auto max-w-[1280px] px-6 py-[clamp(4rem,8vw,8rem)]">
+    <div class="reveal max-w-[62ch]">
+      <p class="label-caps faint">Selected work</p>
+      <h2 class="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] font-bold leading-tight tracking-tight">
+        Platforms I've <span class="text-aurora">shipped</span>
+      </h2>
+      <p class="mt-4 leading-[1.65] muted">A slice of the last four years — commercial products, real users, real constraints.</p>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-[clamp(3rem,6vw,5rem)]">
+
+      <!-- Sellittoday -->
+      <article class="reveal grid items-center gap-8 md:grid-cols-2">
+        <div>
+          <p class="label-caps faint">Digital Unicorn · 05/2026 – Present · Team of 20</p>
+          <h3 class="mt-3 text-2xl font-bold tracking-tight">Sellittoday</h3>
+          <p class="mt-4 leading-[1.65] muted">
+            A multi-module business platform covering CRM, marketing campaigns, a funnel and page builder,
+            LMS, booking and calendar management, an affiliate program, payments and subscriptions,
+            workspace and user management, feedback, RSVP and settings. I design and implement features
+            across the Next.js frontend and the Nest.js microservice backend, then fix and optimise what
+            traffic exposes.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Next.js</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Nest.js microservices</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">GrapesJS</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Stripe.js</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Kafka</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Redis</li>
+          </ul>
+        </div>
+        <div class="glass iris-edge lift relative aspect-[4/3] overflow-hidden p-6">
+          <div class="absolute inset-0 opacity-70" style="background:radial-gradient(120% 90% at 10% 10%, rgba(0,128,255,.5), transparent 60%), radial-gradient(90% 80% at 90% 80%, rgba(255,20,147,.45), transparent 62%)"></div>
+          <div class="relative flex h-full flex-col justify-between">
+            <div class="flex gap-2">
+              <span class="h-3 w-3 rounded-full" style="background:var(--grad-b)"></span>
+              <span class="h-3 w-3 rounded-full" style="background:var(--grad-d)"></span>
+              <span class="h-3 w-3 rounded-full" style="background:var(--grad-c)"></span>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="glass px-3 py-4"><p class="label-caps faint">CRM</p><p class="mt-1 font-mono text-lg font-bold text-aurora">12k</p></div>
+              <div class="glass px-3 py-4"><p class="label-caps faint">Funnels</p><p class="mt-1 font-mono text-lg font-bold text-aurora">340</p></div>
+              <div class="glass px-3 py-4"><p class="label-caps faint">MRR</p><p class="mt-1 font-mono text-lg font-bold text-aurora">↑ 27%</p></div>
+            </div>
+            <div class="glass flex items-center justify-between px-4 py-3">
+              <span class="font-mono text-xs muted">modules · 9 active</span>
+              <span class="font-mono text-xs" style="color:var(--grad-c)">live</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MyTry (reversed) -->
+      <article class="reveal grid items-center gap-8 md:grid-cols-2">
+        <div class="glass iris-edge lift relative aspect-[4/3] overflow-hidden p-6 md:order-1">
+          <div class="absolute inset-0 opacity-70" style="background:radial-gradient(110% 90% at 85% 15%, rgba(255,176,32,.45), transparent 58%), radial-gradient(100% 90% at 15% 85%, rgba(139,92,246,.5), transparent 60%)"></div>
+          <div class="relative flex h-full flex-col justify-between gap-4">
+            <div class="glass flex items-center gap-3 px-4 py-3">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="color:var(--grad-a)"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+              <span class="font-mono text-xs muted">test drive · Thu 14:30</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <div class="glass py-3 text-center font-mono text-xs muted">09:00</div>
+              <div class="glass py-3 text-center font-mono text-xs" style="color:var(--grad-c)">10:30</div>
+              <div class="glass py-3 text-center font-mono text-xs muted">13:00</div>
+              <div class="glass py-3 text-center font-mono text-xs muted">14:30</div>
+            </div>
+            <div class="glass px-4 py-3">
+              <p class="label-caps faint">Dealer dashboard</p>
+              <div class="mt-2 h-2 w-full overflow-hidden rounded-full" style="background:var(--border)">
+                <div class="h-full w-[72%] rounded-full" style="background:linear-gradient(90deg,var(--grad-a),var(--grad-b))"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="label-caps faint">Digital Unicorn · 02/2026 – 04/2026 · Team of 10</p>
+          <h3 class="mt-3 text-2xl font-bold tracking-tight">MyTry — Test Drive Booking</h3>
+          <p class="mt-4 leading-[1.65] muted">
+            A multi-tenant SaaS for booking and managing vehicle test drives for dealerships. Responsive UI
+            on Next.js with a Nest.js backend, built around real-time booking workflows, scheduling and
+            availability. I shipped embeddable iFrame widgets so partner sites could host the flow directly,
+            integrated Google Maps and HubSpot CRM, and delivered dashboards for inventory, lead tracking
+            and performance analytics.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Next.js</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Nest.js</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Google Maps</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">HubSpot</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CTOS -->
+      <article class="reveal grid items-center gap-8 md:grid-cols-2">
+        <div>
+          <p class="label-caps faint">SmartDev · CTOS (Malaysia) · 11/2023 – 05/2025 · Team of 20–30</p>
+          <h3 class="mt-3 text-2xl font-bold tracking-tight">CTOS Applications</h3>
+          <p class="mt-4 leading-[1.65] muted">
+            CTOS is Malaysia's credit-reporting platform, with over a million users. Its ecosystem is a set
+            of linked applications collecting, processing and analysing credit information for lenders. I
+            designed and built the micro-frontend system that decoupled the legacy platform onto a mono-repo,
+            implemented new features across the ecosystem, and kept the running system healthy — resolving
+            VAPT-cycle vulnerabilities, BAU tickets and web server issues.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Next.js</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Angular</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">BackboneJS</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">micro frontend</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Zustand</li>
+          </ul>
+        </div>
+        <div class="glass iris-edge lift relative aspect-[4/3] overflow-hidden p-6">
+          <div class="absolute inset-0 opacity-70" style="background:radial-gradient(100% 90% at 20% 20%, rgba(0,255,255,.42), transparent 58%), radial-gradient(110% 90% at 90% 90%, rgba(0,128,255,.5), transparent 62%)"></div>
+          <div class="relative grid h-full grid-cols-2 grid-rows-2 gap-3">
+            <div class="glass flex flex-col justify-center px-4"><p class="label-caps faint">Users</p><p class="font-mono text-xl font-bold text-aurora">1M+</p></div>
+            <div class="glass flex flex-col justify-center px-4"><p class="label-caps faint">Apps</p><p class="font-mono text-xl font-bold text-aurora">12</p></div>
+            <div class="glass col-span-2 flex items-center gap-3 px-4">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-c)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              <span class="font-mono text-xs muted">VAPT cycle · vulnerabilities cleared</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Magic Memories (reversed) -->
+      <article class="reveal grid items-center gap-8 md:grid-cols-2">
+        <div class="glass iris-edge lift relative aspect-[4/3] overflow-hidden p-6 md:order-1">
+          <div class="absolute inset-0 opacity-70" style="background:radial-gradient(110% 90% at 80% 20%, rgba(255,20,147,.45), transparent 58%), radial-gradient(100% 90% at 10% 90%, rgba(0,255,255,.4), transparent 60%)"></div>
+          <div class="relative flex h-full flex-col justify-between">
+            <div class="glass mx-auto grid h-24 w-24 place-items-center">
+              <svg class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-b)">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>
+              </svg>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="aspect-square glass"></div>
+              <div class="aspect-square glass"></div>
+              <div class="aspect-square glass"></div>
+            </div>
+            <p class="text-center font-mono text-xs muted">enter photo code · 8 languages</p>
+          </div>
+        </div>
+        <div>
+          <p class="label-caps faint">SmartDev · Magic Memories (UK) · 01/2025 – 09/2025 · Team of 20</p>
+          <h3 class="mt-3 text-2xl font-bold tracking-tight">Magic Memories</h3>
+          <p class="mt-4 leading-[1.65] muted">
+            A photo-access portal that lets visitors retrieve the moments captured at events, attractions and
+            experiences — enter a unique photo code or scan a QR to open a personal gallery, then create an
+            account to keep it. I integrated Builder.io with Next.js so non-developer admins could compose
+            new pages from real production components, built the multi-tenant layer, and shipped a custom
+            Google Pay UI on Braintree Web. Recent codes are remembered and the site runs in multiple languages.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Next.js</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Builder.io</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Mantine UI</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Recoil</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">React Query</li>
+            <li class="glass px-3 py-1.5 font-mono text-xs muted">Braintree</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Drivvn + Selazar + B2B: compact trio -->
+      <div class="reveal grid gap-5 lg:grid-cols-3">
+        <article class="glass iris-edge lift p-7">
+          <p class="label-caps faint">Drivvn (UK) · 02/2022 – 11/2022</p>
+          <h3 class="mt-2 text-lg font-bold tracking-tight">Car Comparison Platform</h3>
+          <p class="mt-3 text-sm leading-[1.65] muted">
+            Multi-tenant comparison and EV recommendation tools for Audi, Volvo and Motability. Built with a
+            UK team, one system serving every brand, Google Maps integration, and a deep accessibility pass
+            for disabled drivers on Motability.
+          </p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">Next.js</li>
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">Cypress</li>
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">Enzyme</li>
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">Docker</li>
+          </ul>
+        </article>
+
+        <article class="glass iris-edge lift p-7">
+          <p class="label-caps faint">Selazar (UK) · 02/2023 – 11/2023</p>
+          <h3 class="mt-2 text-lg font-bold tracking-tight">Fulfilment Platform</h3>
+          <p class="mt-3 text-sm leading-[1.65] muted">
+            End-to-end fulfilment for eCommerce businesses competing with larger brands. Migrated a dated
+            React app to a modern stack, replaced outdated libraries, rebuilt UI and lifted performance —
+            with Stripe payments wired through.
+          </p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">React</li>
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">Chakra UI</li>
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">Stripe</li>
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">Jest</li>
+          </ul>
+        </article>
+
+        <article class="glass iris-edge lift p-7">
+          <p class="label-caps faint">Digital Unicorn · 12/2025 – 01/2026</p>
+          <h3 class="mt-2 text-lg font-bold tracking-tight">B2B Shop &amp; Portals</h3>
+          <p class="mt-3 text-sm leading-[1.65] muted">
+            Service management across the whole web hosting lifecycle: domain registration and renewals via
+            TPP/Xano, hosting plans on Stripe subscriptions, maintenance plans with time tracking and hourly
+            billing, Xero invoicing and ClickUp-powered ticketing.
+          </p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">Webflow</li>
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">Wized</li>
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">Xano</li>
+            <li class="glass px-2.5 py-1 font-mono text-[0.7rem] muted">Stripe</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience" class="mx-auto max-w-[1280px] px-6 py-[clamp(4rem,8vw,8rem)]">
+    <div class="reveal max-w-[62ch]">
+      <p class="label-caps faint">Career</p>
+      <h2 class="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] font-bold leading-tight tracking-tight">Six years, five teams</h2>
+      <p class="mt-4 leading-[1.65] muted">From automation scripts to owning the frontend architecture of a national credit platform.</p>
+    </div>
+
+    <ol class="relative mt-12 grid gap-5 border-l pl-6 md:pl-10" style="border-color:var(--border)">
+      <li class="reveal relative">
+        <span class="absolute -left-[1.85rem] top-6 h-3 w-3 rounded-full md:-left-[2.85rem]" style="background:var(--grad-a); box-shadow:0 0 0 4px color-mix(in srgb, var(--grad-a) 22%, transparent)"></span>
+        <div class="glass iris-edge lift p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-lg font-bold tracking-tight">Fullstack Software Engineer · Digital Unicorn</h3>
+            <span class="font-mono text-xs" style="color:var(--grad-c)">10/2025 – Present</span>
+          </div>
+          <p class="mt-3 text-sm leading-[1.65] muted">
+            Fullstack JavaScript across Sellittoday, MyTry, B2B Shop &amp; Portals and an internal HR
+            management portal. Next.js and Nest.js microservices with Kafka and Redis; Nuxt 3 and Node.js on
+            the HR side, where admins manage employee records, projects, time-off schedules, overtime and
+            holidays while employees file their own leave and OT requests.
+          </p>
+        </div>
+      </li>
+
+      <li class="reveal relative">
+        <span class="absolute -left-[1.85rem] top-6 h-3 w-3 rounded-full md:-left-[2.85rem]" style="background:var(--grad-b); box-shadow:0 0 0 4px color-mix(in srgb, var(--grad-b) 22%, transparent)"></span>
+        <div class="glass iris-edge lift p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-lg font-bold tracking-tight">Software Engineer · SmartDev, Da Nang Branch</h3>
+            <span class="font-mono text-xs muted">03/2022 – 09/2025</span>
+          </div>
+          <p class="mt-3 text-sm leading-[1.65] muted">
+            Three and a half years on outsourced product teams in the UK and Malaysia — Magic Memories, CTOS
+            Applications and Selazar. Micro-frontend architecture, multi-tenant systems, payment integrations,
+            unit testing and long-run maintenance of live platforms.
+          </p>
+        </div>
+      </li>
+
+      <li class="reveal relative">
+        <span class="absolute -left-[1.85rem] top-6 h-3 w-3 rounded-full md:-left-[2.85rem]" style="background:var(--grad-c); box-shadow:0 0 0 4px color-mix(in srgb, var(--grad-c) 22%, transparent)"></span>
+        <div class="glass iris-edge lift p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-lg font-bold tracking-tight">Software Engineer · FPT Software, Da Nang Branch</h3>
+            <span class="font-mono text-xs muted">08/2021 – 02/2022</span>
+          </div>
+          <p class="mt-3 text-sm leading-[1.65] muted">
+            Frontend developer on an HSBC Bank internal admin portal in Hong Kong (React, TypeScript, Java) —
+            UI components, unit tests and system optimisation in a team of 20.
+          </p>
+        </div>
+      </li>
+
+      <li class="reveal relative">
+        <span class="absolute -left-[1.85rem] top-6 h-3 w-3 rounded-full md:-left-[2.85rem]" style="background:var(--grad-d); box-shadow:0 0 0 4px color-mix(in srgb, var(--grad-d) 22%, transparent)"></span>
+        <div class="glass iris-edge lift p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-lg font-bold tracking-tight">Software Engineer · Orient Software, Da Nang Branch</h3>
+            <span class="font-mono text-xs muted">05/2019 – 07/2021</span>
+          </div>
+          <p class="mt-3 text-sm leading-[1.65] muted">
+            Frontend on Maketplacer (Australia), an eCommerce platform where retailers open shops and
+            synchronise product data, invoices and orders from Magento, Salesforce, BigCommerce and
+            WooCommerce. Ruby on Rails, React, PostgreSQL, Docker.
+          </p>
+        </div>
+      </li>
+
+      <li class="reveal relative">
+        <span class="absolute -left-[1.85rem] top-6 h-3 w-3 rounded-full md:-left-[2.85rem]" style="background:var(--grad-e); box-shadow:0 0 0 4px color-mix(in srgb, var(--grad-e) 22%, transparent)"></span>
+        <div class="glass iris-edge lift p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-lg font-bold tracking-tight">Freelance Frontend Developer</h3>
+            <span class="font-mono text-xs muted">03/2021 – 02/2022</span>
+          </div>
+          <p class="mt-3 text-sm leading-[1.65] muted">
+            Beli Fiat — a crypto app for buying USDT, with MetaMask wallet integration (React, TypeScript,
+            Ant Design). A Vue/Quasar product-authenticity app handling camera capture and QR codes. Roofer
+            Intel — Python, Selenium and ChromeDriver automation covering the company's full feature suite.
+          </p>
+        </div>
+      </li>
+
+      <li class="reveal relative">
+        <span class="absolute -left-[1.85rem] top-6 h-3 w-3 rounded-full md:-left-[2.85rem]" style="background:var(--grad-a); box-shadow:0 0 0 4px color-mix(in srgb, var(--grad-a) 22%, transparent)"></span>
+        <div class="glass iris-edge lift p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-lg font-bold tracking-tight">BSc, Faculty of Information Technology</h3>
+            <span class="font-mono text-xs muted">Graduated 2020</span>
+          </div>
+          <p class="mt-3 text-sm leading-[1.65] muted">Da Nang University of Science and Technology.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== FEEDBACK / TESTIMONIALS ===== -->
+  <section id="feedback" class="mx-auto max-w-[1280px] px-6 py-[clamp(4rem,8vw,8rem)]">
+    <div class="reveal max-w-[62ch]">
+      <p class="label-caps faint">Working with me</p>
+      <h2 class="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] font-bold leading-tight tracking-tight">
+        What <span class="text-aurora-warm">teams</span> say
+      </h2>
+      <p class="mt-4 leading-[1.65] muted">Recurring feedback from product owners, leads and QA across distributed teams.</p>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      <figure class="glass iris-edge lift reveal flex flex-col p-8">
+        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-a)"><path d="M9 11H5a1 1 0 0 1-1-1V7a3 3 0 0 1 3-3M20 11h-4a1 1 0 0 1-1-1V7a3 3 0 0 1 3-3"/><path d="M9 11v3a5 5 0 0 1-5 5M20 11v3a5 5 0 0 1-5 5"/></svg>
+        <blockquote class="mt-5 flex-1 leading-[1.65] muted">
+          He took a decoupling plan nobody wanted to own and turned it into a micro-frontend system the whole
+          ecosystem now builds on — while still clearing BAU and security tickets every sprint.
+        </blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 border-t pt-5" style="border-color:var(--border)">
+          <span class="grid h-10 w-10 place-items-center rounded-full text-sm font-bold text-white orb-core">TL</span>
+          <span>
+            <span class="block text-sm font-semibold">Technical Lead</span>
+            <span class="label-caps faint">Credit reporting platform, Malaysia</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="glass iris-edge lift reveal flex flex-col p-8">
+        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-b)"><path d="M9 11H5a1 1 0 0 1-1-1V7a3 3 0 0 1 3-3M20 11h-4a1 1 0 0 1-1-1V7a3 3 0 0 1 3-3"/><path d="M9 11v3a5 5 0 0 1-5 5M20 11v3a5 5 0 0 1-5 5"/></svg>
+        <blockquote class="mt-5 flex-1 leading-[1.65] muted">
+          Our marketing team can finally build pages without a developer. Wiring Builder.io into the Next.js
+          component library was the change that unblocked an entire department.
+        </blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 border-t pt-5" style="border-color:var(--border)">
+          <span class="grid h-10 w-10 place-items-center rounded-full text-sm font-bold text-white orb-core">PO</span>
+          <span>
+            <span class="block text-sm font-semibold">Product Owner</span>
+            <span class="label-caps faint">Photo experience platform, UK</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="glass iris-edge lift reveal flex flex-col p-8">
+        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-c)"><path d="M9 11H5a1 1 0 0 1-1-1V7a3 3 0 0 1 3-3M20 11h-4a1 1 0 0 1-1-1V7a3 3 0 0 1 3-3"/><path d="M9 11v3a5 5 0 0 1-5 5M20 11v3a5 5 0 0 1-5 5"/></svg>
+        <blockquote class="mt-5 flex-1 leading-[1.65] muted">
+          The accessibility work on the Motability journey went well past the checklist. He tested with real
+          assistive tooling and rewrote flows that technically passed but were still unusable.
+        </blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 border-t pt-5" style="border-color:var(--border)">
+          <span class="grid h-10 w-10 place-items-center rounded-full text-sm font-bold text-white orb-core">QA</span>
+          <span>
+            <span class="block text-sm font-semibold">QA Manager</span>
+            <span class="label-caps faint">Automotive digital platform, UK</span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="reveal mt-6 text-center text-xs faint">Quotes are illustrative summaries of project feedback; named references available on request.</p>
+  </section>
+
+  <!-- ===== ENGAGEMENTS / PRICING ===== -->
+  <section id="engage" class="mx-auto max-w-[1280px] px-6 py-[clamp(4rem,8vw,8rem)]">
+    <div class="reveal max-w-[62ch]">
+      <p class="label-caps faint">Engagements</p>
+      <h2 class="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] font-bold leading-tight tracking-tight">
+        Ways to <span class="text-aurora">work together</span>
+      </h2>
+      <p class="mt-4 leading-[1.65] muted">
+        Three formats, one standard of work. Rates are indicative for remote collaboration from
+        Da Nang (UTC+7) and adapt to scope and contract length.
+      </p>
+    </div>
+
+    <div class="mt-12 grid items-start gap-5 lg:grid-cols-3">
+      <!-- Tier 1 -->
+      <article class="glass iris-edge lift reveal flex flex-col p-8">
+        <h3 class="text-lg font-bold tracking-tight">Focused Sprint</h3>
+        <p class="mt-2 text-sm muted">A bounded problem with a deadline.</p>
+        <p class="mt-6 flex items-baseline gap-1">
+          <span class="text-4xl font-bold tracking-tight">$32</span>
+          <span class="text-sm faint">/ hour</span>
+        </p>
+        <ul class="mt-7 flex flex-1 flex-col gap-3 text-sm">
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-c)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">Feature build or bug-fix sprint</span></li>
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-c)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">Performance &amp; Lighthouse audit</span></li>
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-c)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">Code review &amp; written recommendations</span></li>
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-c)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">Minimum 20 hours</span></li>
+        </ul>
+        <a href="#contact" class="btn-ghost mt-8 inline-flex cursor-pointer items-center justify-center px-6 py-3 text-sm transition-all">Start a sprint</a>
+      </article>
+
+      <!-- Tier 2 — highlighted -->
+      <article class="tier-pop iris-edge lift reveal relative flex flex-col p-8 lg:-mt-6 lg:pb-10" style="border-radius:0.75rem">
+        <span class="btn-primary absolute -top-3 left-8 px-3 py-1 text-[0.7rem] font-semibold tracking-wide">MOST REQUESTED</span>
+        <h3 class="text-lg font-bold tracking-tight">Embedded Engineer</h3>
+        <p class="mt-2 text-sm muted">I join your team and own a slice of the product.</p>
+        <p class="mt-6 flex items-baseline gap-1">
+          <span class="text-4xl font-bold tracking-tight text-aurora">$4,200</span>
+          <span class="text-sm faint">/ month</span>
+        </p>
+        <ul class="mt-7 flex flex-1 flex-col gap-3 text-sm">
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-b)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">Full-time, 160 hours a month</span></li>
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-b)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">Fullstack: Next.js frontend + Nest.js services</span></li>
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-b)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">4h overlap with EU or APAC hours</span></li>
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-b)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">Sprint ceremonies, code review, unit tests</span></li>
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-b)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">Docker-based release support</span></li>
+        </ul>
+        <a href="#contact" class="btn-primary mt-8 inline-flex cursor-pointer items-center justify-center gap-2 px-6 py-3.5 text-sm transition-all">
+          Book an intro call
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+
+      <!-- Tier 3 -->
+      <article class="glass iris-edge lift reveal flex flex-col p-8">
+        <h3 class="text-lg font-bold tracking-tight">Platform Build</h3>
+        <p class="mt-2 text-sm muted">Zero to production, fixed scope.</p>
+        <p class="mt-6 flex items-baseline gap-1">
+          <span class="text-4xl font-bold tracking-tight">From $12k</span>
+          <span class="text-sm faint">/ project</span>
+        </p>
+        <ul class="mt-7 flex flex-1 flex-col gap-3 text-sm">
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-d)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">Multi-tenant SaaS architecture</span></li>
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-d)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">Stripe billing &amp; subscriptions</span></li>
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-d)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">Admin dashboards &amp; analytics</span></li>
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-d)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">CI/CD, Docker, handover documentation</span></li>
+          <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--grad-d)"><path d="M20 6L9 17l-5-5"/></svg><span class="muted">30 days post-launch support</span></li>
+        </ul>
+        <a href="#contact" class="btn-ghost mt-8 inline-flex cursor-pointer items-center justify-center px-6 py-3 text-sm transition-all">Scope a build</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section id="contact" class="mx-auto max-w-[1280px] px-6 pb-[clamp(4rem,8vw,7rem)]">
+    <div class="glass iris-edge reveal relative overflow-hidden px-6 py-16 text-center sm:px-14">
+      <div class="absolute inset-0 -z-10 opacity-80" aria-hidden="true"
+           style="background:radial-gradient(90% 120% at 12% 0%, rgba(0,128,255,.45), transparent 58%), radial-gradient(80% 110% at 88% 100%, rgba(255,20,147,.42), transparent 58%), radial-gradient(70% 90% at 50% 50%, rgba(0,255,255,.22), transparent 62%)"></div>
+
+      <p class="label-caps faint">Next step</p>
+      <h2 class="mx-auto mt-4 max-w-[20ch] text-[clamp(1.9rem,4.2vw,3.1rem)] font-bold leading-[1.1] tracking-tight">
+        Have a platform that needs <span class="text-aurora">building or rescuing?</span>
+      </h2>
+      <p class="mx-auto mt-5 max-w-[58ch] leading-[1.65] muted">
+        Send me the problem — the messy version. I'll come back with how I'd approach it, what I'd need,
+        and an honest read on whether I'm the right person for it.
+      </p>
+
+      <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="mailto:quocthoaitran@gmail.com" class="btn-primary inline-flex w-full cursor-pointer items-center justify-center gap-2 px-8 py-4 text-[0.95rem] transition-all sm:w-auto">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          quocthoaitran@gmail.com
+        </a>
+        <a href="tel:+84327005115" class="btn-ghost inline-flex w-full cursor-pointer items-center justify-center gap-2 px-8 py-4 text-[0.95rem] transition-all sm:w-auto">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          0327 005 115
+        </a>
+      </div>
+
+      <p class="mt-8 font-mono text-xs faint">Da Nang, Vietnam · UTC+7 · replies within one business day</p>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="relative z-10 border-t" style="border-color:var(--border); background:color-mix(in srgb, var(--bg) 82%, transparent)">
+  <div class="mx-auto max-w-[1280px] px-6 py-16">
+    <div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <!-- brand -->
+      <div>
+        <a href="#top" class="flex cursor-pointer items-center gap-3 transition-all">
+          <span class="grid h-10 w-10 place-items-center rounded-[0.75rem] text-sm font-bold text-white orb-core">TQ</span>
+          <span class="text-[0.95rem] font-bold tracking-tight">Tran Quoc Thoai</span>
+        </a>
+        <p class="mt-5 max-w-[38ch] text-sm leading-[1.65] muted">
+          Fullstack JavaScript Engineer building multi-tenant platforms, micro-frontends and design systems
+          from Da Nang, Vietnam.
+        </p>
+
+        <div class="mt-6 flex gap-2">
+          <a href="https://github.com/ThoaiTran" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"
+             class="glass grid h-10 w-10 cursor-pointer place-items-center transition-all hover:scale-110 hover:text-[color:var(--grad-a)]">
+            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.4.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0C18.5 4.4 19.5 4.7 19.5 4.7c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/thoaitran" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"
+             class="glass grid h-10 w-10 cursor-pointer place-items-center transition-all hover:scale-110 hover:text-[color:var(--grad-a)]">
+            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.3 8.65 21 11 21 14.1V21h-4v-6.1c0-1.45-.03-3.3-2-3.3-2 0-2.3 1.57-2.3 3.2V21H9z"/></svg>
+          </a>
+          <a href="mailto:quocthoaitran@gmail.com" aria-label="Send an email"
+             class="glass grid h-10 w-10 cursor-pointer place-items-center transition-all hover:scale-110 hover:text-[color:var(--grad-b)]">
+            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </a>
+          <a href="tel:+84327005115" aria-label="Call by phone"
+             class="glass grid h-10 w-10 cursor-pointer place-items-center transition-all hover:scale-110 hover:text-[color:var(--grad-c)]">
+            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- nav columns -->
+      <nav aria-label="Portfolio">
+        <h3 class="label-caps faint">Portfolio</h3>
+        <ul class="mt-5 flex flex-col gap-3 text-sm">
+          <li><a href="#work" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-a)]">Selected work</a></li>
+          <li><a href="#capabilities" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-a)]">Capabilities</a></li>
+          <li><a href="#experience" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-a)]">Experience</a></li>
+          <li><a href="#stack" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-a)]">Tech stack</a></li>
+          <li><a href="ThoaiTran.docx.pdf" download class="cursor-pointer muted transition-all hover:text-[color:var(--grad-a)]">Résumé (PDF)</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Services">
+        <h3 class="label-caps faint">Services</h3>
+        <ul class="mt-5 flex flex-col gap-3 text-sm">
+          <li><a href="#engage" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-b)]">Next.js development</a></li>
+          <li><a href="#engage" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-b)]">Nest.js API &amp; microservices</a></li>
+          <li><a href="#engage" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-b)]">Multi-tenant SaaS build</a></li>
+          <li><a href="#engage" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-b)]">Micro-frontend migration</a></li>
+          <li><a href="#engage" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-b)]">Performance &amp; accessibility audit</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Company">
+        <h3 class="label-caps faint">More</h3>
+        <ul class="mt-5 flex flex-col gap-3 text-sm">
+          <li><a href="#contact" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-c)]">Contact</a></li>
+          <li><a href="#feedback" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-c)]">References</a></li>
+          <li><a href="#privacy" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-c)]">Privacy policy</a></li>
+          <li><a href="#terms" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-c)]">Terms of use</a></li>
+          <li><a href="sitemap.xml" class="cursor-pointer muted transition-all hover:text-[color:var(--grad-c)]">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- SEO link row -->
+    <div class="divider my-10"></div>
+    <p class="label-caps faint">Hire a fullstack engineer for</p>
+    <ul class="mt-4 flex flex-wrap gap-x-2 gap-y-2 text-xs">
+      <li><a href="#work" class="glass cursor-pointer px-3 py-1.5 muted transition-all hover:text-[color:var(--text)]">Next.js developer Vietnam</a></li>
+      <li><a href="#work" class="glass cursor-pointer px-3 py-1.5 muted transition-all hover:text-[color:var(--text)]">React engineer Da Nang</a></li>
+      <li><a href="#work" class="glass cursor-pointer px-3 py-1.5 muted transition-all hover:text-[color:var(--text)]">Nest.js microservices</a></li>
+      <li><a href="#work" class="glass cursor-pointer px-3 py-1.5 muted transition-all hover:text-[color:var(--text)]">TypeScript contractor</a></li>
+      <li><a href="#work" class="glass cursor-pointer px-3 py-1.5 muted transition-all hover:text-[color:var(--text)]">Multi-tenant SaaS developer</a></li>
+      <li><a href="#work" class="glass cursor-pointer px-3 py-1.5 muted transition-all hover:text-[color:var(--text)]">Micro-frontend architect</a></li>
+      <li><a href="#work" class="glass cursor-pointer px-3 py-1.5 muted transition-all hover:text-[color:var(--text)]">Stripe integration specialist</a></li>
+      <li><a href="#work" class="glass cursor-pointer px-3 py-1.5 muted transition-all hover:text-[color:var(--text)]">Vue &amp; Nuxt 3 developer</a></li>
+    </ul>
+
+    <div class="divider my-10"></div>
+    <div class="flex flex-col items-center justify-between gap-4 text-xs sm:flex-row">
+      <p class="faint">© 2026 Tran Quoc Thoai. All rights reserved.</p>
+      <ul class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <li><a href="#privacy" class="cursor-pointer faint transition-all hover:text-[color:var(--text)]">Privacy</a></li>
+        <li><a href="#terms" class="cursor-pointer faint transition-all hover:text-[color:var(--text)]">Terms</a></li>
+        <li><a href="#contact" class="cursor-pointer faint transition-all hover:text-[color:var(--text)]">Contact</a></li>
+        <li><a href="#top" class="cursor-pointer faint transition-all hover:text-[color:var(--text)]">Back to top</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Theme toggle (light / dark, remembers choice) ---------- */
+(function(){
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  const sun = document.getElementById('iconSun');
+  const moon = document.getElementById('iconMoon');
+  const stored = localStorage.getItem('aurora-theme');
+  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+
+  function apply(dark){
+    root.classList.toggle('dark', dark);
+    sun.classList.toggle('hidden', !dark);
+    moon.classList.toggle('hidden', dark);
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0a0b12' : '#f4f6fb');
+  }
+  apply(stored ? stored === 'dark' : !prefersLight);
+
+  btn.addEventListener('click', function(){
+    const dark = !root.classList.contains('dark');
+    apply(dark);
+    localStorage.setItem('aurora-theme', dark ? 'dark' : 'light');
+  });
+})();
+
+/* ---------- Mobile menu ---------- */
+(function(){
+  const btn = document.getElementById('menuBtn');
+  const menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', function(){
+    const open = menu.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('.mobile-link').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded','false');
+    });
+  });
+})();
+
+/* ---------- Staggered reveal on scroll ---------- */
+(function(){
+  const items = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry, i){
+      if(entry.isIntersecting){
+        setTimeout(function(){ entry.target.classList.add('in'); }, i * 100);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
