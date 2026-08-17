@@ -1,0 +1,185 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - heading "Tran Quoc Thoai" [level=1] [ref=e3]
+    - paragraph [ref=e4]: Fullstack JavaScript Engineer — Next.js · Nest.js · TypeScript
+    - paragraph [ref=e5]:
+      - text: Da Nang, Vietnam (UTC+7)·
+      - generic [ref=e6]:
+        - link "quocthoaitran@gmail.com" [ref=e7] [cursor=pointer]:
+          - /url: mailto:quocthoaitran@gmail.com
+        - text: ·
+      - text: +84 327 005 115·
+      - generic [ref=e8]:
+        - link "github.com/ThoaiTran" [ref=e9] [cursor=pointer]:
+          - /url: https://github.com/ThoaiTran
+        - text: ·
+      - link "linkedin.com/in/thoaitran" [ref=e11] [cursor=pointer]:
+        - /url: https://www.linkedin.com/in/thoaitran
+  - generic [ref=e12]:
+    - heading "Summary" [level=2] [ref=e13]
+    - paragraph [ref=e14]: "Fullstack JavaScript engineer with 6+ years building multi-tenant SaaS, micro-frontend architectures and design systems for product teams in the UK, Malaysia, Australia and Hong Kong. I own features end to end — Next.js on the front, Nest.js microservices behind — and I am usually the person brought in when a live system has to keep running while it changes: legacy migrations, VAPT security cycles, payment integrations and accessibility work on platforms serving over a million users."
+  - generic [ref=e15]:
+    - heading "Technical Skills" [level=2] [ref=e16]
+    - generic [ref=e17]:
+      - term [ref=e18]: Frontend
+      - definition [ref=e19]: React, Next.js, Vue / Nuxt 3, Angular, TypeScript, TailwindCSS, micro-frontends, mono-repo, Zustand, React Query, Recoil, Mantine UI, Chakra UI, i18n, WCAG accessibility
+      - term [ref=e20]: Backend
+      - definition [ref=e21]: Node.js, Nest.js, microservices, Kafka, Redis, RESTful APIs, OOP and design patterns
+      - term [ref=e22]: Data
+      - definition [ref=e23]: PostgreSQL, MySQL, NoSQL
+      - term [ref=e24]: Payments
+      - definition [ref=e25]: Stripe (payments and subscriptions), Braintree Web, Google Pay, Xero invoicing
+      - term [ref=e26]: Testing & perf
+      - definition [ref=e27]: Jest, Cypress, Enzyme, Lighthouse budgets, Selenium
+      - term [ref=e28]: Platform
+      - definition [ref=e29]: Docker, Git CLI and Git flow, multi-environment release management, Builder.io, GrapesJS, Webflow / Wized / Xano
+      - term [ref=e30]: Ways of working
+      - definition [ref=e31]: Distributed teams across four countries, teams of 2–30, AI tooling to move faster on unfamiliar stacks
+  - generic [ref=e32]:
+    - heading "Experience" [level=2] [ref=e33]
+    - generic [ref=e34]:
+      - generic [ref=e35]:
+        - paragraph [ref=e36]: Fullstack Software Engineer — Digital Unicorn
+        - generic [ref=e37]: 10/2025 – Present
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - link "Sell it today ↗" [ref=e41] [cursor=pointer]:
+            - /url: https://app.sell.it.today/
+          - generic [ref=e42]: 05/2026 – Present · team of 20
+        - paragraph [ref=e43]: "One system to sell, get paid and run a business: CRM with pages and funnels, payments, invoicing and accounts, plus automations and AI. Also covers marketing campaigns, LMS, booking and calendar management, an affiliate program, subscriptions, workspace and user management, feedback and RSVP."
+        - list [ref=e44]:
+          - listitem [ref=e45]: Design and implement features across the Next.js frontend and the Nest.js microservice backend.
+          - listitem [ref=e46]: "Built for a European market: Google and Microsoft SSO, multi-language UI, light and dark themes, GDPR compliance and EU hosting."
+        - paragraph [ref=e47]: "Stack: Next.js, Nest.js microservices, Kafka, Redis, Stripe.js, GrapesJS"
+      - generic [ref=e48]:
+        - generic [ref=e49]:
+          - link "MyTry — Test Drive Booking ↗" [ref=e51] [cursor=pointer]:
+            - /url: https://mytry.volcanly.me/fr
+          - generic [ref=e52]: 02/2026 – 04/2026 · team of 10
+        - paragraph [ref=e53]: Multi-tenant SaaS for the French market where drivers book real test drives for cars and two-wheelers, filtering by brand, model, city and powertrain, with slots confirmed instantly and no card required.
+        - list [ref=e54]:
+          - listitem [ref=e55]: Built the responsive Next.js UI on a Nest.js backend, covering real-time booking workflows, scheduling and availability management.
+          - listitem [ref=e56]: Shipped embeddable iFrame widgets so dealer and partner sites could host the booking flow directly.
+          - listitem [ref=e57]: Integrated Google Maps and HubSpot CRM; delivered dealer dashboards for inventory, lead tracking and performance analytics.
+        - paragraph [ref=e58]: "Stack: Next.js, Nest.js, Google Maps, HubSpot, i18n"
+      - generic [ref=e59]:
+        - generic [ref=e60]:
+          - generic [ref=e61]: B2B Shop and Portals
+          - generic [ref=e62]: 12/2025 – 01/2026 · team of 4
+        - paragraph [ref=e63]: Service management platform covering the whole lifecycle of web hosting and development services.
+        - list [ref=e64]:
+          - listitem [ref=e65]: Implemented domain registration and renewals through TPP/Xano, hosting plans on Stripe subscriptions, and maintenance plans with time tracking and hourly billing.
+          - listitem [ref=e66]: Automated finance and support with Stripe live payments, Xero invoicing and ClickUp ticketing.
+        - paragraph [ref=e67]: "Stack: Webflow, Wized, Xano, Stripe"
+      - generic [ref=e68]:
+        - generic [ref=e69]:
+          - generic [ref=e70]: HR Management Portal
+          - generic [ref=e71]: 10/2025 – 12/2025 · team of 5
+        - paragraph [ref=e72]: "Internal portal centralising company HR data: employee records, projects, time-off schedules, overtime entries and holidays, with self-service leave and OT requests for staff."
+        - list [ref=e73]:
+          - listitem [ref=e74]: Implemented and extended the UI component library; resolved defects and optimised the codebase.
+        - paragraph [ref=e75]: "Stack: Nuxt 3, TypeScript, Node.js"
+    - generic [ref=e76]:
+      - generic [ref=e77]:
+        - paragraph [ref=e78]: Software Engineer — SmartDev, Da Nang Branch
+        - generic [ref=e79]: 03/2022 – 09/2025
+      - generic [ref=e80]:
+        - generic [ref=e81]:
+          - generic [ref=e82]: CTOS Applications (Malaysia)
+          - generic [ref=e83]: 11/2023 – 05/2025 · team of 20–30
+        - paragraph [ref=e84]: Malaysia's leading credit reporting agency, regulated by the Registrar of Credit Reporting Agencies, serving over a million users across consumer and business portals — credit reports and scores, the SecureID fraud-monitoring subscription, and loan and credit-card marketplaces.
+        - list [ref=e85]:
+          - listitem [ref=e86]: Designed and built the micro-frontend architecture that decoupled the legacy platform, moving the ecosystem onto a mono-repo.
+          - listitem [ref=e87]: Delivered new features across multiple linked applications sharing one credit-data backbone.
+          - listitem [ref=e88]: "Kept the live system healthy: resolved vulnerabilities across VAPT security cycles, handled BAU tickets and web server incidents."
+        - paragraph [ref=e89]: "Stack: Next.js, Angular, BackboneJS, TypeScript, Tailwind, Bootstrap, micro-frontend, mono-repo, Zustand"
+      - generic [ref=e90]:
+        - generic [ref=e91]:
+          - link "Magic Memories (UK) ↗" [ref=e93] [cursor=pointer]:
+            - /url: https://shop.magicmemories.com/
+          - generic [ref=e94]: 01/2025 – 09/2025 · team of 20
+        - paragraph [ref=e95]: Photo-access portal where visitors retrieve moments captured at events, attractions and experiences by entering a photo code or scanning a QR, then keep them in an account. Runs in multiple languages and currencies for a global audience.
+        - list [ref=e96]:
+          - listitem [ref=e97]: Integrated Builder.io with Next.js so non-developer admins could compose new pages from real production components.
+          - listitem [ref=e98]: Designed and developed the multi-tenant layer serving each venue's branded experience.
+          - listitem [ref=e99]: Implemented a custom Google Pay checkout UI on Braintree Web; wrote unit tests.
+        - paragraph [ref=e100]: "Stack: Next.js, Builder.io, Mantine UI, Recoil, React Query, TailwindCSS, Braintree Web, TypeScript"
+      - generic [ref=e101]:
+        - generic [ref=e102]:
+          - generic [ref=e103]: Selazar (UK)
+          - generic [ref=e104]: 02/2023 – 11/2023 · team of 6
+        - paragraph [ref=e105]: End-to-end fulfilment platform helping eCommerce businesses compete with larger brands.
+        - list [ref=e106]:
+          - listitem [ref=e107]: Migrated a dated React application to a modern stack, replacing outdated libraries and lifting performance.
+          - listitem [ref=e108]: Rebuilt and extended the UI; integrated the Stripe payment gateway.
+        - paragraph [ref=e109]: "Stack: React, Chakra UI, Stripe, TypeScript, Jest, Lighthouse"
+      - generic [ref=e110]:
+        - generic [ref=e111]:
+          - generic [ref=e112]: Drivvn Car Comparison (UK)
+          - generic [ref=e113]: 02/2022 – 11/2022 · team of 12
+        - paragraph [ref=e114]: Digital automotive platform building vehicle comparison and electric-vehicle recommendation tools from a single multi-tenant codebase. Brands served include Audi, Volvo and Motability.
+        - list [ref=e115]:
+          - listitem [ref=e116]: Worked with the UK team to design and build the multi-tenant system, then implemented the UI and features for each brand tenant.
+          - listitem [ref=e117]: Took the Motability journey deep on accessibility so disabled drivers could complete it unaided.
+          - listitem [ref=e118]: Integrated the Google Maps API; improved web performance against Lighthouse budgets.
+        - paragraph [ref=e119]: "Stack: Next.js, TypeScript, Enzyme, Cypress, Lighthouse, Docker"
+    - generic [ref=e120]:
+      - generic [ref=e121]:
+        - paragraph [ref=e122]: Software Engineer — FPT Software, Da Nang Branch
+        - generic [ref=e123]: 08/2021 – 02/2022
+      - generic [ref=e124]:
+        - generic [ref=e125]:
+          - generic [ref=e126]: HSBC Bank Application (Hong Kong)
+          - generic [ref=e127]: 08/2021 – 02/2022 · team of 20
+        - paragraph [ref=e128]: Internal portal for administrators to manage user information.
+        - list [ref=e129]:
+          - listitem [ref=e130]: Implemented and extended UI components; wrote unit tests and optimised the codebase.
+        - paragraph [ref=e131]: "Stack: React, TypeScript, Java"
+    - generic [ref=e132]:
+      - generic [ref=e133]:
+        - paragraph [ref=e134]: Software Engineer — Orient Software, Da Nang Branch
+        - generic [ref=e135]: 05/2019 – 07/2021
+      - generic [ref=e136]:
+        - generic [ref=e137]:
+          - generic [ref=e138]: Marketplacer (Australia)
+          - generic [ref=e139]: 05/2019 – 07/2021 · team of 20
+        - paragraph [ref=e140]: eCommerce marketplace where shoppers buy across sellers and retailers open their own shop, syncing product data, invoices and orders from Magento, Salesforce, BigCommerce and WooCommerce.
+        - list [ref=e141]:
+          - listitem [ref=e142]: Implemented and extended UI components across the buyer and retailer experiences.
+          - listitem [ref=e143]: Built the connectors that synchronised catalogue and order data from external platforms.
+          - listitem [ref=e144]: Wrote unit tests and optimised the codebase.
+        - paragraph [ref=e145]: "Stack: Ruby on Rails, React, PostgreSQL, Docker"
+    - generic [ref=e146]:
+      - generic [ref=e147]:
+        - paragraph [ref=e148]: Freelance Frontend Developer
+        - generic [ref=e149]: 03/2021 – 09/2022
+      - paragraph [ref=e150]: Alongside full-time roles at Orient Software and FPT Software.
+      - generic [ref=e151]:
+        - generic [ref=e152]:
+          - generic [ref=e153]: Beli Fiat
+          - generic [ref=e154]: 05/2022 – 09/2022 · team of 2
+        - paragraph [ref=e155]: Web application for buying USDT and other cryptocurrencies.
+        - list [ref=e156]:
+          - listitem [ref=e157]: Built the UI and connected the MetaMask extension for wallet access.
+        - paragraph [ref=e158]: "Stack: React, TypeScript, Ant Design"
+      - generic [ref=e159]:
+        - generic [ref=e160]:
+          - generic [ref=e161]: Product Authenticity Checker
+          - generic [ref=e162]: 01/2022 – 05/2022 · team of 2
+        - paragraph [ref=e163]: Web application where users photograph a product to verify whether it is genuine.
+        - list [ref=e164]:
+          - listitem [ref=e165]: Implemented the UI and handled camera capture and QR code scanning in the browser.
+        - paragraph [ref=e166]: "Stack: Vue, Quasar v1, Firebase, QR code, ChartJS"
+      - generic [ref=e167]:
+        - generic [ref=e168]:
+          - generic [ref=e169]: Roofer Intel
+          - generic [ref=e170]: 03/2021 – 08/2021 · team of 3
+        - paragraph [ref=e171]: Automation suite covering every existing feature of the company's product.
+        - list [ref=e172]:
+          - listitem [ref=e173]: Wrote the scripts driving each feature from its test cases; reported and analysed results.
+        - paragraph [ref=e174]: "Stack: Python, Selenium, ChromeDriver"
+  - generic [ref=e175]:
+    - heading "Education" [level=2] [ref=e176]
+    - generic [ref=e177]:
+      - generic [ref=e178]: Da Nang University of Science and Technology — Faculty of Information Technology
+      - generic [ref=e179]: Graduated 2020

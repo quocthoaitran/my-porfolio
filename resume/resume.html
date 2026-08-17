@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Tran Quoc Thoai — Fullstack JavaScript Engineer</title>
+<style>
+  /* Print-first résumé: A4, selectable text, no images — stays ATS-parseable. */
+  @page {
+    size: A4;
+    margin: 10mm 12mm;
+  }
+
+  :root {
+    --ink: #14161d;
+    --muted: #4a5064;
+    --faint: #6b7183;
+    --rule: #d8dbe4;
+    --accent: #0b5fbe;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 8.9pt;
+    line-height: 1.3;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+
+  /* ---------- header ---------- */
+  header { margin-bottom: 7pt; }
+
+  h1 {
+    font-size: 18pt;
+    line-height: 1.1;
+    letter-spacing: -0.4pt;
+    margin: 0;
+  }
+
+  .role {
+    font-size: 9.6pt;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 1.5pt 0 4pt;
+  }
+
+  .contact {
+    font-size: 9pt;
+    color: var(--muted);
+  }
+
+  .contact span::after {
+    content: '·';
+    margin: 0 5pt;
+    color: var(--rule);
+  }
+
+  .contact span:last-child::after { content: ''; margin: 0; }
+
+  /* ---------- sections ---------- */
+  h2 {
+    font-size: 8.4pt;
+    font-weight: 700;
+    letter-spacing: 1.3pt;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 9pt 0 4pt;
+    padding-bottom: 2pt;
+    border-bottom: 0.75pt solid var(--rule);
+  }
+
+  p { margin: 0 0 4pt; }
+
+  .summary { color: var(--muted); }
+
+  /* ---------- skills ---------- */
+  .skills { display: grid; grid-template-columns: 72pt 1fr; gap: 1.5pt 8pt; }
+  .skills dt { font-weight: 700; color: var(--ink); }
+  .skills dd { margin: 0; color: var(--muted); }
+
+  /* ---------- experience ---------- */
+  /* Jobs may split across pages; individual projects and headings may not —
+     keeping whole jobs together wasted a third of a page. */
+  .job { margin-top: 7pt; }
+  .job-head, .project-head { break-after: avoid; }
+  h2 { break-after: avoid; }
+
+  .job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10pt;
+  }
+
+  .job-title { font-size: 9.8pt; font-weight: 700; margin: 0; }
+  .job-meta { font-size: 8.8pt; color: var(--faint); white-space: nowrap; }
+  .job-note { font-size: 8.8pt; color: var(--faint); margin: 1pt 0 0; }
+
+  .project { margin-top: 4.5pt; break-inside: avoid; }
+
+  .project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10pt;
+  }
+
+  .project-name { font-weight: 700; }
+  .project-name a { color: var(--ink); }
+  .project-name a::after { content: ' ↗'; color: var(--accent); font-size: 7.5pt; }
+  .project-meta { font-size: 8.6pt; color: var(--faint); white-space: nowrap; }
+
+  .project p.what { margin: 1.5pt 0 2.5pt; color: var(--muted); }
+
+  ul { margin: 0 0 0 12pt; padding: 0; }
+  li { margin-bottom: 1pt; }
+
+  .stack {
+    font-size: 8.6pt;
+    color: var(--faint);
+    margin-top: 2.5pt;
+  }
+
+  .stack b { color: var(--muted); font-weight: 600; }
+
+  /* ---------- education ---------- */
+  .edu { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Tran Quoc Thoai</h1>
+  <p class="role">Fullstack JavaScript Engineer — Next.js · Nest.js · TypeScript</p>
+  <p class="contact">
+    <span>Da Nang, Vietnam (UTC+7)</span>
+    <span><a href="mailto:quocthoaitran@gmail.com">quocthoaitran@gmail.com</a></span>
+    <span>+84 327 005 115</span>
+    <span><a href="https://github.com/ThoaiTran">github.com/ThoaiTran</a></span>
+    <span><a href="https://www.linkedin.com/in/thoaitran">linkedin.com/in/thoaitran</a></span>
+  </p>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p class="summary">
+    Fullstack JavaScript engineer, 6+ years building multi-tenant SaaS and micro-frontend architectures for
+    product teams in the UK, Malaysia, Australia and Hong Kong. Next.js on the front, Nest.js microservices
+    behind. Usually brought in when a live system has to keep running while it changes — legacy migrations,
+    VAPT security cycles, payment integrations and accessibility on platforms serving over a million users.
+  </p>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <dl class="skills">
+    <dt>Frontend</dt>
+    <dd>React, Next.js, Vue / Nuxt 3, Angular, TypeScript, TailwindCSS, micro-frontends, mono-repo, Zustand,
+      React Query, Recoil, Mantine UI, Chakra UI, i18n, WCAG accessibility</dd>
+
+    <dt>Backend</dt>
+    <dd>Node.js, Nest.js, microservices, Kafka, Redis, RESTful APIs, OOP and design patterns</dd>
+
+    <dt>Data &amp; payments</dt>
+    <dd>PostgreSQL, MySQL, NoSQL, Stripe (payments and subscriptions), Braintree Web, Google Pay, Xero</dd>
+
+    <dt>Testing &amp; perf</dt>
+    <dd>Jest, Cypress, Enzyme, Lighthouse budgets, Selenium</dd>
+
+    <dt>Platform</dt>
+    <dd>Docker, Git CLI and Git flow, multi-environment releases, Builder.io, GrapesJS, Webflow / Wized / Xano</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head">
+      <p class="job-title">Fullstack Software Engineer — Digital Unicorn</p>
+      <span class="job-meta">10/2025 – Present</span>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name"><a href="https://app.sell.it.today/">Sell it today</a></span>
+        <span class="project-meta">05/2026 – Present · team of 20</span>
+      </div>
+      <p class="what">
+        Business platform combining CRM, pages and funnels, payments, invoicing and accounts with automations
+        and AI — plus marketing campaigns, LMS, booking, an affiliate program, subscriptions and workspace
+        management.
+      </p>
+      <ul>
+        <li>Design and implement features across the Next.js frontend and the Nest.js microservice backend.</li>
+        <li>Built for a European market: Google and Microsoft SSO, multi-language UI, light and dark themes,
+          GDPR compliance and EU hosting.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Next.js, Nest.js microservices, Kafka, Redis, Stripe.js, GrapesJS</p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name"><a href="https://mytry.volcanly.me/fr">MyTry — Test Drive Booking</a></span>
+        <span class="project-meta">02/2026 – 04/2026 · team of 10</span>
+      </div>
+      <p class="what">
+        Multi-tenant SaaS for the French market: drivers book test drives for cars and two-wheelers, filtering
+        by brand, model, city and powertrain, with slots confirmed instantly.
+      </p>
+      <ul>
+        <li>Built the responsive Next.js UI on a Nest.js backend, covering real-time booking workflows,
+          scheduling and availability management.</li>
+        <li>Shipped embeddable iFrame widgets so dealer and partner sites could host the booking flow directly.</li>
+        <li>Integrated Google Maps and HubSpot CRM; delivered dealer dashboards for inventory, leads and
+          performance analytics.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Next.js, Nest.js, Google Maps, HubSpot, i18n</p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name">B2B Shop and Portals</span>
+        <span class="project-meta">12/2025 – 01/2026 · team of 4</span>
+      </div>
+      <p class="what">Service platform covering the full lifecycle of web hosting and development services.</p>
+      <ul>
+        <li>Built domain registration and renewals via TPP/Xano, hosting plans on Stripe subscriptions, and
+          maintenance plans with time tracking and hourly billing.</li>
+        <li>Automated finance and support through Stripe, Xero invoicing and ClickUp ticketing.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Webflow, Wized, Xano, Stripe</p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name">HR Management Portal</span>
+        <span class="project-meta">10/2025 – 12/2025 · team of 5</span>
+      </div>
+      <p class="what">
+        Internal portal centralising employee records, projects, time-off, overtime and holidays, with
+        self-service leave and OT requests. Built and extended the UI component library.
+      </p>
+      <p class="stack"><b>Stack:</b> Nuxt 3, TypeScript, Node.js</p>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <p class="job-title">Software Engineer — SmartDev, Da Nang Branch</p>
+      <span class="job-meta">03/2022 – 09/2025</span>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name">CTOS Applications (Malaysia)</span>
+        <span class="project-meta">11/2023 – 05/2025 · team of 20–30</span>
+      </div>
+      <p class="what">
+        Malaysia's leading credit reporting agency, regulated by the Registrar of Credit Reporting Agencies,
+        serving over a million users — credit reports and scores, the SecureID fraud-monitoring subscription,
+        and loan and credit-card marketplaces.
+      </p>
+      <ul>
+        <li>Designed and built the micro-frontend architecture that decoupled the legacy platform, moving the
+          ecosystem onto a mono-repo.</li>
+        <li>Delivered new features across multiple linked applications sharing one credit-data backbone.</li>
+        <li>Kept the live system healthy: resolved vulnerabilities across VAPT security cycles, handled BAU
+          tickets and web server incidents.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Next.js, Angular, BackboneJS, TypeScript, Tailwind, Bootstrap,
+        micro-frontend, mono-repo, Zustand</p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name"><a href="https://shop.magicmemories.com/">Magic Memories (UK)</a></span>
+        <span class="project-meta">01/2025 – 09/2025 · team of 20</span>
+      </div>
+      <p class="what">
+        Photo-access portal where visitors retrieve moments captured at events and attractions via a photo
+        code or QR scan, then keep them in an account. Multi-language and multi-currency.
+      </p>
+      <ul>
+        <li>Integrated Builder.io with Next.js so non-developer admins could compose new pages from real
+          production components.</li>
+        <li>Designed and developed the multi-tenant layer serving each venue's branded experience.</li>
+        <li>Implemented a custom Google Pay checkout UI on Braintree Web; wrote unit tests.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Next.js, Builder.io, Mantine UI, Recoil, React Query, TailwindCSS,
+        Braintree Web, TypeScript</p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name">Selazar (UK)</span>
+        <span class="project-meta">02/2023 – 11/2023 · team of 6</span>
+      </div>
+      <p class="what">End-to-end fulfilment platform helping eCommerce businesses compete with larger brands.</p>
+      <ul>
+        <li>Migrated a dated React application to a modern stack, replacing outdated libraries and lifting
+          performance.</li>
+        <li>Rebuilt and extended the UI; integrated the Stripe payment gateway.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> React, Chakra UI, Stripe, TypeScript, Jest, Lighthouse</p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name">Drivvn Car Comparison (UK)</span>
+        <span class="project-meta">02/2022 – 11/2022 · team of 12</span>
+      </div>
+      <p class="what">
+        Vehicle comparison and EV recommendation tools served from one multi-tenant codebase to brands
+        including Audi, Volvo and Motability.
+      </p>
+      <ul>
+        <li>Worked with the UK team to design and build the multi-tenant system, then implemented the UI and
+          features for each brand tenant.</li>
+        <li>Took the Motability journey deep on accessibility so disabled drivers could complete it unaided.</li>
+        <li>Integrated the Google Maps API; improved web performance against Lighthouse budgets.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Next.js, TypeScript, Enzyme, Cypress, Lighthouse, Docker</p>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <p class="job-title">Software Engineer — FPT Software, Da Nang Branch</p>
+      <span class="job-meta">08/2021 – 02/2022</span>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name">HSBC Bank Application (Hong Kong)</span>
+        <span class="project-meta">08/2021 – 02/2022 · team of 20</span>
+      </div>
+      <p class="what">
+        Internal portal for administrators to manage user information. Implemented and extended UI components,
+        wrote unit tests and optimised the codebase.
+      </p>
+      <p class="stack"><b>Stack:</b> React, TypeScript, Java</p>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <p class="job-title">Software Engineer — Orient Software, Da Nang Branch</p>
+      <span class="job-meta">05/2019 – 07/2021</span>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name">Marketplacer (Australia)</span>
+        <span class="project-meta">05/2019 – 07/2021 · team of 20</span>
+      </div>
+      <p class="what">
+        eCommerce marketplace where shoppers buy across sellers and retailers open their own shop, syncing
+        products, invoices and orders from Magento, Salesforce, BigCommerce and WooCommerce.
+      </p>
+      <ul>
+        <li>Implemented and extended UI components across the buyer and retailer experiences.</li>
+        <li>Built the connectors synchronising catalogue and order data from external platforms; wrote unit
+          tests.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Ruby on Rails, React, PostgreSQL, Docker</p>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <p class="job-title">Freelance Frontend Developer</p>
+      <span class="job-meta">03/2021 – 09/2022</span>
+    </div>
+    <p class="job-note">Alongside full-time roles at Orient Software and FPT Software.</p>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name">Beli Fiat</span>
+        <span class="project-meta">05/2022 – 09/2022 · team of 2</span>
+      </div>
+      <p class="what">
+        Web application for buying USDT and other cryptocurrencies. Built the UI and connected the MetaMask
+        extension for wallet access.
+      </p>
+      <p class="stack"><b>Stack:</b> React, TypeScript, Ant Design</p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name">Product Authenticity Checker</span>
+        <span class="project-meta">01/2022 – 05/2022 · team of 2</span>
+      </div>
+      <p class="what">
+        Web application where users photograph a product to verify it is genuine. Implemented the UI and
+        handled camera capture and QR scanning in the browser.
+      </p>
+      <p class="stack"><b>Stack:</b> Vue, Quasar v1, Firebase, QR code, ChartJS</p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-name">Roofer Intel</span>
+        <span class="project-meta">03/2021 – 08/2021 · team of 3</span>
+      </div>
+      <p class="what">
+        Automation suite covering every existing feature of the company's product. Wrote the scripts driving
+        each feature from its test cases; reported and analysed results.
+      </p>
+      <p class="stack"><b>Stack:</b> Python, Selenium, ChromeDriver</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="edu">
+    <span><b>Da Nang University of Science and Technology</b> — Faculty of Information Technology</span>
+    <span class="job-meta">Graduated 2020</span>
+  </div>
+</section>
+
+</body>
+</html>

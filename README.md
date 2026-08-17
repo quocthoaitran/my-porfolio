@@ -113,3 +113,16 @@ dependencies — the site keeps reading content through `next-sanity` alone.
 - `index.html` is the original single-file static version, kept for reference. It is not served.
 - Testimonial quotes are illustrative summaries, not attributed to named people. Replace them in the CMS
   with real quotes before publishing.
+
+## Résumé
+
+`resume/resume.html` is the source. It is print-first (A4, selectable text, no images, ATS-parseable) and
+renders to the PDF the site links from `public/`:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+  --print-to-pdf="$PWD/public/Tran-Quoc-Thoai-Fullstack-Engineer.pdf" "file://$PWD/resume/resume.html"
+```
+
+Edit the HTML, re-run the command, and the download updates. The original
+`ThoaiTran.docx.pdf` is kept at the repo root as the pre-rewrite reference.
