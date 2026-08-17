@@ -23,7 +23,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: 'Missing _type' }, { status: 400 })
     }
 
-    revalidateTag(body._type)
+    // Next 16 requires an explicit cache-life profile alongside the tag.
+    revalidateTag(body._type, 'max')
     return NextResponse.json({ revalidated: true, type: body._type })
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown error'

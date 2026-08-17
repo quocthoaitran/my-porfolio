@@ -2,23 +2,22 @@
   "name": "thoai-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Aurora UI portfolio for Tran Quoc Thoai — Next.js 15 + Sanity headless CMS",
+  "description": "Aurora UI portfolio for Tran Quoc Thoai — Next.js 16 + Sanity headless CMS",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@sanity/image-url": "^1.1.0",
-    "@sanity/vision": "^3.68.0",
-    "next": "15.1.6",
-    "next-sanity": "^9.8.44",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
-    "sanity": "^3.68.0",
-    "styled-components": "^6.1.14"
+    "@sanity/image-url": "^2.1.1",
+    "@sanity/vision": "^6.9.2",
+    "next": "^16.3.1",
+    "next-sanity": "^13.3.3",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "sanity": "^6.9.2",
+    "styled-components": "^6.5.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",

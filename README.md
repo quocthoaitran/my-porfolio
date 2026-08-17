@@ -1,6 +1,6 @@
 # Tran Quoc Thoai — Portfolio
 
-Aurora UI portfolio site. **Next.js 15 (App Router, TypeScript) · Tailwind CSS v4 · Sanity headless CMS.**
+Aurora UI portfolio site. **Next.js 16 (App Router, TypeScript) · Tailwind CSS v4 · Sanity headless CMS.**
 
 Content lives in the CMS, but the site ships with the full résumé already seeded locally — it renders
 correctly with **zero configuration** and switches to CMS data the moment credentials exist.
@@ -65,7 +65,7 @@ Every image is optional and has a designed placeholder, so the layout is already
 | Where | CMS field | Placeholder until uploaded |
 | --- | --- | --- |
 | Hero visual | `siteSettings.avatar` | animated conic-gradient orb |
-| Project covers | `project.cover` | aurora gradient panel with a "media soon" chip |
+| Project covers | `project.cover` | screenshot in `public/projects/` via `project.coverUrl`, else an aurora gradient panel |
 | Testimonial avatars | `testimonial.avatar` | gradient initials |
 | Social preview | `siteSettings.ogImage` | omitted from OG tags |
 
@@ -94,6 +94,19 @@ npm run build      # production build
 npm start          # serve the build
 npm run typecheck  # tsc --noEmit
 ```
+
+## Dependencies & security
+
+Next.js is pinned to a release outside every current advisory range — Vercel's deployment scanner blocks
+older 15.x builds (critical RCE in the React flight protocol, middleware authorization bypass). Keep it
+current; `npm audit` should always report zero findings for `next`.
+
+The remaining `npm audit` entries all come from the Sanity **Studio toolchain** (`@sanity/cli`,
+`@sanity/workbench-cli`, module-federation, `js-yaml`, `undici`). That code is build/CLI tooling and is not
+part of the deployed request path, and `npm audit fix --force` would *downgrade* Sanity rather than fix it.
+If they need to reach zero, move the Studio to its own repo (`npm create sanity@latest`), delete
+`app/studio` plus `sanity.config.ts`, and drop `sanity`, `@sanity/vision` and `styled-components` from
+dependencies — the site keeps reading content through `next-sanity` alone.
 
 ## Notes
 

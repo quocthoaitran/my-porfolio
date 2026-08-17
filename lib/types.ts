@@ -1,4 +1,4 @@
-import type { SanityImageSource } from '@sanity/image-url/lib/types/types'
+import type { SanityImageSource } from '@sanity/image-url'
 
 export type Accent = 'blue' | 'magenta' | 'cyan' | 'amber' | 'violet'
 export type IconName = 'grid' | 'code' | 'bolt' | 'shield' | 'layers'
