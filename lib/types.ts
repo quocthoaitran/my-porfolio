@@ -83,26 +83,11 @@ export interface Testimonial {
   order: number
 }
 
-export interface PricingTier {
-  _id: string
-  title: string
-  tagline: string
-  price: string
-  unit: string
-  features: string[]
-  ctaLabel: string
-  highlighted: boolean
-  badge?: string
-  accent: Accent
-  order: number
-}
-
 export interface SiteContent {
   settings: SiteSettings
   capabilities: Capability[]
   projects: Project[]
   experience: Experience[]
   testimonials: Testimonial[]
-  pricing: PricingTier[]
   source: 'cms' | 'fallback'
 }

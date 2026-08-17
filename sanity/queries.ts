@@ -28,6 +28,3 @@ export const testimonialsQuery = groq`*[_type == "testimonial"] | order(order as
   _id, quote, author, context, initials, avatar, accent, order
 }`
 
-export const pricingQuery = groq`*[_type == "pricingTier"] | order(order asc, _createdAt asc){
-  _id, title, tagline, price, unit, features, ctaLabel, highlighted, badge, accent, order
-}`

@@ -1,7 +1,6 @@
 import type {
   Capability,
   Experience,
-  PricingTier,
   Project,
   SiteSettings,
   Testimonial,
@@ -303,59 +302,3 @@ export const fallbackTestimonials: Testimonial[] = [
   },
 ]
 
-export const fallbackPricing: PricingTier[] = [
-  {
-    _id: 'tier-1',
-    title: 'Focused Sprint',
-    tagline: 'A bounded problem with a deadline.',
-    price: '$32',
-    unit: '/ hour',
-    features: [
-      'Feature build or bug-fix sprint',
-      'Performance & Lighthouse audit',
-      'Code review & written recommendations',
-      'Minimum 20 hours',
-    ],
-    ctaLabel: 'Start a sprint',
-    highlighted: false,
-    accent: 'cyan',
-    order: 0,
-  },
-  {
-    _id: 'tier-2',
-    title: 'Embedded Engineer',
-    tagline: 'I join your team and own a slice of the product.',
-    price: '$4,200',
-    unit: '/ month',
-    features: [
-      'Full-time, 160 hours a month',
-      'Fullstack: Next.js frontend + Nest.js services',
-      '4h overlap with EU or APAC hours',
-      'Sprint ceremonies, code review, unit tests',
-      'Docker-based release support',
-    ],
-    ctaLabel: 'Book an intro call',
-    highlighted: true,
-    badge: 'MOST REQUESTED',
-    accent: 'magenta',
-    order: 1,
-  },
-  {
-    _id: 'tier-3',
-    title: 'Platform Build',
-    tagline: 'Zero to production, fixed scope.',
-    price: 'From $12k',
-    unit: '/ project',
-    features: [
-      'Multi-tenant SaaS architecture',
-      'Stripe billing & subscriptions',
-      'Admin dashboards & analytics',
-      'CI/CD, Docker, handover documentation',
-      '30 days post-launch support',
-    ],
-    ctaLabel: 'Scope a build',
-    highlighted: false,
-    accent: 'amber',
-    order: 2,
-  },
-]

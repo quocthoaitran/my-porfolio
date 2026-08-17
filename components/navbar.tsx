@@ -12,7 +12,7 @@ const links = [
   { href: '#capabilities', label: 'Capabilities' },
   { href: '#experience', label: 'Experience' },
   { href: '#feedback', label: 'Feedback' },
-  { href: '#engage', label: 'Engagements' },
+  { href: '#contact', label: 'Contact' },
 ]
 
 export function Navbar({ settings }: { settings: SiteSettings }) {

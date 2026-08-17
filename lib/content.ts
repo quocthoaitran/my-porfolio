@@ -3,7 +3,6 @@ import { cmsEnabled } from '@/sanity/env'
 import {
   capabilitiesQuery,
   experienceQuery,
-  pricingQuery,
   projectsQuery,
   siteSettingsQuery,
   testimonialsQuery,
@@ -12,7 +11,6 @@ import {
 import {
   fallbackCapabilities,
   fallbackExperience,
-  fallbackPricing,
   fallbackProjects,
   fallbackSettings,
   fallbackTestimonials,
@@ -20,7 +18,6 @@ import {
 import type {
   Capability,
   Experience,
-  PricingTier,
   Project,
   SiteContent,
   SiteSettings,
@@ -33,13 +30,12 @@ function pick<T>(cms: T[] | null, fallback: T[]): T[] {
 }
 
 export async function getSiteContent(): Promise<SiteContent> {
-  const [settings, capabilities, projects, experience, testimonials, pricing] = await Promise.all([
+  const [settings, capabilities, projects, experience, testimonials] = await Promise.all([
     sanityFetch<Partial<SiteSettings>>(siteSettingsQuery, {}, ['siteSettings']),
     sanityFetch<Capability[]>(capabilitiesQuery, {}, ['capability']),
     sanityFetch<Project[]>(projectsQuery, {}, ['project']),
     sanityFetch<Experience[]>(experienceQuery, {}, ['experience']),
     sanityFetch<Testimonial[]>(testimonialsQuery, {}, ['testimonial']),
-    sanityFetch<PricingTier[]>(pricingQuery, {}, ['pricingTier']),
   ])
 
   // Merge field by field so a half-filled CMS document never blanks the page.
@@ -59,7 +55,6 @@ export async function getSiteContent(): Promise<SiteContent> {
     projects: pick(projects, fallbackProjects),
     experience: pick(experience, fallbackExperience),
     testimonials: pick(testimonials, fallbackTestimonials),
-    pricing: pick(pricing, fallbackPricing),
     source: cmsEnabled && settings ? 'cms' : 'fallback',
   }
 }

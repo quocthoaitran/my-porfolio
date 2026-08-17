@@ -30,7 +30,7 @@ lib/
   accent.ts                  accent name → CSS variable mapping
 sanity/
   schemas/                   siteSettings, project, capability, experience,
-                             testimonial, pricingTier
+                             testimonial
   queries.ts client.ts image.ts env.ts
 public/ThoaiTran.docx.pdf    résumé download
 ```
@@ -113,4 +113,3 @@ dependencies — the site keeps reading content through `next-sanity` alone.
 - `index.html` is the original single-file static version, kept for reference. It is not served.
 - Testimonial quotes are illustrative summaries, not attributed to named people. Replace them in the CMS
   with real quotes before publishing.
-- Engagement rates in `lib/fallback-content.ts` are placeholders — set your real numbers in the CMS.

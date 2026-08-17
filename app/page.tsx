@@ -5,7 +5,6 @@ import { FinalCta } from '@/components/final-cta'
 import { Footer } from '@/components/footer'
 import { Hero } from '@/components/hero'
 import { Navbar } from '@/components/navbar'
-import { Pricing } from '@/components/pricing'
 import { StackMarquee } from '@/components/stack-marquee'
 import { Testimonials } from '@/components/testimonials'
 import { Work } from '@/components/work'
@@ -15,7 +14,7 @@ import { getSiteContent } from '@/lib/content'
 export const revalidate = 60
 
 export default async function HomePage() {
-  const { settings, capabilities, projects, experience, testimonials, pricing } = await getSiteContent()
+  const { settings, capabilities, projects, experience, testimonials } = await getSiteContent()
 
   const personJsonLd = {
     '@context': 'https://schema.org',
@@ -44,7 +43,6 @@ export default async function HomePage() {
         <Work projects={projects} />
         <Experience items={experience} />
         <Testimonials items={testimonials} />
-        <Pricing tiers={pricing} />
         <FinalCta settings={settings} />
       </main>
 

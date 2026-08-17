@@ -27,7 +27,6 @@ export default defineConfig({
             S.documentTypeListItem('capability').title('Capabilities'),
             S.documentTypeListItem('experience').title('Experience'),
             S.documentTypeListItem('testimonial').title('Testimonials'),
-            S.documentTypeListItem('pricingTier').title('Engagement tiers'),
           ]),
     }),
     visionTool({ defaultApiVersion: apiVersion }),

@@ -109,7 +109,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             <ul className="mt-5 flex flex-col gap-3 text-sm">
               {serviceLinks.map((label) => (
                 <li key={label}>
-                  <a href="#engage" className="muted cursor-pointer transition-all hover:text-[color:var(--ink-b)]">
+                  <a href="#capabilities" className="muted cursor-pointer transition-all hover:text-[color:var(--ink-b)]">
                     {label}
                   </a>
                 </li>
