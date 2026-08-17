@@ -16,3 +16,6 @@ yarn-error.log*
 next-env.d.ts
 .vercel
 tsconfig.tsbuildinfo
+
+# Playwright MCP scratch output
+.playwright-mcp

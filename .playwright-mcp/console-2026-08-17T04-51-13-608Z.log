@@ -1,2 +1,0 @@
-[    1158ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://claude.ai/api/account:0
-[    2065ms] [ERROR] Unrecognized Content-Security-Policy directive 'webrtc'. @ https://10c930bd-3ca3-4d52-a6e0-fc925ae2c68d.frame.claudeusercontent.com/_f/1786939430-8f49/?__frame_v=manifest.7ad9d6101669efe9.json:0
