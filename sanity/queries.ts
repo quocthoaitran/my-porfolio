@@ -13,7 +13,7 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings"][0]{
 
 export const projectsQuery = groq`*[_type == "project"] | order(order asc, _createdAt asc){
   _id, title, meta, description, tech, url, layout, order,
-  cover, "coverAlt": cover.alt
+  cover, "coverAlt": cover.alt, coverUrl
 }`
 
 export const capabilitiesQuery = groq`*[_type == "capability"] | order(order asc, _createdAt asc){

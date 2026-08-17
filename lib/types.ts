@@ -43,6 +43,8 @@ export interface Project {
   description: string
   tech: string[]
   cover?: SanityImageSource | null
+  /** Local fallback image (public/), used when the CMS has no cover uploaded. */
+  coverUrl?: string
   coverAlt?: string
   url?: string
   layout: 'feature' | 'compact'

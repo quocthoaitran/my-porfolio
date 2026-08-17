@@ -24,6 +24,12 @@ export default defineType({
       options: { hotspot: true },
       fields: [defineField({ name: 'alt', title: 'Alt text', type: 'string' })],
     }),
+    defineField({
+      name: 'coverUrl',
+      title: 'Cover image path (fallback)',
+      description: 'Optional path to an image in /public, used only when no cover is uploaded above.',
+      type: 'string',
+    }),
     defineField({ name: 'url', title: 'Live url', type: 'url' }),
     defineField({
       name: 'layout',

@@ -131,6 +131,8 @@ export const fallbackProjects: Project[] = [
     description:
       'One system to sell, get paid and run a business: CRM with pages and funnels, payments, invoicing and accounts, plus automations and AI on top. The wider platform also covers marketing campaigns, LMS, booking and calendar management, an affiliate program, subscriptions, workspace and user management, feedback, RSVP and settings. Google and Microsoft SSO, multi-language, light and dark themes, GDPR-compliant and hosted in Europe. I design and implement features across the Next.js frontend and the Nest.js microservice backend, then fix and optimise what traffic exposes.',
     tech: ['Next.js', 'Nest.js microservices', 'GrapesJS', 'Stripe.js', 'Kafka', 'Redis'],
+    coverUrl: '/projects/sell-it-today.jpg',
+    coverAlt: 'Sell it today sign-in screen: one system to sell, get paid and run your business',
     url: 'https://app.sell.it.today/',
     layout: 'feature',
     order: 0,
@@ -142,6 +144,8 @@ export const fallbackProjects: Project[] = [
     description:
       'Try before you buy: a French-market platform where drivers book real test drives for cars and two-wheelers, filtering by brand, model, city and powertrain (electric, petrol, hybrid, plug-in hybrid) with slots confirmed instantly and no card required. Dealerships get their own multi-tenant back office for inventory, availability and lead tracking. Responsive UI on Next.js with a Nest.js backend, real-time booking workflows and scheduling, embeddable iFrame widgets so partner sites can host the flow directly, and Google Maps plus HubSpot CRM integrations.',
     tech: ['Next.js', 'Nest.js', 'Google Maps', 'HubSpot', 'i18n'],
+    coverUrl: '/projects/mytry.jpg',
+    coverAlt: 'MyTry home page with the test-drive search panel for cars and two-wheelers',
     url: 'https://mytry.volcanly.me/fr',
     layout: 'feature',
     order: 1,
@@ -153,6 +157,8 @@ export const fallbackProjects: Project[] = [
     description:
       "Malaysia's leading credit reporting agency, regulated by the Registrar of Credit Reporting Agencies and serving over a million users. The ecosystem spans consumer and business portals — MyCTOS Score reports, the SecureID fraud-protection and credit-monitoring subscription, loan and credit-card marketplaces, and calculators — all linked together on shared credit data. I designed and built the micro-frontend system that decoupled the legacy platform onto a mono-repo, implemented new features across the ecosystem, and kept the running system healthy: VAPT-cycle vulnerabilities, BAU tickets and web server issues.",
     tech: ['Next.js', 'Angular', 'BackboneJS', 'micro frontend', 'Zustand'],
+    coverUrl: '/projects/ctos.jpg',
+    coverAlt: 'CTOS consumer products: MyCTOS Score Report, CTOS SecureID and MyCTOS Basic Report',
     url: 'https://ctoscredit.com.my/',
     layout: 'feature',
     order: 2,
@@ -164,6 +170,8 @@ export const fallbackProjects: Project[] = [
     description:
       'A photo-access portal that lets visitors retrieve the moments captured at events, attractions and experiences — enter a unique photo code or scan a QR to open a personal gallery, then create an account to keep it. Recent codes are remembered, and the storefront runs in multiple languages and currencies for a global audience. I integrated Builder.io with Next.js so non-developer admins could compose new pages from real production components, built the multi-tenant layer, and shipped a custom Google Pay UI on Braintree Web.',
     tech: ['Next.js', 'Builder.io', 'Mantine UI', 'Recoil', 'React Query', 'Braintree'],
+    coverUrl: '/projects/magic-memories.jpg',
+    coverAlt: 'Magic Memories photo-code entry screen with QR scan option',
     url: 'https://shop.magicmemories.com/',
     layout: 'feature',
     order: 3,

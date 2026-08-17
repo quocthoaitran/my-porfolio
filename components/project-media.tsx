@@ -19,19 +19,20 @@ function hostOf(url?: string): string | null {
 }
 
 export function ProjectMedia({ project, index }: { project: Project; index: number }) {
-  const src = urlForImage(project.cover, 1200)
+  // CMS image wins; the captured screenshot in public/ is the fallback.
+  const src = urlForImage(project.cover, 1200) ?? project.coverUrl ?? null
   const wash = placeholderWash[index % placeholderWash.length]
   const host = hostOf(project.url)
 
   if (src) {
     return (
-      <div className="glass iris-edge lift relative aspect-[4/3] overflow-hidden">
+      <div className="glass iris-edge lift group relative aspect-[4/3] overflow-hidden">
         <Image
           src={src}
           alt={project.coverAlt || project.title}
           fill
           sizes="(max-width: 768px) 100vw, 560px"
-          className="object-cover"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
         />
       </div>
     )
