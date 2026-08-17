@@ -126,11 +126,12 @@ export const fallbackCapabilities: Capability[] = [
 export const fallbackProjects: Project[] = [
   {
     _id: 'proj-1',
-    title: 'Sellittoday',
+    title: 'Sell it today',
     meta: 'Digital Unicorn · 05/2026 – Present · Team of 20',
     description:
-      'A multi-module business platform covering CRM, marketing campaigns, a funnel and page builder, LMS, booking and calendar management, an affiliate program, payments and subscriptions, workspace and user management, feedback, RSVP and settings. I design and implement features across the Next.js frontend and the Nest.js microservice backend, then fix and optimise what traffic exposes.',
+      'One system to sell, get paid and run a business: CRM with pages and funnels, payments, invoicing and accounts, plus automations and AI on top. The wider platform also covers marketing campaigns, LMS, booking and calendar management, an affiliate program, subscriptions, workspace and user management, feedback, RSVP and settings. Google and Microsoft SSO, multi-language, light and dark themes, GDPR-compliant and hosted in Europe. I design and implement features across the Next.js frontend and the Nest.js microservice backend, then fix and optimise what traffic exposes.',
     tech: ['Next.js', 'Nest.js microservices', 'GrapesJS', 'Stripe.js', 'Kafka', 'Redis'],
+    url: 'https://app.sell.it.today/',
     layout: 'feature',
     order: 0,
   },
@@ -139,8 +140,9 @@ export const fallbackProjects: Project[] = [
     title: 'MyTry — Test Drive Booking',
     meta: 'Digital Unicorn · 02/2026 – 04/2026 · Team of 10',
     description:
-      'A multi-tenant SaaS for booking and managing vehicle test drives for dealerships. Responsive UI on Next.js with a Nest.js backend, built around real-time booking workflows, scheduling and availability. I shipped embeddable iFrame widgets so partner sites could host the flow directly, integrated Google Maps and HubSpot CRM, and delivered dashboards for inventory, lead tracking and performance analytics.',
-    tech: ['Next.js', 'Nest.js', 'Google Maps', 'HubSpot'],
+      'Try before you buy: a French-market platform where drivers book real test drives for cars and two-wheelers, filtering by brand, model, city and powertrain (electric, petrol, hybrid, plug-in hybrid) with slots confirmed instantly and no card required. Dealerships get their own multi-tenant back office for inventory, availability and lead tracking. Responsive UI on Next.js with a Nest.js backend, real-time booking workflows and scheduling, embeddable iFrame widgets so partner sites can host the flow directly, and Google Maps plus HubSpot CRM integrations.',
+    tech: ['Next.js', 'Nest.js', 'Google Maps', 'HubSpot', 'i18n'],
+    url: 'https://mytry.volcanly.me/fr',
     layout: 'feature',
     order: 1,
   },
@@ -149,8 +151,9 @@ export const fallbackProjects: Project[] = [
     title: 'CTOS Applications',
     meta: 'SmartDev · CTOS (Malaysia) · 11/2023 – 05/2025 · Team of 20–30',
     description:
-      "CTOS is Malaysia's credit-reporting platform, with over a million users. Its ecosystem is a set of linked applications collecting, processing and analysing credit information for lenders. I designed and built the micro-frontend system that decoupled the legacy platform onto a mono-repo, implemented new features across the ecosystem, and kept the running system healthy — resolving VAPT-cycle vulnerabilities, BAU tickets and web server issues.",
+      "Malaysia's leading credit reporting agency, regulated by the Registrar of Credit Reporting Agencies and serving over a million users. The ecosystem spans consumer and business portals — MyCTOS Score reports, the SecureID fraud-protection and credit-monitoring subscription, loan and credit-card marketplaces, and calculators — all linked together on shared credit data. I designed and built the micro-frontend system that decoupled the legacy platform onto a mono-repo, implemented new features across the ecosystem, and kept the running system healthy: VAPT-cycle vulnerabilities, BAU tickets and web server issues.",
     tech: ['Next.js', 'Angular', 'BackboneJS', 'micro frontend', 'Zustand'],
+    url: 'https://ctoscredit.com.my/',
     layout: 'feature',
     order: 2,
   },
@@ -159,8 +162,9 @@ export const fallbackProjects: Project[] = [
     title: 'Magic Memories',
     meta: 'SmartDev · Magic Memories (UK) · 01/2025 – 09/2025 · Team of 20',
     description:
-      'A photo-access portal that lets visitors retrieve the moments captured at events, attractions and experiences — enter a unique photo code or scan a QR to open a personal gallery, then create an account to keep it. I integrated Builder.io with Next.js so non-developer admins could compose new pages from real production components, built the multi-tenant layer, and shipped a custom Google Pay UI on Braintree Web. Recent codes are remembered and the site runs in multiple languages.',
+      'A photo-access portal that lets visitors retrieve the moments captured at events, attractions and experiences — enter a unique photo code or scan a QR to open a personal gallery, then create an account to keep it. Recent codes are remembered, and the storefront runs in multiple languages and currencies for a global audience. I integrated Builder.io with Next.js so non-developer admins could compose new pages from real production components, built the multi-tenant layer, and shipped a custom Google Pay UI on Braintree Web.',
     tech: ['Next.js', 'Builder.io', 'Mantine UI', 'Recoil', 'React Query', 'Braintree'],
+    url: 'https://shop.magicmemories.com/',
     layout: 'feature',
     order: 3,
   },
@@ -203,7 +207,7 @@ export const fallbackExperience: Experience[] = [
     period: '10/2025 – Present',
     current: true,
     description:
-      'Fullstack JavaScript across Sellittoday, MyTry, B2B Shop & Portals and an internal HR management portal. Next.js and Nest.js microservices with Kafka and Redis; Nuxt 3 and Node.js on the HR side, where admins manage employee records, projects, time-off schedules, overtime and holidays while employees file their own leave and OT requests.',
+      'Fullstack JavaScript across Sell it today, MyTry, B2B Shop & Portals and an internal HR management portal. Next.js and Nest.js microservices with Kafka and Redis; Nuxt 3 and Node.js on the HR side, where admins manage employee records, projects, time-off schedules, overtime and holidays while employees file their own leave and OT requests.',
     accent: 'blue',
     order: 0,
   },

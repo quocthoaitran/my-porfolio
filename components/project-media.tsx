@@ -8,9 +8,20 @@ import type { Project } from '@/lib/types'
  * Renders the project cover once media exists in the CMS; until then it draws an
  * aurora gradient panel so the layout is already final and nothing looks broken.
  */
+/** Domain of a live project, used as the placeholder caption. */
+function hostOf(url?: string): string | null {
+  if (!url) return null
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return null
+  }
+}
+
 export function ProjectMedia({ project, index }: { project: Project; index: number }) {
   const src = urlForImage(project.cover, 1200)
   const wash = placeholderWash[index % placeholderWash.length]
+  const host = hostOf(project.url)
 
   if (src) {
     return (
@@ -41,7 +52,7 @@ export function ProjectMedia({ project, index }: { project: Project; index: numb
         <div className="glass flex items-center justify-between px-4 py-3">
           <span className="muted font-mono text-xs">{project.tech.slice(0, 2).join(' · ')}</span>
           <span className="font-mono text-xs" style={{ color: 'var(--ink-c)' }}>
-            media soon
+            {host ?? 'media soon'}
           </span>
         </div>
       </div>
