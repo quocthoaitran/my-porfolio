@@ -243,7 +243,9 @@ body {
 }
 
 .glass-nav {
-  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  /* opaque enough that content scrolling underneath does not read through and
+     collide with the nav labels; the blur still carries the aurora colour */
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
   backdrop-filter: blur(24px) saturate(1.7);
   -webkit-backdrop-filter: blur(24px) saturate(1.7);
   border-bottom: 1px solid var(--border);

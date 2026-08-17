@@ -36,7 +36,7 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="muted cursor-pointer rounded-[0.75rem] px-3.5 py-2 text-sm font-medium transition-all hover:bg-white/10 hover:text-[color:var(--text)]"
+                className="muted inline-block cursor-pointer rounded-[0.75rem] px-3.5 py-2 text-sm font-medium transition-all hover:bg-white/10 hover:text-[color:var(--text)]"
               >
                 {link.label}
               </a>

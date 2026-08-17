@@ -136,9 +136,11 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         <ul className="mt-4 flex flex-wrap gap-2 text-xs">
           {settings.seoLinks.map((label) => (
             <li key={label}>
+              {/* inline-block: an inline <a> ignores vertical padding for line-box
+                  height, which makes wrapped chip rows overlap */}
               <a
                 href="#work"
-                className="glass muted cursor-pointer px-3 py-1.5 transition-all hover:text-[color:var(--text)]"
+                className="glass muted inline-block cursor-pointer px-3 py-1.5 leading-5 transition-all hover:text-[color:var(--text)]"
               >
                 {label}
               </a>
