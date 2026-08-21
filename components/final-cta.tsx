@@ -1,7 +1,7 @@
 import type { SiteSettings } from '@/lib/types'
 
 import { MailIcon, PhoneIcon } from './icons'
-import { Reveal } from './reveal'
+import { Reveal } from './motion'
 
 export function FinalCta({ settings }: { settings: SiteSettings }) {
   return (

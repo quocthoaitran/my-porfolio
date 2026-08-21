@@ -1,8 +1,10 @@
 'use client'
 
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
 import { MoonIcon, SunIcon } from './icons'
+import { SPRING } from './motion'
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(true)
@@ -26,15 +28,30 @@ export function ThemeToggle() {
   }
 
   return (
-    <button
+    <motion.button
       type="button"
       onClick={toggle}
       aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-      className="grid h-10 w-10 cursor-pointer place-items-center rounded-[0.75rem] border transition-all hover:scale-105"
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.94 }}
+      transition={SPRING}
+      className="grid h-10 w-10 cursor-pointer place-items-center overflow-hidden rounded-[0.75rem] border"
       style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}
     >
-      {mounted && dark ? <SunIcon className="h-[18px] w-[18px]" /> : <MoonIcon className="h-[18px] w-[18px]" />}
-    </button>
+      {/* sun and moon trade places on an arc rather than snapping */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={mounted && dark ? 'sun' : 'moon'}
+          initial={{ y: 14, opacity: 0, rotate: -35 }}
+          animate={{ y: 0, opacity: 1, rotate: 0 }}
+          exit={{ y: -14, opacity: 0, rotate: 35 }}
+          transition={{ duration: 0.2 }}
+          className="grid place-items-center"
+        >
+          {mounted && dark ? <SunIcon className="h-[18px] w-[18px]" /> : <MoonIcon className="h-[18px] w-[18px]" />}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
   )
 }
 

@@ -2,7 +2,7 @@ import { accentVar, accentWash } from '@/lib/accent'
 import type { Capability } from '@/lib/types'
 
 import { CapabilityIcon } from './icons'
-import { Reveal } from './reveal'
+import { Reveal } from './motion'
 
 export function Capabilities({ items }: { items: Capability[] }) {
   return (
@@ -24,8 +24,9 @@ export function Capabilities({ items }: { items: Capability[] }) {
           <Reveal
             key={item._id}
             as="article"
-            delay={i * 100}
-            className={`glass iris-edge lift p-8 ${
+            delay={i * 0.1}
+            hover
+            className={`glass iris-edge p-8 ${
               item.featured ? 'flex flex-col justify-between lg:row-span-2' : 'lg:col-span-2'
             }`}
           >

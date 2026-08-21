@@ -4,6 +4,8 @@ import { placeholderWash } from '@/lib/accent'
 import { urlForImage } from '@/sanity/image'
 import type { Project } from '@/lib/types'
 
+import { HoverLift } from './motion'
+
 /**
  * Renders the project cover once media exists in the CMS; until then it draws an
  * aurora gradient panel so the layout is already final and nothing looks broken.
@@ -26,7 +28,7 @@ export function ProjectMedia({ project, index }: { project: Project; index: numb
 
   if (src) {
     return (
-      <div className="glass iris-edge lift group relative aspect-[4/3] overflow-hidden">
+      <HoverLift className="glass iris-edge group relative aspect-[4/3] overflow-hidden">
         <Image
           src={src}
           alt={project.coverAlt || project.title}
@@ -34,12 +36,12 @@ export function ProjectMedia({ project, index }: { project: Project; index: numb
           sizes="(max-width: 768px) 100vw, 560px"
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
         />
-      </div>
+      </HoverLift>
     )
   }
 
   return (
-    <div className="glass iris-edge lift relative aspect-[4/3] overflow-hidden p-6">
+    <HoverLift className="glass iris-edge relative aspect-[4/3] overflow-hidden p-6">
       <div className="absolute inset-0 opacity-70" style={{ background: wash }} aria-hidden="true" />
       <div className="relative flex h-full flex-col justify-between">
         <div className="flex gap-2" aria-hidden="true">
@@ -57,6 +59,6 @@ export function ProjectMedia({ project, index }: { project: Project; index: numb
           </span>
         </div>
       </div>
-    </div>
+    </HoverLift>
   )
 }

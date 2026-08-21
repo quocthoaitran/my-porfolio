@@ -2,7 +2,7 @@ import type { Project } from '@/lib/types'
 
 import { ArrowRightIcon } from './icons'
 import { ProjectMedia } from './project-media'
-import { Reveal } from './reveal'
+import { HoverLift, Reveal } from './motion'
 
 function TechList({ tech, small = false }: { tech: string[]; small?: boolean }) {
   return (
@@ -67,12 +67,12 @@ export function Work({ projects }: { projects: Project[] }) {
         {compact.length > 0 && (
           <Reveal className="grid gap-5 lg:grid-cols-3">
             {compact.map((project) => (
-              <article key={project._id} className="glass iris-edge lift p-7">
+              <HoverLift key={project._id} as="article" className="glass iris-edge p-7">
                 <p className="label-caps faint">{project.meta}</p>
                 <h3 className="mt-2 text-lg font-bold tracking-tight">{project.title}</h3>
                 <p className="muted mt-3 text-sm leading-[1.65]">{project.description}</p>
                 <TechList tech={project.tech} small />
-              </article>
+              </HoverLift>
             ))}
           </Reveal>
         )}

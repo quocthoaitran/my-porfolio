@@ -4,7 +4,7 @@ import { urlForImage } from '@/sanity/image'
 import type { SiteSettings } from '@/lib/types'
 
 import { ArrowRightIcon, DownloadIcon } from './icons'
-import { Reveal } from './reveal'
+import { Reveal, Stagger, StaggerItem } from './motion'
 
 const chips = [
   { label: 'next.js', value: '15', className: 'left-[-6%] top-[14%]', warm: false },
@@ -18,7 +18,9 @@ export function Hero({ settings }: { settings: SiteSettings }) {
 
   return (
     <section className="mx-auto grid min-h-[100dvh] max-w-[1280px] items-center gap-14 px-6 pb-20 pt-32 lg:grid-cols-[1.05fr_.95fr] lg:pt-36">
-      <Reveal>
+      {/* the hero copy cascades in, 100ms between blocks */}
+      <Stagger>
+        <StaggerItem>
         <span className="glass label-caps inline-flex items-center gap-2 px-3.5 py-1.5" style={{ borderRadius: 999 }}>
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ background: 'var(--grad-c)' }} />
@@ -26,14 +28,20 @@ export function Hero({ settings }: { settings: SiteSettings }) {
           </span>
           {settings.availability}
         </span>
+        </StaggerItem>
 
+        <StaggerItem>
         <h1 className="mt-6 text-[clamp(2.5rem,5.4vw,4rem)] font-bold leading-[1.06] tracking-tight">
           {settings.headlineLead} <span className="text-aurora">{settings.headlineAccent}</span>
           <br className="hidden sm:block" /> {settings.headlineTail}
         </h1>
+        </StaggerItem>
 
-        <p className="muted mt-6 max-w-[60ch] text-[1.05rem] leading-[1.65]">{settings.intro}</p>
+        <StaggerItem>
+          <p className="muted mt-6 max-w-[60ch] text-[1.05rem] leading-[1.65]">{settings.intro}</p>
+        </StaggerItem>
 
+        <StaggerItem>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <a
             href="#work"
@@ -51,7 +59,9 @@ export function Hero({ settings }: { settings: SiteSettings }) {
             Download résumé
           </a>
         </div>
+        </StaggerItem>
 
+        <StaggerItem>
         <dl className="mt-12 grid max-w-xl grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
           {settings.stats.map((stat) => (
             <div key={stat.label} className="flex flex-col">
@@ -61,9 +71,10 @@ export function Hero({ settings }: { settings: SiteSettings }) {
             </div>
           ))}
         </dl>
-      </Reveal>
+        </StaggerItem>
+      </Stagger>
 
-      <Reveal className="stage relative mx-auto flex w-full max-w-[440px] items-center justify-center">
+      <Reveal delay={0.15} className="stage relative mx-auto flex w-full max-w-[440px] items-center justify-center">
         <div className="orb-wrap relative aspect-square w-full">
           <div className="aurora-ring" aria-hidden="true" />
           <div className="aurora-ring aurora-ring-2" aria-hidden="true" />

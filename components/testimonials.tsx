@@ -5,7 +5,7 @@ import { urlForImage } from '@/sanity/image'
 import type { Testimonial } from '@/lib/types'
 
 import { QuoteIcon } from './icons'
-import { Reveal } from './reveal'
+import { Reveal } from './motion'
 
 export function Testimonials({ items }: { items: Testimonial[] }) {
   return (
@@ -24,7 +24,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         {items.map((item, i) => {
           const avatar = urlForImage(item.avatar, 160)
           return (
-            <Reveal key={item._id} as="figure" delay={i * 100} className="glass iris-edge lift flex flex-col p-8">
+            <Reveal key={item._id} as="figure" delay={i * 0.1} hover className="glass iris-edge flex flex-col p-8">
               <QuoteIcon className="h-7 w-7" style={{ color: accentVar[item.accent] }} />
               <blockquote className="muted mt-5 flex-1 leading-[1.65]">{item.quote}</blockquote>
               <figcaption className="mt-6 flex items-center gap-3 border-t pt-5" style={{ borderColor: 'var(--border)' }}>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 
+import { MotionProvider } from '@/components/motion-provider'
 import { themeInitScript } from '@/components/theme-toggle'
 import { getSiteContent } from '@/lib/content'
 
@@ -58,7 +59,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             An inline script is rendered in place (unlike next/script, which the
             runtime injects after hydration has already read the class). */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        {children}
+
+        {/* Motion renders its `initial` state into the SSR markup, so without JS
+            every animated element would stay at opacity 0. This reveals them. */}
+        <noscript>
+          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   )
