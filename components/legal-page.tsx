@@ -1,10 +1,10 @@
+import { ArrowLeft } from '@phosphor-icons/react/ssr'
 import type { ReactNode } from 'react'
 
 import type { SiteSettings } from '@/lib/types'
 
-import { AuroraField } from './aurora-field'
 import { Footer } from './footer'
-import { ArrowRightIcon } from './icons'
+import { ThemeToggle } from './theme-toggle'
 
 interface LegalPageProps {
   settings: SiteSettings
@@ -13,27 +13,26 @@ interface LegalPageProps {
   children: ReactNode
 }
 
-/** Shared shell for /privacy and /terms — same aurora field, simplified chrome. */
+/** Shared shell for /privacy and /terms — same tokens, quieter chrome. */
 export function LegalPage({ settings, title, updated, children }: LegalPageProps) {
   return (
     <>
-      <AuroraField />
-
-      <main className="relative z-10 mx-auto max-w-[820px] px-6 pb-24 pt-24">
-        <a
-          href="/"
-          className="muted inline-flex cursor-pointer items-center gap-2 text-sm font-medium transition-all hover:gap-3 hover:text-[color:var(--text)]"
-        >
-          <ArrowRightIcon className="h-4 w-4 rotate-180" />
+      <header className="shell flex h-20 items-center justify-between">
+        <a href="/" className="btn btn-outline py-2! text-sm!">
+          <ArrowLeft className="h-3.5 w-3.5" />
           Back to portfolio
         </a>
+        <ThemeToggle />
+      </header>
 
-        <h1 className="mt-8 text-[clamp(2rem,4vw,3rem)] font-bold leading-tight tracking-tight">
-          <span className="text-aurora">{title}</span>
-        </h1>
-        <p className="faint mt-3 font-mono text-xs">{updated}</p>
+      <main className="shell grid gap-10 pb-28 pt-12 md:grid-cols-12 md:pt-20">
+        <div className="md:col-span-4">
+          <p className="eyebrow">Legal</p>
+          <h1 className="title mt-5">{title}</h1>
+          <p className="meta mt-4">{updated}</p>
+        </div>
 
-        <div className="glass mt-10 flex flex-col gap-6 p-8 leading-[1.7] [&_a]:underline [&_a]:decoration-dotted [&_h2]:text-lg [&_h2]:font-bold [&_h2]:tracking-tight [&_p]:text-[color:var(--muted)]">
+        <div className="flex max-w-[68ch] flex-col gap-5 leading-relaxed md:col-span-7 md:col-start-6 [&_a]:underline [&_a]:decoration-(--line-strong) [&_a]:underline-offset-4 [&_h2]:text-(--strong) [&_h2]:mt-6 [&_h2]:border-t [&_h2]:border-(--line) [&_h2]:pt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_h2:first-child]:border-t-0 [&_h2:first-child]:pt-0 [&_p]:text-(--muted)">
           {children}
         </div>
       </main>

@@ -1,14 +1,17 @@
+import { ArrowUpRight } from '@phosphor-icons/react/ssr'
+
 import type { Project } from '@/lib/types'
 
-import { ArrowRightIcon } from './icons'
+import { Reveal } from './motion'
 import { ProjectMedia } from './project-media'
-import { HoverLift, Reveal } from './motion'
+import { SectionHeader } from './section-header'
 
-function TechList({ tech, small = false }: { tech: string[]; small?: boolean }) {
+function TechList({ tech }: { tech: string[] }) {
   return (
-    <ul className={`flex flex-wrap gap-2 ${small ? 'mt-5' : 'mt-6'}`}>
-      {tech.map((t) => (
-        <li key={t} className={`glass muted ${small ? 'px-2.5 py-1 text-[0.7rem]' : 'px-3 py-1.5 text-xs'} font-mono`}>
+    <ul className="meta flex flex-wrap gap-x-2 gap-y-1">
+      {tech.map((t, i) => (
+        <li key={t} className="flex items-center gap-2">
+          {i > 0 && <span className="text-(--line-strong)">/</span>}
           {t}
         </li>
       ))}
@@ -21,62 +24,89 @@ export function Work({ projects }: { projects: Project[] }) {
   const compact = projects.filter((p) => p.layout === 'compact')
 
   return (
-    <section id="work" className="section-gap mx-auto max-w-[1280px] px-6">
-      <Reveal className="max-w-[62ch]">
-        <p className="label-caps faint">Selected work</p>
-        <h2 className="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] font-bold leading-tight tracking-tight">
-          Platforms I&apos;ve <span className="text-aurora">shipped</span>
-        </h2>
-        <p className="muted mt-4 leading-[1.65]">
-          A slice of the last four years — commercial products, real users, real constraints.
-        </p>
-      </Reveal>
+    <section id="work" className="section shell">
+      <SectionHeader
+        index="01"
+        eyebrow="Selected work"
+        title="Platforms I've shipped, and still answer for."
+        aside="A slice of the last four years — commercial products with real users, real money moving through them and real constraints."
+      />
 
-      <div className="mt-14 flex flex-col gap-[clamp(3rem,6vw,5rem)]">
-        {/* zig-zag feature rows */}
-        {features.map((project, i) => {
-          const reversed = i % 2 === 1
-          return (
-            <Reveal key={project._id} as="article" className="grid items-center gap-8 md:grid-cols-2">
-              <div className={reversed ? 'md:order-1' : ''}>
-                <ProjectMedia project={project} index={i} />
-              </div>
-              <div className={reversed ? '' : 'md:order-1'}>
-                <p className="label-caps faint">{project.meta}</p>
-                <h3 className="mt-3 text-2xl font-bold tracking-tight">{project.title}</h3>
-                <p className="muted mt-4 leading-[1.65]">{project.description}</p>
-                <TechList tech={project.tech} />
-                {project.url && (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold transition-all hover:gap-3"
-                    style={{ color: 'var(--ink-a)' }}
-                  >
-                    Visit site
-                    <ArrowRightIcon className="h-4 w-4" />
-                  </a>
-                )}
-              </div>
-            </Reveal>
-          )
-        })}
+      {features.length === 0 ? (
+        <p className="well meta mt-16 p-10 text-center">Case studies are being written up — the résumé has the full list for now.</p>
+      ) : (
+        <div className="mt-16 flex flex-col gap-[clamp(4.5rem,9vw,8rem)] md:mt-24">
+          {features.map((project, i) => {
+            const reversed = i % 2 === 1
+            return (
+              <Reveal
+                key={project._id}
+                as="article"
+                className="grid items-center gap-8 md:grid-cols-12 md:gap-10 lg:gap-14"
+              >
+                <div className={`md:col-span-7 ${reversed ? 'md:order-2' : ''}`}>
+                  <ProjectMedia project={project} />
+                </div>
 
-        {/* compact trio */}
-        {compact.length > 0 && (
-          <Reveal className="grid gap-5 lg:grid-cols-3">
-            {compact.map((project) => (
-              <HoverLift key={project._id} as="article" className="glass iris-edge p-7">
-                <p className="label-caps faint">{project.meta}</p>
-                <h3 className="mt-2 text-lg font-bold tracking-tight">{project.title}</h3>
-                <p className="muted mt-3 text-sm leading-[1.65]">{project.description}</p>
-                <TechList tech={project.tech} small />
-              </HoverLift>
-            ))}
+                <div className={`md:col-span-5 ${reversed ? 'md:order-1' : ''}`}>
+                  <div className="flex items-baseline gap-4 border-b border-(--line) pb-4">
+                    <span className="font-mono text-sm text-ember">{String(i + 1).padStart(2, '0')}</span>
+                    <p className="meta">{project.meta}</p>
+                  </div>
+                  <h3 className="strong mt-6 text-3xl font-semibold leading-[1.1] tracking-tighter md:text-4xl">
+                    {project.title}
+                  </h3>
+                  <p className="muted mt-5 text-[15px] leading-relaxed">{project.description}</p>
+                  <div className="mt-6">
+                    <TechList tech={project.tech} />
+                  </div>
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline group/link mt-8 py-2.5! text-sm!"
+                    >
+                      Visit live site
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+                    </a>
+                  )}
+                </div>
+              </Reveal>
+            )
+          })}
+        </div>
+      )}
+
+      {compact.length > 0 && (
+        <div className="mt-28 md:mt-36">
+          <Reveal className="flex items-baseline justify-between border-b border-(--line) pb-4">
+            <h3 className="eyebrow">Also shipped</h3>
+            <span className="meta">{String(compact.length).padStart(2, '0')} projects</span>
           </Reveal>
-        )}
-      </div>
+          <ul className="divide-y divide-(--line)">
+            {compact.map((project, i) => (
+              <Reveal
+                key={project._id}
+                as="li"
+                delay={i * 0.06}
+                className="grid gap-3 py-8 transition-colors duration-300 md:grid-cols-12 md:gap-8 md:py-10"
+              >
+                <div className="md:col-span-4">
+                  <h4 className="strong text-xl font-semibold tracking-tight md:text-2xl">{project.title}</h4>
+                  <p className="meta mt-2">{project.meta}</p>
+                </div>
+                <div className="md:col-span-8">
+                  <p className="muted max-w-[68ch] text-[15px] leading-relaxed">{project.description}</p>
+                  <div className="mt-4">
+                    <TechList tech={project.tech} />
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   )
 }

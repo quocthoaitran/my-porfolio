@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     // Sanity Studio ships ESM-only packages that benefit from this
-    optimizePackageImports: ['@sanity/image-url'],
+    optimizePackageImports: ['@sanity/image-url', '@phosphor-icons/react'],
   },
 }
 

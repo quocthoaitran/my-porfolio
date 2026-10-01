@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from 'next'
+import { Geist, Geist_Mono } from 'next/font/google'
 
 import { MotionProvider } from '@/components/motion-provider'
 import { themeInitScript } from '@/components/theme-toggle'
 import { getSiteContent } from '@/lib/content'
 
 import './globals.css'
+
+const geist = Geist({ subsets: ['latin', 'vietnamese'], variable: '--font-geist', display: 'swap' })
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' })
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getSiteContent()
@@ -37,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: {
       icon: [
         {
-          url: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%230080FF'/><stop offset='0.5' stop-color='%23FF1493'/><stop offset='1' stop-color='%2300FFFF'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text x='50' y='68' font-family='sans-serif' font-size='52' font-weight='700' fill='white' text-anchor='middle'>T</text></svg>",
+          url: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%2318181b'/><text x='50' y='67' font-family='sans-serif' font-size='50' font-weight='700' fill='%23e0592a' text-anchor='middle'>T</text></svg>",
         },
       ],
     },
@@ -47,12 +51,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#080910',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
         {/* Inline and first in the document: applies the stored theme before the
             page paints, and marks JS as available for the reveal animations.

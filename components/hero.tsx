@@ -1,104 +1,84 @@
+import { ArrowDown, DownloadSimple } from '@phosphor-icons/react/ssr'
 import Image from 'next/image'
 
 import { urlForImage } from '@/sanity/image'
 import type { SiteSettings } from '@/lib/types'
 
-import { ArrowRightIcon, DownloadIcon } from './icons'
-import { Reveal, Stagger, StaggerItem } from './motion'
-
-const chips = [
-  { label: 'next.js', value: '15', className: 'left-[-6%] top-[14%]', warm: false },
-  { label: 'nest.js', value: 'micro', className: 'right-[-8%] top-[36%] d1', warm: true },
-  { label: 'kafka', value: '+ redis', className: 'bottom-[16%] left-[-10%] d2', warm: false },
-  { label: 'ts', value: 'strict', className: 'bottom-[2%] right-[6%] d3', warm: true },
-]
+import { HeroStage } from './hero-stage'
+import { LocalTime } from './local-time'
+import { MagneticLink } from './magnetic'
+import { Stagger, StaggerItem } from './motion'
 
 export function Hero({ settings }: { settings: SiteSettings }) {
-  const avatar = urlForImage(settings.avatar, 900)
+  const avatar = urlForImage(settings.avatar, 96)
 
   return (
-    <section className="mx-auto grid min-h-[100dvh] max-w-[1280px] items-center gap-14 px-6 pb-20 pt-32 lg:grid-cols-[1.05fr_.95fr] lg:pt-36">
-      {/* the hero copy cascades in, 100ms between blocks */}
-      <Stagger>
+    <section className="shell grid min-h-dvh items-center gap-8 pb-16 pt-28 md:pt-32 lg:grid-cols-12 lg:gap-6 lg:pb-12">
+      <Stagger immediate className="lg:col-span-7">
         <StaggerItem>
-        <span className="glass label-caps inline-flex items-center gap-2 px-3.5 py-1.5" style={{ borderRadius: 999 }}>
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ background: 'var(--grad-c)' }} />
-            <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: 'var(--grad-c)' }} />
-          </span>
-          {settings.availability}
-        </span>
+          <p className="chip gap-2.5 py-2! pl-2.5! pr-3!">
+            {avatar ? (
+              <Image src={avatar} alt="" width={20} height={20} className="h-5 w-5 rounded-full object-cover" priority />
+            ) : (
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inset-0 animate-breathe rounded-full bg-ember" />
+                <span className="relative h-2 w-2 rounded-full bg-ember" />
+              </span>
+            )}
+            <span className="text-(--text)">{settings.availability}</span>
+            <span className="hidden h-3 w-px bg-(--line-strong) sm:block" aria-hidden="true" />
+            <span className="hidden sm:inline">
+              Da Nang <LocalTime />
+            </span>
+          </p>
         </StaggerItem>
 
         <StaggerItem>
-        <h1 className="mt-6 text-[clamp(2.5rem,5.4vw,4rem)] font-bold leading-[1.06] tracking-tight">
-          {settings.headlineLead} <span className="text-aurora">{settings.headlineAccent}</span>
-          <br className="hidden sm:block" /> {settings.headlineTail}
-        </h1>
+          <h1 className="strong mt-8 max-w-[15ch] text-4xl font-semibold leading-none tracking-tighter sm:text-5xl md:text-6xl">
+            {settings.headlineLead} <span className="text-ember">{settings.headlineAccent}</span>{' '}
+            <span className="faint">{settings.headlineTail}</span>
+          </h1>
         </StaggerItem>
 
         <StaggerItem>
-          <p className="muted mt-6 max-w-[60ch] text-[1.05rem] leading-[1.65]">{settings.intro}</p>
+          <p className="muted mt-7 max-w-[58ch] text-base leading-relaxed md:text-lg">{settings.intro}</p>
         </StaggerItem>
 
         <StaggerItem>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a
-            href="#work"
-            className="btn-primary inline-flex cursor-pointer items-center justify-center gap-2 px-7 py-3.5 text-[0.95rem] transition-all"
-          >
-            View selected work
-            <ArrowRightIcon className="h-[18px] w-[18px]" />
-          </a>
-          <a
-            href={settings.resumeUrl}
-            download
-            className="btn-ghost inline-flex cursor-pointer items-center justify-center gap-2 px-7 py-3.5 text-[0.95rem] transition-all"
-          >
-            <DownloadIcon className="h-[18px] w-[18px]" />
-            Download résumé
-          </a>
-        </div>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <MagneticLink href="#work" className="btn btn-primary">
+              View selected work
+              <ArrowDown className="h-4 w-4" />
+            </MagneticLink>
+            <a href={settings.resumeUrl} download className="btn btn-outline">
+              <DownloadSimple className="h-4 w-4" />
+              Download résumé
+            </a>
+          </div>
         </StaggerItem>
 
         <StaggerItem>
-        <dl className="mt-12 grid max-w-xl grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
-          {settings.stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col">
-              {/* fixed label box keeps the values on one baseline when a label wraps */}
-              <dt className="label-caps faint min-h-[2.8em] leading-[1.35]">{stat.label}</dt>
-              <dd className="text-aurora mt-1 text-2xl font-bold">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
+          <dl className="mt-14 grid max-w-xl grid-cols-2 gap-y-6 border-t border-(--line) pt-6 sm:grid-cols-4">
+            {settings.stats.map((stat, i) => (
+              <div
+                key={stat.label}
+                className={`flex flex-col-reverse gap-1.5 ${i % 2 === 1 ? 'border-l border-(--line) pl-5' : ''} ${i > 0 ? 'sm:border-l sm:border-(--line) sm:pl-5' : ''}`}
+              >
+                <dt className="meta">{stat.label}</dt>
+                <dd className="strong font-mono text-2xl font-medium tracking-tight">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
         </StaggerItem>
       </Stagger>
 
-      <Reveal delay={0.15} className="stage relative mx-auto flex w-full max-w-[440px] items-center justify-center">
-        <div className="orb-wrap relative aspect-square w-full">
-          <div className="aurora-ring" aria-hidden="true" />
-          <div className="aurora-ring aurora-ring-2" aria-hidden="true" />
-          <div className="aurora-ring aurora-ring-3" aria-hidden="true" />
-
-          {avatar ? (
-            <div className="absolute inset-[16%] overflow-hidden rounded-full" style={{ boxShadow: '0 0 90px -10px rgba(0,128,255,.65)' }}>
-              <Image src={avatar} alt={settings.name} fill sizes="(max-width: 1024px) 60vw, 320px" className="object-cover" priority />
-            </div>
-          ) : (
-            <div className="orb-core absolute inset-[16%] rounded-full" aria-hidden="true" />
-          )}
-
-          {chips.map((chip) => (
-            <div
-              key={chip.label}
-              className={`chip-float glass absolute px-3.5 py-2 font-mono text-[0.7rem] ${chip.className}`}
-              style={{ borderRadius: '0.75rem' }}
-            >
-              <span className={`font-semibold ${chip.warm ? 'text-aurora-warm' : 'text-aurora'}`}>{chip.label}</span> {chip.value}
-            </div>
-          ))}
-        </div>
-      </Reveal>
+      <figure className="relative mx-auto w-full max-w-130 lg:col-span-5 lg:max-w-none">
+        <HeroStage />
+        <figcaption className="meta mt-2 flex items-center justify-between border-t border-(--line) pt-3">
+          <span>fig. 01 — interface / service / data</span>
+          <span className="hidden sm:inline">one engineer, whole stack</span>
+        </figcaption>
+      </figure>
     </section>
   )
 }

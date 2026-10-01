@@ -1,16 +1,9 @@
 import Image from 'next/image'
 
-import { placeholderWash } from '@/lib/accent'
 import { urlForImage } from '@/sanity/image'
 import type { Project } from '@/lib/types'
 
-import { HoverLift } from './motion'
-
-/**
- * Renders the project cover once media exists in the CMS; until then it draws an
- * aurora gradient panel so the layout is already final and nothing looks broken.
- */
-/** Domain of a live project, used as the placeholder caption. */
+/** Domain of a live project, used as the address-bar caption. */
 function hostOf(url?: string): string | null {
   if (!url) return null
   try {
@@ -20,45 +13,51 @@ function hostOf(url?: string): string | null {
   }
 }
 
-export function ProjectMedia({ project, index }: { project: Project; index: number }) {
+/**
+ * Project cover as a browser window resting in a sunken tray. Falls back to a
+ * shimmering skeleton of a page when there is no image yet, so the layout
+ * never looks broken.
+ */
+export function ProjectMedia({ project }: { project: Project }) {
   // CMS image wins; the captured screenshot in public/ is the fallback.
-  const src = urlForImage(project.cover, 1200) ?? project.coverUrl ?? null
-  const wash = placeholderWash[index % placeholderWash.length]
+  const src = urlForImage(project.cover, 1400) ?? project.coverUrl ?? null
   const host = hostOf(project.url)
 
-  if (src) {
-    return (
-      <HoverLift className="glass iris-edge group relative aspect-[4/3] overflow-hidden">
-        <Image
-          src={src}
-          alt={project.coverAlt || project.title}
-          fill
-          sizes="(max-width: 768px) 100vw, 560px"
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-        />
-      </HoverLift>
-    )
-  }
-
   return (
-    <HoverLift className="glass iris-edge relative aspect-[4/3] overflow-hidden p-6">
-      <div className="absolute inset-0 opacity-70" style={{ background: wash }} aria-hidden="true" />
-      <div className="relative flex h-full flex-col justify-between">
-        <div className="flex gap-2" aria-hidden="true">
-          <span className="h-3 w-3 rounded-full" style={{ background: 'var(--grad-b)' }} />
-          <span className="h-3 w-3 rounded-full" style={{ background: 'var(--grad-d)' }} />
-          <span className="h-3 w-3 rounded-full" style={{ background: 'var(--grad-c)' }} />
+    <div className="group rounded-4xl border border-(--line) bg-(--sunken) p-2 sm:p-3">
+      <div className="overflow-hidden rounded-3xl border border-(--line) bg-(--surface) shadow-(--shadow)">
+        <div className="flex items-center gap-3 border-b border-(--line) px-4 py-2.5">
+          <span className="flex gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-ember" />
+            <span className="h-2.5 w-2.5 rounded-full bg-(--line-strong)" />
+            <span className="h-2.5 w-2.5 rounded-full bg-(--line-strong)" />
+          </span>
+          <span className="meta mx-auto truncate rounded-full bg-(--sunken) px-3 py-1">{host ?? project.title}</span>
+          <span className="w-10" aria-hidden="true" />
         </div>
 
-        <p className="text-aurora text-center font-mono text-sm font-semibold">{project.title}</p>
-
-        <div className="glass flex items-center justify-between px-4 py-3">
-          <span className="muted font-mono text-xs">{project.tech.slice(0, 2).join(' · ')}</span>
-          <span className="font-mono text-xs" style={{ color: 'var(--ink-c)' }}>
-            {host ?? 'media soon'}
-          </span>
+        <div className="relative aspect-16/10 overflow-hidden">
+          {src ? (
+            <Image
+              src={src}
+              alt={project.coverAlt || project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 720px"
+              className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+            />
+          ) : (
+            <div className="relative grid h-full place-items-center overflow-hidden p-8" aria-hidden="true">
+              <div className="w-full max-w-72 space-y-3">
+                <div className="h-3 w-2/3 rounded-full bg-(--line-strong)" />
+                <div className="h-2 w-full rounded-full bg-(--line)" />
+                <div className="h-2 w-5/6 rounded-full bg-(--line)" />
+                <div className="mt-6 h-8 w-28 rounded-full bg-(--ember-soft)" />
+              </div>
+              <div className="absolute inset-0 animate-shimmer bg-linear-to-r from-transparent via-white/30 to-transparent dark:via-white/5" />
+            </div>
+          )}
         </div>
       </div>
-    </HoverLift>
+    </div>
   )
 }

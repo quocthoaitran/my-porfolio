@@ -26,16 +26,7 @@ function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[110] h-[2px] origin-left"
-      // the aurora gradient, so the bar reads as part of the design system
-      // rather than a browser chrome affordance
-    >
-      <div
-        className="h-full w-full"
-        style={{
-          background: 'linear-gradient(90deg, var(--grad-a), var(--grad-e), var(--grad-b), var(--grad-c))',
-        }}
-      />
-    </motion.div>
+      className="fixed inset-x-0 top-0 z-110 h-[2px] origin-left bg-ember"
+    />
   )
 }

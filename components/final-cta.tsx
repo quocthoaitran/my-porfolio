@@ -1,50 +1,79 @@
+import { ArrowUpRight, GithubLogo, LinkedinLogo, Phone } from '@phosphor-icons/react/ssr'
+
 import type { SiteSettings } from '@/lib/types'
 
-import { MailIcon, PhoneIcon } from './icons'
+import { CopyEmail } from './copy-email'
+import { LocalTime } from './local-time'
+import { MagneticLink } from './magnetic'
 import { Reveal } from './motion'
 
 export function FinalCta({ settings }: { settings: SiteSettings }) {
   return (
-    <section id="contact" className="mx-auto max-w-[1280px] px-6 pb-[clamp(4rem,8vw,7rem)]">
-      <Reveal className="glass iris-edge relative overflow-hidden px-6 py-16 text-center sm:px-14">
-        <div
-          className="absolute inset-0 -z-10 opacity-80"
-          aria-hidden="true"
-          style={{
-            background:
-              'radial-gradient(90% 120% at 12% 0%, rgba(0,128,255,.45), transparent 58%), radial-gradient(80% 110% at 88% 100%, rgba(255,20,147,.42), transparent 58%), radial-gradient(70% 90% at 50% 50%, rgba(0,255,255,.22), transparent 62%)',
-          }}
-        />
+    <section id="contact" className="section shell">
+      {/* Always the dark slab, in both themes: the page's one inverted surface. */}
+      <Reveal className="relative overflow-hidden rounded-[2.5rem] bg-[#18181b] p-8 text-white md:p-14 lg:p-20 dark:border dark:border-white/10 dark:bg-[#111113]">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-white/50!">
+              <span className="text-white/80">05</span>
+              Next step
+            </p>
+            <h2 className="mt-6 max-w-[16ch] text-4xl font-semibold leading-none tracking-tighter md:text-6xl">
+              Have a platform that needs building <span className="text-white/45">or rescuing?</span>
+            </h2>
+            <p className="mt-8 max-w-[52ch] leading-relaxed text-white/65">
+              Send me the problem — the messy version. I&apos;ll come back with how I&apos;d approach it, what I&apos;d
+              need, and an honest read on whether I&apos;m the right person for it.
+            </p>
+          </div>
 
-        <p className="label-caps faint">Next step</p>
-        <h2 className="mx-auto mt-4 max-w-[20ch] text-[clamp(1.9rem,4.2vw,3.1rem)] font-bold leading-[1.1] tracking-tight">
-          Have a platform that needs <span className="text-aurora">building or rescuing?</span>
-        </h2>
-        <p className="muted mx-auto mt-5 max-w-[58ch] leading-[1.65]">
-          Send me the problem — the messy version. I&apos;ll come back with how I&apos;d approach it, what
-          I&apos;d need, and an honest read on whether I&apos;m the right person for it.
-        </p>
+          <div className="flex flex-col justify-end gap-8 lg:col-span-5">
+            <div className="flex flex-col gap-3">
+              <span className="font-mono text-xs text-white/45">Email — fastest</span>
+              <MagneticLink
+                href={`mailto:${settings.email}`}
+                className="btn btn-ember w-full py-4! text-base! sm:w-fit"
+              >
+                <span className="truncate">{settings.email}</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
+              </MagneticLink>
+              <div>
+                <CopyEmail email={settings.email} />
+              </div>
+            </div>
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a
-            href={`mailto:${settings.email}`}
-            className="btn-primary inline-flex w-full cursor-pointer items-center justify-center gap-2 px-8 py-4 text-[0.95rem] transition-all sm:w-auto"
-          >
-            <MailIcon className="h-[18px] w-[18px]" />
-            {settings.email}
-          </a>
-          <a
-            href={settings.phoneHref}
-            className="btn-ghost inline-flex w-full cursor-pointer items-center justify-center gap-2 px-8 py-4 text-[0.95rem] transition-all sm:w-auto"
-          >
-            <PhoneIcon className="h-[18px] w-[18px]" />
-            {settings.phone}
-          </a>
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
+              <a href={settings.phoneHref} className="flex flex-col gap-2 bg-[#18181b] p-4 transition-colors hover:bg-white/5 dark:bg-[#111113]">
+                <Phone className="h-4 w-4 text-white/50" />
+                <span className="font-mono text-sm">{settings.phone}</span>
+              </a>
+              <div className="flex flex-col gap-2 bg-[#18181b] p-4 dark:bg-[#111113]">
+                <span className="font-mono text-xs text-white/50">Da Nang · UTC+7</span>
+                <LocalTime className="font-mono text-sm" />
+              </div>
+              <a
+                href={settings.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-[#18181b] p-4 text-sm transition-colors hover:bg-white/5 dark:bg-[#111113]"
+              >
+                <GithubLogo className="h-4 w-4 text-white/50" />
+                GitHub
+              </a>
+              <a
+                href={settings.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-[#18181b] p-4 text-sm transition-colors hover:bg-white/5 dark:bg-[#111113]"
+              >
+                <LinkedinLogo className="h-4 w-4 text-white/50" />
+                LinkedIn
+              </a>
+            </div>
+
+            <p className="font-mono text-xs text-white/45">{settings.timezone}</p>
+          </div>
         </div>
-
-        <p className="faint mt-8 font-mono text-xs">
-          {settings.location} · {settings.timezone}
-        </p>
       </Reveal>
     </section>
   )

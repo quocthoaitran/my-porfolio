@@ -1,13 +1,13 @@
 'use client'
 
+import { Moon, Sun } from '@phosphor-icons/react/ssr'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
-import { MoonIcon, SunIcon } from './icons'
-import { SPRING } from './motion'
+import { SNAPPY } from './motion'
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(true)
+  const [dark, setDark] = useState(false)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -21,10 +21,12 @@ export function ThemeToggle() {
     const next = !document.documentElement.classList.contains('dark')
     setDark(next)
     document.documentElement.classList.toggle('dark', next)
-    localStorage.setItem('aurora-theme', next ? 'dark' : 'light')
+    try {
+      localStorage.setItem('aurora-theme', next ? 'dark' : 'light')
+    } catch {}
     document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', next ? '#080910' : '#f4f6fb')
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((meta) => meta.setAttribute('content', next ? '#09090b' : '#fafafa'))
   }
 
   return (
@@ -32,11 +34,9 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.94 }}
-      transition={SPRING}
-      className="grid h-10 w-10 cursor-pointer place-items-center overflow-hidden rounded-[0.75rem] border"
-      style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}
+      whileTap={{ scale: 0.92 }}
+      transition={SNAPPY}
+      className="icon-btn cursor-pointer overflow-hidden"
     >
       {/* sun and moon trade places on an arc rather than snapping */}
       <AnimatePresence mode="wait" initial={false}>
@@ -48,7 +48,7 @@ export function ThemeToggle() {
           transition={{ duration: 0.2 }}
           className="grid place-items-center"
         >
-          {mounted && dark ? <SunIcon className="h-[18px] w-[18px]" /> : <MoonIcon className="h-[18px] w-[18px]" />}
+          {mounted && dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </motion.span>
       </AnimatePresence>
     </motion.button>
@@ -57,15 +57,15 @@ export function ThemeToggle() {
 
 /**
  * Applies the stored theme before paint so there is no light/dark flash.
- * Injected in <head> via dangerouslySetInnerHTML in the root layout.
+ * Injected inline at the top of <body> by the root layout.
  */
 export const themeInitScript = `
 (function(){
   document.documentElement.classList.add('js');
   try {
     var stored = localStorage.getItem('aurora-theme');
-    var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    var dark = stored ? stored === 'dark' : !prefersLight;
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var dark = stored ? stored === 'dark' : prefersDark;
     document.documentElement.classList.toggle('dark', dark);
   } catch (e) {}
 })();

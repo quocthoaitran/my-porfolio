@@ -1,47 +1,72 @@
-import { accentGlow, accentVar } from '@/lib/accent'
 import type { Experience as ExperienceItem } from '@/lib/types'
 
-import { HoverLift, Reveal } from './motion'
+import { Reveal } from './motion'
+
+/** "Role · Company" in the CMS; split so the company can carry the weight. */
+function splitRole(role: string) {
+  const [title, ...rest] = role.split(' · ')
+  return { title, org: rest.join(' · ') }
+}
 
 export function Experience({ items }: { items: ExperienceItem[] }) {
-  return (
-    <section id="experience" className="section-gap mx-auto max-w-[1280px] px-6">
-      <Reveal className="max-w-[62ch]">
-        <p className="label-caps faint">Career</p>
-        <h2 className="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] font-bold leading-tight tracking-tight">
-          Six years, five teams
-        </h2>
-        <p className="muted mt-4 leading-[1.65]">
-          From automation scripts to owning the frontend architecture of a national credit platform.
-        </p>
-      </Reveal>
+  const current = items.find((i) => i.current)
 
-      <ol className="relative mt-12 grid gap-5 border-l pl-6 md:pl-10" style={{ borderColor: 'var(--border)' }}>
-        {items.map((item, i) => (
-          <Reveal key={item._id} as="li" delay={i * 0.08} className="relative">
-            <span
-              className="absolute -left-[1.85rem] top-6 h-3 w-3 rounded-full md:-left-[2.85rem]"
-              style={{
-                background: accentGlow[item.accent],
-                boxShadow: `0 0 0 4px color-mix(in srgb, ${accentGlow[item.accent]} 22%, transparent)`,
-              }}
-              aria-hidden="true"
-            />
-            <HoverLift className="glass iris-edge p-7">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-lg font-bold tracking-tight">{item.role}</h3>
-                <span
-                  className={`font-mono text-xs ${item.current ? '' : 'muted'}`}
-                  style={item.current ? { color: 'var(--ink-c)' } : undefined}
-                >
-                  {item.period}
-                </span>
+  return (
+    <section id="experience" className="section border-t border-(--line) bg-(--sunken)">
+      <div className="shell grid gap-12 md:grid-cols-12 md:gap-8">
+        {/* Sticky intro: stays beside the timeline while it scrolls. */}
+        <Reveal className="md:col-span-4">
+          <div className="md:sticky md:top-32">
+            <p className="eyebrow">
+              <span className="text-(--text)">03</span>
+              Career
+            </p>
+            <h2 className="title mt-5">
+              Six years, five teams<span className="text-ember">.</span>
+            </h2>
+            <p className="muted mt-6 max-w-[40ch] leading-relaxed">
+              From automation scripts to owning the frontend architecture of a national credit platform.
+            </p>
+            {current && (
+              <div className="panel mt-10 max-w-sm rounded-3xl! p-5">
+                <p className="meta flex items-center gap-2">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="absolute inset-0 animate-breathe rounded-full bg-ember" />
+                    <span className="relative h-1.5 w-1.5 rounded-full bg-ember" />
+                  </span>
+                  Now
+                </p>
+                <p className="strong mt-3 font-medium">{splitRole(current.role).org || current.role}</p>
+                <p className="meta mt-1">{current.period}</p>
               </div>
-              <p className="muted mt-3 text-sm leading-[1.65]">{item.description}</p>
-            </HoverLift>
-          </Reveal>
-        ))}
-      </ol>
+            )}
+          </div>
+        </Reveal>
+
+        {/* before: draws the rail the dots sit on */}
+        <ol className="relative before:absolute before:bottom-2 before:left-1.25 before:top-2 before:w-px before:bg-(--line-strong) md:col-span-7 md:col-start-6">
+          {items.map((item, i) => {
+            const { title, org } = splitRole(item.role)
+            return (
+              <Reveal key={item._id} as="li" delay={i * 0.05} className="relative pb-12 pl-10 last:pb-0">
+                <span
+                  className={`absolute left-0 top-1.5 h-2.75 w-2.75 rounded-full border-2 ${
+                    item.current ? 'border-ember bg-ember' : 'border-(--line-strong) bg-(--sunken)'
+                  }`}
+                  aria-hidden="true"
+                />
+                <p className="meta tabular-nums">
+                  {item.period}
+                  {item.current && <span className="ml-2 text-ember">current</span>}
+                </p>
+                <h3 className="strong mt-2 text-xl font-semibold tracking-tight md:text-2xl">{org || title}</h3>
+                {org && <p className="mt-1 text-sm font-medium text-(--text)">{title}</p>}
+                <p className="muted mt-4 max-w-[62ch] text-[15px] leading-relaxed">{item.description}</p>
+              </Reveal>
+            )
+          })}
+        </ol>
+      </div>
     </section>
   )
 }

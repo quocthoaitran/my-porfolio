@@ -1,130 +1,90 @@
----
-version: "alpha"
-name: "Aurora UI"
-description: "Vibrant gradient interface inspired by Northern Lights with mesh gradients, smooth color blends, flowing animations. Ideal for saas premium, creative tools, agência moderna, brand exclusiva. AI-ready template."
-colors:
-  primary: "#0080FF"
-  secondary: "#FF1493"
-  tertiary: "#00FFFF"
+# Zinc + Ember — Design System
 
-typography:
-  h1:
-    fontFamily: -apple-system, sans-serif
-    fontSize: 2.25rem
-    fontWeight: 700
-  body-md:
-    fontFamily: -apple-system, sans-serif
-    fontSize: 1rem
-    fontWeight: 400
-  label-caps:
-    fontFamily: -apple-system, sans-serif
-    fontSize: 0.75rem
-    fontWeight: 500
-components:
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    padding: 12px
----
+> Cool zinc neutrals, one desaturated ember accent, Geist type. An engineer's portfolio that reads like a well-made tool, not a template.
 
-## Overview
+**Themes:** light (reference) and dark, class-based (`.dark` on `<html>`), persisted under `aurora-theme`.
 
-Vibrant gradient interface inspired by Northern Lights with mesh gradients, smooth color blends, flowing animations. Ideal for saas premium, creative tools, agência moderna, brand exclusiva. AI-ready template. Stripe changed everything. Around 2020, their landing page dropped those animated mesh gradients and suddenly every SaaS founder wanted "that Stripe look." But the technique itself goes deeper — mesh gradients existed in Illustrator for decades, largely ignored by web designers because CSS couldn't reproduce them. Then Figma shipped native mesh gradient plugins, Josh Comeau wrote about CSS gradient animations, and the floodgates opened.
+## Principles
 
-The aurora aesthetic — those slow-moving, Northern Lights color fields — emerged as designers realized static gradients felt dated. Movement was the differentiator. CSS Houdini's @property rule finally let us animate color stops without JavaScript hacks, and suddenly you could get buttery 60fps gradient transitions with pure CSS. The performance story matters here: animated gradients done wrong will torch mobile batteries and trigger compositing nightmares.
+1. **One accent.** Ember marks actions, the active state and small markers (eyebrow squares, period dots). Never decoration, never a gradient, never a glow.
+2. **One neutral ramp.** Zinc only. No warm grays, no pure black (`#000`), no pure-white text on white.
+3. **Asymmetry over centering.** Sections open left-heavy (title 7/12, context 5/12). Grids use uneven spans (7/5, bento with a tall lead tile). No three-equal-card rows.
+4. **Mono for metadata.** Dates, counts, labels, tech lists and figures are Geist Mono. Prose and headings are Geist.
+5. **Motion is physical and quiet.** Springs (`stiffness 100, damping 20`) on interactive elements; expo-out (`0.16, 1, 0.3, 1`) for reveals. Every loop pauses off-screen and stops under `prefers-reduced-motion`.
 
-By 2023, the trend matured. The best implementations use subtle, slow movement — think 8-12 second animation cycles — rather than the frantic color-shifting that plagued early attempts. Restraint won.
+## Tokens — Color
 
-- Density: 5/10 — Balanced
-- Variance: 4/10 — Moderate
-- Motion: 6/10 — Expressive
+Defined in `app/globals.css` as CSS variables; switch under `.dark`.
 
-- **Style:** Ethereal, Gradient, Premium, Animated
-- **Keywords:** Vibrant gradients, smooth blend, Northern Lights effect, mesh gradient, luminous, atmospheric, abstract
-- **Era:** 2020s Modern
-- **Light/Dark:** ✓ Full / ✓ Full
+| Token           | Light     | Dark                     | Role                                     |
+| --------------- | --------- | ------------------------ | ---------------------------------------- |
+| `--bg`          | `#fafafa` | `#09090b`                | Page canvas                              |
+| `--surface`     | `#ffffff` | `#111113`                | Panels, raised tiles                     |
+| `--sunken`      | `#f4f4f5` | `#18181b`                | Wells inside panels, banded sections     |
+| `--line`        | `#e4e4e7` | `rgba(255,255,255,.08)`  | Hairlines, borders                       |
+| `--line-strong` | `#d4d4d8` | `rgba(255,255,255,.16)`  | Outline buttons, rails, separators       |
+| `--strong`      | `#09090b` | `#fafafa`                | Headings, primary button fill            |
+| `--text`        | `#18181b` | `#e4e4e7`                | Default text                             |
+| `--muted`       | `#52525b` | `#a1a1aa`                | Body paragraphs                          |
+| `--faint`       | `#71717a` | `#8b8b94`                | Metadata, captions                       |
+| `--ember`       | `#e0592a` | `#ec6a3c`                | The accent (~74% saturation)             |
+| `--ember-soft`  | 10% ember | 12% ember                | Accent tint for chips and selection      |
 
-## Colors
+Tailwind exposes `ember` / `ember-press` as theme colors; everything else is read with `bg-(--token)` / `text-(--token)`.
 
-- **Electric Blue** (#0080FF) — Accent highlight, links and focus states
-- **Magenta** (#FF1493) — Decorative accent, highlight elements
-- **Cyan** (#00FFFF) — Accent highlight, links and focus states
+The contact slab is the one inverted surface: `#18181b` in light mode, `#111113` with a hairline in dark.
 
+## Tokens — Type
 
-## Typography
+| Role            | Family     | Size                              | Weight | Tracking |
+| --------------- | ---------- | --------------------------------- | ------ | -------- |
+| Hero H1         | Geist      | `text-4xl` → `md:text-6xl`        | 600    | tighter, leading none |
+| Section title   | Geist      | `.title` — clamp(2rem, 4.4vw, 3.25rem) | 600 | -0.04em |
+| Card / item H3  | Geist      | `text-xl`–`text-4xl`              | 600    | tight    |
+| Body            | Geist      | 15–18px, `leading-relaxed`, max ~60ch | 400 | normal |
+| Eyebrow         | Geist Mono | 12px uppercase + ember square     | 500    | 0.02em   |
+| Meta            | Geist Mono | 12px                              | 400    | 0.01em   |
 
-- **Display / Hero:** System UI stack (-apple-system, sans-serif) — Weight 700, tight tracking, used for headline impact
-- **Body:** System UI stack (-apple-system, sans-serif) — Weight 400, 16px/1.6 line-height, max 72ch per line
-- **UI Labels / Captions:** System UI stack (-apple-system, sans-serif) — 0.875rem, weight 500, slight letter-spacing
-- **Monospace:** JetBrains Mono — Used for code, metadata, and technical values
+## Shape & depth
 
-Scale:
-- Hero: clamp(2.5rem, 5vw, 4rem)
-- H1: 2.25rem
-- H2: 1.5rem
-- Body: 1rem / 1.6
-- Small: 0.875rem
-
+- Radii: panels `2rem`, wells `1.25rem`, contact slab `2.5rem`, buttons and chips fully round.
+- Shadows are tinted to zinc and wide (`0 24px 48px -28px`), used only on panels that sit above the canvas.
+- The navbar is "liquid glass": `--glass` fill, 16px backdrop blur, 1px border and a 1px inset top highlight. It only becomes glass after 24px of scroll.
+- Film grain is one fixed, non-interactive `body::after` layer at 3.5% (5% dark).
 
 ## Layout
 
-- **Grid:** CSS Grid primary. Max-width containment: 1280px centered with 1.5rem side padding.
-- **Spacing rhythm:** Balanced. Base unit: 0.5rem (8px).
-- **Section vertical gaps:** clamp(4rem, 8vw, 8rem).
-- **Hero layout:** Split-screen (text left, visual right).
-- **Feature sections:** Zig-zag alternating text+image rows. No 3-equal-columns.
-- **Mobile collapse:** All multi-column layouts collapse below 768px. No horizontal overflow.
-- **z-index contract:** base (0) / sticky-nav (100) / overlay (200) / modal (300) / toast (500).
-
-
-## Elevation & Depth
-
-Large flowing CSS/SVG gradients, subtle 8-12s animations, depth via color layering, smooth morph
-
-- **Physics:** Spring — stiffness 120, damping 20. Confident, weighted transitions.
-- **Entry animations:** Fade + translate-Y (16px → 0) over 480ms ease-out. Staggered cascades for lists: 100ms between items.
-- **Hover states:** Scale(1.03) + shadow lift over 200ms.
-- **Page transitions:** Fade + slide (300ms).
-- **Performance:** Only transform and opacity animated. No layout-triggering properties.
-
-
-
-
-## Shapes
-
-Base corner radius: 4px. See rounded tokens in front matter for the full scale.
+- Container: `.shell` — max 1320px, 16px gutter on mobile, 32px from `md`.
+- Section rhythm: `.section` — `clamp(5rem, 10vw, 9rem)` block padding.
+- Every multi-column layout collapses to one column below `md`.
+- Hero uses `min-h-dvh`, never `h-screen`.
 
 ## Components
 
-- **Primary Button:** Moderately rounded (0.75rem) shape. Accent color fill. Hover: 8% darken + subtle lift shadow. Active: -1px translate tactile press. Font weight 600. No outer glows.
-- **Secondary / Ghost Button:** Outline variant. 1.5px border in muted color. Text in primary color. Hover: subtle background fill.
-- **Cards:** Moderately rounded (0.75rem) corners. Surface background. Subtle shadow (0 2px 12px rgba(0,0,0,0.06)). 1px border stroke.
-- **Inputs:** Label above input. 1px border stroke. Focus ring: 2px accent color offset 2px. Error text below in semantic red. No floating labels.
-- **Navigation:** Primary surface background. Active item: accent color indicator. Font weight 500 when active.
-- **Skeletons:** Shimmer animation matching component dimensions. No circular spinners.
-- **Empty States:** Icon-based composition with descriptive text and action button.
+| Component           | File                         | Notes |
+| ------------------- | ---------------------------- | ----- |
+| Navbar              | `navbar.tsx`                 | Glass bar; active-section pill shared via `layoutId`; staggered mobile menu |
+| Section header      | `section-header.tsx`         | Index + eyebrow + title left, context right |
+| Hero                | `hero.tsx`, `hero-stage.tsx` | Text 7/12, WebGL slab stack 5/12; stage is kept outside the Motion tree |
+| Stack marquee       | `stack-marquee.tsx`          | Two CSS rows in opposite directions; hover pauses |
+| Work                | `work.tsx`                   | Zig-zag features (7/5), then an "Also shipped" divided list |
+| Capabilities        | `capabilities.tsx`           | Bento: tall lead tile + two tiles, each with a live widget |
+| Capability widgets  | `capability-widgets.tsx`     | Tenant switcher (`layout` reorder), typewriter terminal, Web Vitals budget bars |
+| Experience          | `experience.tsx`             | Sticky intro column beside a railed timeline |
+| Testimonials        | `testimonials.tsx`           | Large lead quote 7/12, two smaller quotes stacked 5/12 |
+| Contact             | `final-cta.tsx`              | Inverted slab; magnetic email button, copy-to-clipboard with copied/error states, live Da Nang clock |
+| Magnetic link       | `magnetic.tsx`               | Pointer pull via motion values only — no React state |
 
+## Icons
 
-## Do's and Don'ts
+Phosphor (`@phosphor-icons/react/ssr`) at the regular weight everywhere. No emoji anywhere in markup or copy.
 
-- No emojis in UI — use icon system only (Lucide, Heroicons)
-- No pure black (#000000) — use off-black or charcoal variants
-- No oversaturated accent colors (saturation cap: 80%)
-- No 3-column equal-width feature layouts — use zig-zag or asymmetric grid
-- No `h-screen` — use `min-h-[100dvh]`
-- No AI copywriting clichés: "Elevate", "Seamless", "Unleash", "Next-Gen"
-- No broken external image links — use picsum.photos or inline SVG
-- No generic lorem ipsum in demos
+## Motion budget
 
-- Do Mesh/flowing gradients applied
-- Do 8-12s animation loop
-- Do Complementary colors used
-- Do Smooth color transitions
-- Do Iridescent effect subtle
-- Do Text contrast verified
-
-
-## Use Case
-
-SaaS premium, Creative tools, Agência moderna, Brand exclusiva
-
-<!-- Source: https://designmd.app/library/aurora-ui · designmd.app -->
+| Interaction         | Spec |
+| ------------------- | ---- |
+| Scroll reveal       | opacity 0 → 1, y 20 → 0, 700ms expo-out, once |
+| Stagger             | 90ms between children |
+| Interactive springs | `stiffness 100, damping 20`; snappy UI (pill, toggle) `380 / 32` |
+| Button press        | `translateY(1px) scale(.98)` |
+| Loops               | Marquee 48s / 56s linear; widgets tick every 2.2–2.6s and only while in view |

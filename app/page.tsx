@@ -1,4 +1,3 @@
-import { AuroraField } from '@/components/aurora-field'
 import { Capabilities } from '@/components/capabilities'
 import { Experience } from '@/components/experience'
 import { FinalCta } from '@/components/final-cta'
@@ -20,7 +19,7 @@ export default async function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: settings.name,
-    jobTitle: 'Fullstack JavaScript Engineer',
+    jobTitle: 'Fullstack Engineer',
     email: `mailto:${settings.email}`,
     url: settings.siteUrl,
     address: { '@type': 'PostalAddress', addressLocality: 'Da Nang', addressCountry: 'VN' },
@@ -33,14 +32,13 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
 
-      <AuroraField />
       <Navbar settings={settings} />
 
-      <main id="top" className="relative z-10">
+      <main id="top">
         <Hero settings={settings} />
         <StackMarquee stack={settings.stack} />
-        <Capabilities items={capabilities} />
         <Work projects={projects} />
+        <Capabilities items={capabilities} />
         <Experience items={experience} />
         <Testimonials items={testimonials} />
         <FinalCta settings={settings} />

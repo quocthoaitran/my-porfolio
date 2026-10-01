@@ -1,53 +1,76 @@
+import { Quotes } from '@phosphor-icons/react/ssr'
 import Image from 'next/image'
 
-import { accentVar } from '@/lib/accent'
 import { urlForImage } from '@/sanity/image'
 import type { Testimonial } from '@/lib/types'
 
-import { QuoteIcon } from './icons'
 import { Reveal } from './motion'
+import { SectionHeader } from './section-header'
+
+function Monogram({ item, size }: { item: Testimonial; size: number }) {
+  const avatar = urlForImage(item.avatar, size * 2)
+  if (avatar) {
+    return <Image src={avatar} alt="" width={size} height={size} className="rounded-full object-cover" style={{ width: size, height: size }} />
+  }
+  return (
+    <span
+      className="grid shrink-0 place-items-center rounded-full border border-(--line) bg-(--sunken) font-mono text-xs font-medium text-(--strong)"
+      style={{ width: size, height: size }}
+      aria-hidden="true"
+    >
+      {item.initials}
+    </span>
+  )
+}
 
 export function Testimonials({ items }: { items: Testimonial[] }) {
-  return (
-    <section id="feedback" className="section-gap mx-auto max-w-[1280px] px-6">
-      <Reveal className="max-w-[62ch]">
-        <p className="label-caps faint">Working with me</p>
-        <h2 className="mt-3 text-[clamp(1.8rem,3.4vw,2.6rem)] font-bold leading-tight tracking-tight">
-          What <span className="text-aurora-warm">teams</span> say
-        </h2>
-        <p className="muted mt-4 leading-[1.65]">
-          Recurring feedback from product owners, leads and QA across distributed teams.
-        </p>
-      </Reveal>
+  const [lead, ...rest] = items
+  if (!lead) return null
 
-      <div className="mt-12 grid gap-5 md:grid-cols-3">
-        {items.map((item, i) => {
-          const avatar = urlForImage(item.avatar, 160)
-          return (
-            <Reveal key={item._id} as="figure" delay={i * 0.1} hover className="glass iris-edge flex flex-col p-8">
-              <QuoteIcon className="h-7 w-7" style={{ color: accentVar[item.accent] }} />
-              <blockquote className="muted mt-5 flex-1 leading-[1.65]">{item.quote}</blockquote>
-              <figcaption className="mt-6 flex items-center gap-3 border-t pt-5" style={{ borderColor: 'var(--border)' }}>
-                {avatar ? (
-                  <Image src={avatar} alt={item.author} width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
-                ) : (
-                  <span className="orb-core grid h-10 w-10 place-items-center rounded-full text-sm font-bold text-white">
-                    {item.initials}
-                  </span>
-                )}
-                <span>
-                  <span className="block text-sm font-semibold">{item.author}</span>
-                  <span className="label-caps faint">{item.context}</span>
-                </span>
-              </figcaption>
-            </Reveal>
-          )
-        })}
+  return (
+    <section id="feedback" className="section shell">
+      <SectionHeader
+        index="04"
+        eyebrow="Working with me"
+        title="What teams say after the handover."
+        aside="Recurring feedback from product owners, leads and QA across distributed teams in the UK and Malaysia."
+      />
+
+      <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-12 md:gap-5">
+        <Reveal as="figure" className="panel flex flex-col justify-between p-8 md:col-span-7 md:row-span-2 md:p-12">
+          <Quotes className="h-8 w-8 text-ember" weight="fill" />
+          <blockquote className="strong mt-10 text-2xl font-medium leading-[1.3] tracking-tight md:text-[2rem]">
+            {lead.quote}
+          </blockquote>
+          <figcaption className="mt-12 flex items-center gap-4 border-t border-(--line) pt-6">
+            <Monogram item={lead} size={44} />
+            <span>
+              <span className="strong block text-sm font-semibold">{lead.author}</span>
+              <span className="meta">{lead.context}</span>
+            </span>
+          </figcaption>
+        </Reveal>
+
+        {rest.map((item, i) => (
+          <Reveal
+            key={item._id}
+            as="figure"
+            delay={(i + 1) * 0.08}
+            className="flex flex-col justify-between rounded-4xl border border-(--line) p-7 md:col-span-5 md:p-8"
+          >
+            <blockquote className="text-[17px] leading-relaxed text-(--text)">{item.quote}</blockquote>
+            <figcaption className="mt-8 flex items-center gap-3">
+              <Monogram item={item} size={36} />
+              <span>
+                <span className="strong block text-sm font-semibold">{item.author}</span>
+                <span className="meta">{item.context}</span>
+              </span>
+            </figcaption>
+          </Reveal>
+        ))}
       </div>
 
-      <Reveal as="p" className="faint mt-6 text-center text-xs">
-        Quotes are illustrative summaries of project feedback; named references available on request.
-      </Reveal>
+      <p className="meta mt-6">Quotes are summaries of project feedback; named references available on request.</p>
     </section>
   )
 }
