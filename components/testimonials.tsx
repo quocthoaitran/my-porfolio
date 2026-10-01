@@ -14,7 +14,7 @@ function Monogram({ item, size }: { item: Testimonial; size: number }) {
   }
   return (
     <span
-      className="grid shrink-0 place-items-center rounded-full border border-(--line) bg-(--sunken) font-mono text-xs font-medium text-(--strong)"
+      className="grid shrink-0 place-items-center rounded-full border border-white/10 bg-linear-to-br from-zinc-700 to-zinc-900 font-mono text-xs font-medium text-zinc-50 shadow-inner"
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
@@ -56,7 +56,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
             key={item._id}
             as="figure"
             delay={(i + 1) * 0.08}
-            className="flex flex-col justify-between rounded-4xl border border-(--line) p-7 md:col-span-5 md:p-8"
+            className="panel flex flex-col justify-between p-7 md:col-span-5 md:p-8"
           >
             <blockquote className="text-[17px] leading-relaxed text-(--text)">{item.quote}</blockquote>
             <figcaption className="mt-8 flex items-center gap-3">

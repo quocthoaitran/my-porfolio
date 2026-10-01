@@ -23,10 +23,11 @@ function useLooping(ref: React.RefObject<Element | null>) {
 /* ---------- 1. Tenant switcher: one codebase, many brands ---------- */
 
 const TENANTS = [
-  { id: 'audi', name: 'Audi UK', host: 'audi-uk.compare.local', tone: '#18181b' },
-  { id: 'volvo', name: 'Volvo Cars', host: 'volvo-uk.compare.local', tone: '#3f3f46' },
-  { id: 'motability', name: 'Motability', host: 'motability.compare.local', tone: '#71717a' },
-  { id: 'lyon', name: 'Garage Bellecour', host: 'bellecour.mytry.local', tone: '#a1a1aa' },
+  // radius is the tenant's theme token, so the preview visibly re-skins on switch
+  { id: 'audi', name: 'Audi UK', host: 'audi-uk.compare.local', tone: '#18181b', radius: 4 },
+  { id: 'volvo', name: 'Volvo Cars', host: 'volvo-uk.compare.local', tone: '#3f3f46', radius: 10 },
+  { id: 'motability', name: 'Motability', host: 'motability.compare.local', tone: '#71717a', radius: 16 },
+  { id: 'lyon', name: 'Garage Bellecour', host: 'bellecour.mytry.local', tone: '#a1a1aa', radius: 999 },
 ]
 
 const TenantSwitcher = memo(function TenantSwitcher() {
@@ -61,8 +62,8 @@ const TenantSwitcher = memo(function TenantSwitcher() {
             key={t.id}
             layout
             transition={SPRING}
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 ${
-              i === 0 ? 'bg-(--surface) shadow-[0_8px_20px_-14px_rgba(24,24,27,0.4)]' : ''
+            className={`flex items-center gap-3 rounded-2xl border px-3 py-2.5 ${
+              i === 0 ? 'glass glass-strong' : 'border-transparent'
             }`}
           >
             <span
@@ -86,6 +87,8 @@ const TenantSwitcher = memo(function TenantSwitcher() {
         ))}
       </ul>
 
+      <TenantPreview tenant={active} />
+
       <div className="mt-auto grid grid-cols-3 gap-1.5">
         {['theme', 'rbac', 'routes'].map((k) => (
           <motion.div
@@ -93,7 +96,7 @@ const TenantSwitcher = memo(function TenantSwitcher() {
             initial={{ opacity: 0.4 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="rounded-lg border border-(--line) bg-(--surface) px-2.5 py-2"
+            className="glass rounded-xl px-2.5 py-2"
           >
             <span className="meta block">{k}</span>
             <span className="strong block font-mono text-xs">{active.id}</span>
@@ -103,6 +106,49 @@ const TenantSwitcher = memo(function TenantSwitcher() {
     </div>
   )
 })
+
+/** The resolved tenant's storefront, drawn in blocks. Soaks up the lead card's
+ *  spare height on desktop; collapses away where there is no room. */
+function TenantPreview({ tenant }: { tenant: (typeof TENANTS)[number] }) {
+  const r = tenant.radius
+  return (
+    <div className="glass hidden min-h-0 flex-1 flex-col overflow-hidden rounded-2xl md:flex">
+      <div className="flex items-center gap-2 border-b border-(--glass-line) px-3 py-2">
+        <span className="flex gap-1">
+          <span className="h-1.5 w-1.5 rounded-full bg-(--line-strong)" />
+          <span className="h-1.5 w-1.5 rounded-full bg-(--line-strong)" />
+          <span className="h-1.5 w-1.5 rounded-full bg-(--line-strong)" />
+        </span>
+        <span className="meta truncate">{tenant.host}</span>
+      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={tenant.id}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.35 }}
+          className="flex flex-1 flex-col gap-3 p-4"
+        >
+          <div className="flex items-center justify-between">
+            <span className="strong text-sm font-semibold tracking-tight">{tenant.name}</span>
+            <span className="h-5 w-14 bg-ember" style={{ borderRadius: r }} />
+          </div>
+          <div className="flex flex-1 flex-col justify-end gap-2 bg-(--sunken) p-4" style={{ borderRadius: Math.min(r, 24) }}>
+            <span className="h-3 w-3/5 rounded-full bg-(--line-strong)" />
+            <span className="h-3 w-2/5 rounded-full bg-(--line-strong)" />
+            <span className="mt-2 h-6 w-24 bg-(--text)" style={{ borderRadius: r }} />
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="h-12 border border-(--glass-line) bg-(--surface)" style={{ borderRadius: Math.min(r, 16) }} />
+            ))}
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  )
+}
 
 /* ---------- 2. Migration terminal: typewriter over real-shaped commands ---------- */
 
@@ -134,7 +180,7 @@ const MigrationTerminal = memo(function MigrationTerminal() {
   }, [running, typed, chars])
 
   return (
-    <div ref={ref} className="flex h-full flex-col overflow-hidden rounded-[1.25rem] bg-[#18181b] text-[#e4e4e7]" aria-hidden="true">
+    <div ref={ref} className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[#18181b] text-[#e4e4e7] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]" aria-hidden="true">
       <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
         <span className="h-2 w-2 rounded-full bg-ember" />
         <span className="h-2 w-2 rounded-full bg-white/15" />

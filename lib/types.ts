@@ -10,6 +10,8 @@ export interface Stat {
 
 export interface SiteSettings {
   name: string
+  /** English name, shown beside the full name. */
+  nickname?: string
   role: string
   initials: string
   location: string
@@ -21,6 +23,8 @@ export interface SiteSettings {
   linkedin: string
   resumeUrl: string
   avatar?: SanityImageSource | null
+  /** Local portrait in public/, used when the CMS has no avatar. */
+  portraitUrl?: string
   availability: string
   headlineLead: string
   headlineAccent: string

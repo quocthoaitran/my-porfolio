@@ -11,7 +11,7 @@ type Status = 'idle' | 'copied' | 'error'
 const LABEL: Record<Status, string> = {
   idle: 'Copy address',
   copied: 'Copied',
-  error: 'Copy blocked — select it instead',
+  error: 'Copy blocked. Select it instead',
 }
 
 /** Copies the address with a visible confirm, and says so when the browser refuses. */
@@ -41,7 +41,7 @@ export function CopyEmail({ email }: { email: string }) {
       onClick={copy}
       whileTap={{ scale: 0.97 }}
       transition={SNAPPY}
-      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 font-mono text-xs text-white/70 transition-colors hover:border-white/30 hover:text-white"
+      className="btn-glass-dark inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 font-mono text-xs transition-colors"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

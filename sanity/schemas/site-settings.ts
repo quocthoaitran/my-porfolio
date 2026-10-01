@@ -11,6 +11,7 @@ export default defineType({
   ],
   fields: [
     defineField({ name: 'name', title: 'Full name', type: 'string', group: 'identity', validation: (r) => r.required() }),
+    defineField({ name: 'nickname', title: 'English name', type: 'string', group: 'identity' }),
     defineField({ name: 'role', title: 'Role', type: 'string', group: 'identity' }),
     defineField({ name: 'initials', title: 'Logo initials', type: 'string', group: 'identity' }),
     defineField({ name: 'location', title: 'Location', type: 'string', group: 'identity' }),

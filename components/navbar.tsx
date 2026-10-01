@@ -6,7 +6,8 @@ import { useEffect, useState } from 'react'
 
 import type { SiteSettings } from '@/lib/types'
 
-import { EASE_OUT, SNAPPY } from './motion'
+import { LIQUID, SNAPPY } from './motion'
+import { MagneticLink } from './magnetic'
 import { ThemeToggle } from './theme-toggle'
 
 const links = [
@@ -63,14 +64,18 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
 
   return (
     <motion.header
-      className="fixed inset-x-0 top-0 z-100 px-3 pt-3 md:px-6 md:pt-4"
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ ...EASE_OUT, delay: 0.05 }}
+      className={`fixed inset-x-0 top-0 z-100 px-3 transition-[padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:px-6 ${
+        scrolled ? 'pt-3' : 'pt-3 md:pt-6'
+      }`}
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ type: 'spring', stiffness: 100, damping: 20 }}
     >
+      {/* At the top the bar sits flush with the page; once scrolled it gathers
+          into a narrower floating glass pill. */}
       <div
-        className={`mx-auto max-w-330 rounded-[1.75rem] transition-[background-color,box-shadow,border-color] duration-500 ${
-          scrolled || open ? 'glass' : 'border border-transparent'
+        className={`mx-auto rounded-[1.75rem] transition-[max-width,background-color,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          scrolled || open ? 'glass glass-strong max-w-260' : 'max-w-330 border border-transparent'
         }`}
       >
         <nav className="flex h-14 items-center justify-between gap-4 pl-4 pr-2 md:pl-5" aria-label="Primary">
@@ -89,8 +94,8 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-(--sunken)"
-                      transition={SNAPPY}
+                      className="glass-pill absolute inset-0"
+                      transition={LIQUID}
                       aria-hidden="true"
                     />
                   )}
@@ -110,10 +115,10 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
 
           <div className="flex items-center gap-1.5">
             <ThemeToggle />
-            <a href="#contact" className="btn btn-primary hidden px-4! py-2! text-sm! sm:inline-flex">
+            <MagneticLink href="#contact" className="btn btn-primary hidden px-4! py-2! text-sm! sm:inline-flex">
               Hire me
               <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            </MagneticLink>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -149,10 +154,10 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
                     <a
                       href={`#${link.id}`}
                       onClick={() => setOpen(false)}
-                      className="flex items-center justify-between rounded-2xl px-3 py-3 text-[15px] font-medium hover:bg-(--sunken)"
+                      className="flex items-center justify-between rounded-2xl px-3 py-3 text-[15px] font-medium transition-colors hover:bg-(--glass)"
                     >
                       {link.label}
-                      <span className="meta">0{i + 1}</span>
+                      <ArrowUpRight className="faint h-3.5 w-3.5" />
                     </a>
                   </motion.li>
                 ))}

@@ -29,11 +29,11 @@ export function Work({ projects }: { projects: Project[] }) {
         index="01"
         eyebrow="Selected work"
         title="Platforms I've shipped, and still answer for."
-        aside="A slice of the last four years — commercial products with real users, real money moving through them and real constraints."
+        aside="A slice of the last four years: commercial products with real users, real money moving through them and real constraints."
       />
 
       {features.length === 0 ? (
-        <p className="well meta mt-16 p-10 text-center">Case studies are being written up — the résumé has the full list for now.</p>
+        <p className="glass meta mt-16 rounded-[2.5rem] p-10 text-center">Case studies are being written up. The résumé has the full list for now.</p>
       ) : (
         <div className="mt-16 flex flex-col gap-[clamp(4.5rem,9vw,8rem)] md:mt-24">
           {features.map((project, i) => {
@@ -65,7 +65,7 @@ export function Work({ projects }: { projects: Project[] }) {
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-outline group/link mt-8 py-2.5! text-sm!"
+                      className="btn btn-glass group/link mt-8 py-2.5! text-sm!"
                     >
                       Visit live site
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />

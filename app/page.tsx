@@ -8,12 +8,15 @@ import { StackMarquee } from '@/components/stack-marquee'
 import { Testimonials } from '@/components/testimonials'
 import { Work } from '@/components/work'
 import { getSiteContent } from '@/lib/content'
+import { portraitSrc } from '@/sanity/image'
 
 // ISR: content refreshes from the CMS every minute without a redeploy.
 export const revalidate = 60
 
 export default async function HomePage() {
   const { settings, capabilities, projects, experience, testimonials } = await getSiteContent()
+
+  const portrait = portraitSrc(settings, 800)
 
   const personJsonLd = {
     '@context': 'https://schema.org',
@@ -26,6 +29,7 @@ export default async function HomePage() {
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Da Nang University of Science and Technology' },
     knowsAbout: settings.stack,
     sameAs: [settings.github, settings.linkedin].filter(Boolean),
+    ...(portrait ? { image: new URL(portrait, settings.siteUrl).toString() } : {}),
   }
 
   return (

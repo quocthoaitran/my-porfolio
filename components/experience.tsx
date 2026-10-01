@@ -12,7 +12,7 @@ export function Experience({ items }: { items: ExperienceItem[] }) {
   const current = items.find((i) => i.current)
 
   return (
-    <section id="experience" className="section border-t border-(--line) bg-(--sunken)">
+    <section id="experience" className="section border-y border-(--glass-line) bg-(--sunken)/50">
       <div className="shell grid gap-12 md:grid-cols-12 md:gap-8">
         {/* Sticky intro: stays beside the timeline while it scrolls. */}
         <Reveal className="md:col-span-4">
@@ -51,7 +51,7 @@ export function Experience({ items }: { items: ExperienceItem[] }) {
               <Reveal key={item._id} as="li" delay={i * 0.05} className="relative pb-12 pl-10 last:pb-0">
                 <span
                   className={`absolute left-0 top-1.5 h-2.75 w-2.75 rounded-full border-2 ${
-                    item.current ? 'border-ember bg-ember' : 'border-(--line-strong) bg-(--sunken)'
+                    item.current ? 'border-ember bg-ember shadow-[0_0_0_5px_var(--ember-soft)]' : 'border-(--line-strong) bg-(--bg)'
                   }`}
                   aria-hidden="true"
                 />

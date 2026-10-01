@@ -45,7 +45,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
   ]
 
   return (
-    <footer className="relative border-t border-(--line)">
+    <footer className="relative border-t border-(--glass-line)">
       <div className="shell pb-10 pt-16 md:pt-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -129,7 +129,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         {/* Wordmark: decorative, clipped at the baseline. */}
         <p
           aria-hidden="true"
-          className="mt-16 select-none overflow-hidden whitespace-nowrap text-[clamp(2.5rem,10.5vw,10rem)] font-semibold leading-[0.8] tracking-tighter text-(--sunken)"
+          className="mt-16 select-none overflow-hidden whitespace-nowrap text-[clamp(2.5rem,10.5vw,10rem)] font-semibold leading-[0.8] tracking-tighter text-(--line-strong)"
         >
           {settings.name}
         </p>

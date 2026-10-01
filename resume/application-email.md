@@ -28,7 +28,7 @@ Résumé attached. Happy to talk whenever suits you.
 Best regards,
 Tran Quoc Thoai
 +84 327 005 115 · quocthoaitran@gmail.com
-github.com/quocthoaitran · linkedin.com/in/quocthoaitran
+josh-tran.vercel.app · github.com/quocthoaitran · linkedin.com/in/quocthoaitran
 
 ## Before sending
 

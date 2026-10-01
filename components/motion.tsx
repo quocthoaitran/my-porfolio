@@ -9,12 +9,15 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
  *   entry   fade + translateY 20px -> 0, 700ms expo-out
  *   stagger 90ms between items
  *   physics spring, stiffness 100 / damping 20 (all interactive elements)
+ *   liquid  underdamped spring for glass that moves between positions, so it
+ *           overshoots a touch and settles like a droplet
  *
- * Sections stay server components — they pass children into these wrappers.
+ * Sections stay server components; they pass children into these wrappers.
  */
 
 export const SPRING: Transition = { type: 'spring', stiffness: 100, damping: 20 }
 export const SNAPPY: Transition = { type: 'spring', stiffness: 380, damping: 32 }
+export const LIQUID: Transition = { type: 'spring', stiffness: 320, damping: 22, mass: 0.9 }
 export const EASE_OUT: Transition = { duration: 0.7, ease: [0.16, 1, 0.3, 1] }
 
 const VIEWPORT = { once: true, margin: '0px 0px -60px 0px' } as const

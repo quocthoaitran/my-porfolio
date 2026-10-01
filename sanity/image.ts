@@ -13,3 +13,8 @@ export function urlForImage(source?: SanityImageSource | null, width = 1200): st
     return null
   }
 }
+
+/** The owner's portrait: CMS avatar first, then the local file in public/. */
+export function portraitSrc(settings: { avatar?: SanityImageSource | null; portraitUrl?: string }, width: number) {
+  return urlForImage(settings.avatar, width) ?? settings.portraitUrl ?? null
+}

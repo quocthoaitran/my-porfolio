@@ -4,17 +4,20 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import type { ComponentPropsWithoutRef, PointerEvent } from 'react'
 
 const PULL = 0.28
+// light and underdamped: the pill wobbles back like a droplet, not a weight
+const PULL_SPRING = { stiffness: 150, damping: 15, mass: 0.1 }
+const PRESS_SPRING = { type: 'spring', stiffness: 400, damping: 25 } as const
 
 /**
  * An anchor that leans toward the pointer. Position lives in motion values,
- * so the pull never re-renders React — it runs entirely on the compositor.
+ * so the pull never re-renders React; it runs entirely on the compositor.
  */
 export function MagneticLink({ children, className, ...rest }: ComponentPropsWithoutRef<typeof motion.a>) {
   const reduced = useReducedMotion()
   const x = useMotionValue(0)
   const y = useMotionValue(0)
-  const sx = useSpring(x, { stiffness: 100, damping: 20, mass: 0.6 })
-  const sy = useSpring(y, { stiffness: 100, damping: 20, mass: 0.6 })
+  const sx = useSpring(x, PULL_SPRING)
+  const sy = useSpring(y, PULL_SPRING)
   // the label drifts a little further than the pill, which reads as depth
   const lx = useTransform(sx, (v) => v * 0.35)
   const ly = useTransform(sy, (v) => v * 0.35)
@@ -38,7 +41,9 @@ export function MagneticLink({ children, className, ...rest }: ComponentPropsWit
       onPointerMove={onMove}
       onPointerLeave={reset}
       // inline transform beats the CSS :active press, so the press lives here
-      whileTap={{ scale: 0.97 }}
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.96 }}
+      transition={PRESS_SPRING}
       {...rest}
     >
       <motion.span className="inline-flex items-center gap-2" style={{ x: lx, y: ly }}>

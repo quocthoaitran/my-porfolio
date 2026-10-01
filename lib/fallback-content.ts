@@ -14,6 +14,7 @@ import type {
 
 export const fallbackSettings: SiteSettings = {
   name: 'Tran Quoc Thoai',
+  nickname: 'Josh',
   role: 'Fullstack JS Engineer',
   initials: 'TQ',
   location: 'Da Nang, Vietnam',
@@ -24,6 +25,7 @@ export const fallbackSettings: SiteSettings = {
   github: 'https://github.com/quocthoaitran',
   linkedin: 'https://www.linkedin.com/in/quocthoaitran',
   resumeUrl: '/Tran-Quoc-Thoai-Fullstack-Engineer.pdf',
+  portraitUrl: '/josh.jpeg',
   availability: 'Open to fullstack roles & contracts',
   headlineLead: 'I build',
   headlineAccent: 'multi-tenant platforms',
@@ -72,7 +74,7 @@ export const fallbackSettings: SiteSettings = {
     'Vietnam',
     'freelance frontend engineer',
   ],
-  siteUrl: 'https://thoaitran.dev',
+  siteUrl: 'https://josh-tran.vercel.app',
   ogImage: null,
   seoLinks: [
     'Next.js developer Vietnam',

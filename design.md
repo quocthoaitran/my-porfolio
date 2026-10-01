@@ -1,16 +1,17 @@
 # Zinc + Ember — Design System
 
-> Cool zinc neutrals, one desaturated ember accent, Geist type. An engineer's portfolio that reads like a well-made tool, not a template.
+> Cool zinc neutrals, one desaturated ember accent, Geist type, and a liquid-glass material over slow ambient light. An engineer's portfolio that reads like a well-made tool, not a template.
 
 **Themes:** light (reference) and dark, class-based (`.dark` on `<html>`), persisted under `aurora-theme`.
 
 ## Principles
 
-1. **One accent.** Ember marks actions, the active state and small markers (eyebrow squares, period dots). Never decoration, never a gradient, never a glow.
+1. **One accent.** Ember marks actions, the active state and small markers (eyebrow squares, period dots). Never a gradient on type, never a glow on an element. Its only ambient use is the background light pools (≤ 16% alpha, see Liquid glass).
 2. **One neutral ramp.** Zinc only. No warm grays, no pure black (`#000`), no pure-white text on white.
 3. **Asymmetry over centering.** Sections open left-heavy (title 7/12, context 5/12). Grids use uneven spans (7/5, bento with a tall lead tile). No three-equal-card rows.
 4. **Mono for metadata.** Dates, counts, labels, tech lists and figures are Geist Mono. Prose and headings are Geist.
-5. **Motion is physical and quiet.** Springs (`stiffness 100, damping 20`) on interactive elements; expo-out (`0.16, 1, 0.3, 1`) for reveals. Every loop pauses off-screen and stops under `prefers-reduced-motion`.
+5. **Glass is a material, not a filter.** Every glass surface shares the same layers (fill, blur, edge, ring) so the page reads as one substance. Glass sits over the ambient light, never over photos.
+6. **Motion is physical and quiet.** Springs (`stiffness 100, damping 20`) on interactive elements; expo-out (`0.16, 1, 0.3, 1`) for reveals. Every loop pauses off-screen and stops under `prefers-reduced-motion`.
 
 ## Tokens — Color
 
@@ -47,10 +48,27 @@ The contact slab is the one inverted surface: `#18181b` in light mode, `#111113`
 
 ## Shape & depth
 
-- Radii: panels `2rem`, wells `1.25rem`, contact slab `2.5rem`, buttons and chips fully round.
-- Shadows are tinted to zinc and wide (`0 24px 48px -28px`), used only on panels that sit above the canvas.
-- The navbar is "liquid glass": `--glass` fill, 16px backdrop blur, 1px border and a 1px inset top highlight. It only becomes glass after 24px of scroll.
+- Radii: panels, image frames and the contact slab `2.5rem`; image inside a frame `2rem`; wells and the stats strip `1.75rem`; buttons, chips and pills fully round.
+- Shadows are tinted to zinc and wide, carried by `--glass-shadow`.
 - Film grain is one fixed, non-interactive `body::after` layer at 3.5% (5% dark).
+
+## Liquid glass
+
+A web approximation of Apple's Liquid Glass (Apple ships no web CSS for it). Influenced by floria-landing-page.vercel.app.
+
+| Layer    | How                                                                 |
+| -------- | ------------------------------------------------------------------- |
+| Fill     | `--glass` tint under a 135° `--glass-sheen` gradient                 |
+| Blur     | `backdrop-filter: blur(20px) saturate(180%)` (12px pills, 8px chips) |
+| Edge     | `--glass-edge`: bright 1px top inset, dim 1px bottom inset           |
+| Ring     | `::after` inset 1px `--glass-ring`, keeps the outline on busy backs  |
+| Light    | `.panel::before` radial `--specular` at `--mx/--my`, set by `GlassSpecular` on pointer move |
+
+Classes: `.glass` (base), `.glass-strong` (denser, for nav and menus), `.panel` (glass + 2.5rem + specular), `.glass-pill`, `.chip`, `.icon-btn`, `.btn-glass`, `.btn-glass-dark` (on the contact slab), `.well` (recessed pool), `.media-ring` (inset ring on images).
+
+Ambient light: `.ambient` is fixed behind the page with two radial pools (`--orb-a` ember, `--orb-b` zinc) drifting on 28s / 34s transform-only loops. The contact slab carries its own pair.
+
+Fallbacks: `prefers-reduced-transparency` and browsers without `backdrop-filter` get solid `--surface` fills; the ambient layer is hidden under reduced transparency.
 
 ## Layout
 
@@ -63,17 +81,18 @@ The contact slab is the one inverted surface: `#18181b` in light mode, `#111113`
 
 | Component           | File                         | Notes |
 | ------------------- | ---------------------------- | ----- |
-| Navbar              | `navbar.tsx`                 | Glass bar; active-section pill shared via `layoutId`; staggered mobile menu |
+| Navbar              | `navbar.tsx`                 | Flush at the top; after 24px it gathers into a narrower floating glass pill. Active link is a glass droplet (`layoutId`, `LIQUID` spring); staggered glass mobile menu |
 | Section header      | `section-header.tsx`         | Index + eyebrow + title left, context right |
 | Hero                | `hero.tsx`, `hero-stage.tsx` | Text 7/12, WebGL slab stack 5/12; stage is kept outside the Motion tree |
 | Stack marquee       | `stack-marquee.tsx`          | Two CSS rows in opposite directions; hover pauses |
-| Work                | `work.tsx`                   | Zig-zag features (7/5), then an "Also shipped" divided list |
+| Work                | `work.tsx`, `project-media.tsx` | Zig-zag features (7/5) in glass frames with a slow image zoom, then an "Also shipped" divided list |
 | Capabilities        | `capabilities.tsx`           | Bento: tall lead tile + two tiles, each with a live widget |
 | Capability widgets  | `capability-widgets.tsx`     | Tenant switcher (`layout` reorder), typewriter terminal, Web Vitals budget bars |
 | Experience          | `experience.tsx`             | Sticky intro column beside a railed timeline |
 | Testimonials        | `testimonials.tsx`           | Large lead quote 7/12, two smaller quotes stacked 5/12 |
-| Contact             | `final-cta.tsx`              | Inverted slab; magnetic email button, copy-to-clipboard with copied/error states, live Da Nang clock |
-| Magnetic link       | `magnetic.tsx`               | Pointer pull via motion values only — no React state |
+| Contact             | `final-cta.tsx`              | Inverted slab with drifting light pools and glass tiles; magnetic email button, copy-to-clipboard with copied/error states, live Da Nang clock |
+| Magnetic link       | `magnetic.tsx`               | Pointer pull via motion values only, no React state. Spring `150 / 15 / mass .1`, hover 1.02, press 0.96 |
+| Ambient + specular  | `motion-provider.tsx`        | Fixed light pools and one delegated pointer listener for panel highlights |
 
 ## Icons
 
@@ -85,6 +104,8 @@ Phosphor (`@phosphor-icons/react/ssr`) at the regular weight everywhere. No emoj
 | ------------------- | ---- |
 | Scroll reveal       | opacity 0 → 1, y 20 → 0, 700ms expo-out, once |
 | Stagger             | 90ms between children |
-| Interactive springs | `stiffness 100, damping 20`; snappy UI (pill, toggle) `380 / 32` |
-| Button press        | `translateY(1px) scale(.98)` |
-| Loops               | Marquee 48s / 56s linear; widgets tick every 2.2–2.6s and only while in view |
+| Interactive springs | `stiffness 100, damping 20`; snappy UI (toggle) `380 / 32`; liquid glass moving between spots `320 / 22 / mass .9` |
+| Button press        | CSS `translateY(1px) scale(.98)`; magnetic buttons spring to `scale(.96)` |
+| Liquid fill         | `.btn-primary` hover: ember rises from below as a dome and levels flat, 600ms expo-out |
+| Specular            | panel highlight follows the mouse (rAF, CSS vars), fades in 500ms; off for touch and reduced motion |
+| Loops               | Marquee 48s / 56s linear; ambient drift 28s / 34s; widgets tick every 2.2-2.6s and only while in view |

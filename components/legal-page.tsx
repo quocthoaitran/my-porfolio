@@ -13,12 +13,12 @@ interface LegalPageProps {
   children: ReactNode
 }
 
-/** Shared shell for /privacy and /terms — same tokens, quieter chrome. */
+/** Shared shell for /privacy and /terms: same tokens, quieter chrome. */
 export function LegalPage({ settings, title, updated, children }: LegalPageProps) {
   return (
     <>
       <header className="shell flex h-20 items-center justify-between">
-        <a href="/" className="btn btn-outline py-2! text-sm!">
+        <a href="/" className="btn btn-glass py-2! text-sm!">
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to portfolio
         </a>
