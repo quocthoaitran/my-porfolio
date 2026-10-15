@@ -2,7 +2,7 @@ import { ArrowUpRight } from '@phosphor-icons/react/ssr'
 
 import type { Project } from '@/lib/types'
 
-import { Reveal } from './motion'
+import { FrameReveal, Reveal } from './motion'
 import { ProjectMedia } from './project-media'
 import { SectionHeader } from './section-header'
 
@@ -39,16 +39,13 @@ export function Work({ projects }: { projects: Project[] }) {
           {features.map((project, i) => {
             const reversed = i % 2 === 1
             return (
-              <Reveal
-                key={project._id}
-                as="article"
-                className="grid items-center gap-8 md:grid-cols-12 md:gap-10 lg:gap-14"
-              >
-                <div className={`md:col-span-7 ${reversed ? 'md:order-2' : ''}`}>
+              <article key={project._id} className="grid items-center gap-8 md:grid-cols-12 md:gap-10 lg:gap-14">
+                {/* the frame grows toward its copy */}
+                <FrameReveal anchor={reversed ? 'right' : 'left'} className={`md:col-span-7 ${reversed ? 'md:order-2' : ''}`}>
                   <ProjectMedia project={project} />
-                </div>
+                </FrameReveal>
 
-                <div className={`md:col-span-5 ${reversed ? 'md:order-1' : ''}`}>
+                <Reveal delay={0.12} className={`md:col-span-5 ${reversed ? 'md:order-1' : ''}`}>
                   <div className="flex items-baseline gap-4 border-b border-(--line) pb-4">
                     <span className="font-mono text-sm text-ember">{String(i + 1).padStart(2, '0')}</span>
                     <p className="meta">{project.meta}</p>
@@ -71,8 +68,8 @@ export function Work({ projects }: { projects: Project[] }) {
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
                     </a>
                   )}
-                </div>
-              </Reveal>
+                </Reveal>
+              </article>
             )
           })}
         </div>

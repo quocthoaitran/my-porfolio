@@ -5,13 +5,13 @@ import type { SiteSettings } from '@/lib/types'
 import { CopyEmail } from './copy-email'
 import { LocalTime } from './local-time'
 import { MagneticLink } from './magnetic'
-import { Reveal } from './motion'
+import { SlabEnter } from './scroll-motion'
 
 export function FinalCta({ settings }: { settings: SiteSettings }) {
   return (
     <section id="contact" className="section shell">
       {/* Always the dark slab, in both themes: the page's one inverted surface. */}
-      <Reveal className="media-ring relative isolate overflow-hidden rounded-[2.5rem] bg-[#18181b] p-8 text-white md:p-14 lg:p-20 dark:border dark:border-white/10 dark:bg-[#111113]">
+      <SlabEnter className="media-ring relative isolate overflow-hidden rounded-[2.5rem] bg-[#18181b] p-8 text-white md:p-14 lg:p-20 dark:border dark:border-white/10 dark:bg-[#111113]">
         {/* light pools inside the slab, so its glass tiles have something to frost */}
         <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
           <span className="absolute -bottom-1/3 -right-1/4 h-[44rem] w-[44rem] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgba(236,106,60,0.28),transparent)]" />
@@ -80,7 +80,7 @@ export function FinalCta({ settings }: { settings: SiteSettings }) {
             <p className="font-mono text-xs text-white/45">{settings.timezone}</p>
           </div>
         </div>
-      </Reveal>
+      </SlabEnter>
     </section>
   )
 }

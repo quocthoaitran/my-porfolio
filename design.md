@@ -88,7 +88,7 @@ Fallbacks: `prefers-reduced-transparency` and browsers without `backdrop-filter`
 | Work                | `work.tsx`, `project-media.tsx` | Zig-zag features (7/5) in glass frames with a slow image zoom, then an "Also shipped" divided list |
 | Capabilities        | `capabilities.tsx`           | Bento: tall lead tile + two tiles, each with a live widget |
 | Capability widgets  | `capability-widgets.tsx`     | Tenant switcher (`layout` reorder), typewriter terminal, Web Vitals budget bars |
-| Experience          | `experience.tsx`             | Sticky intro column beside a railed timeline |
+| Experience          | `experience.tsx`             | Sticky intro column beside a railed timeline; the rail fills with ember on scroll |
 | Testimonials        | `testimonials.tsx`           | Large lead quote 7/12, two smaller quotes stacked 5/12 |
 | Contact             | `final-cta.tsx`              | Inverted slab with drifting light pools and glass tiles; magnetic email button, copy-to-clipboard with copied/error states, live Da Nang clock |
 | Magnetic link       | `magnetic.tsx`               | Pointer pull via motion values only, no React state. Spring `150 / 15 / mass .1`, hover 1.02, press 0.96 |
@@ -103,9 +103,17 @@ Phosphor (`@phosphor-icons/react/ssr`) at the regular weight everywhere. No emoj
 | Interaction         | Spec |
 | ------------------- | ---- |
 | Scroll reveal       | opacity 0 → 1, y 20 → 0, 700ms expo-out, once |
+| Title mask          | words rise from behind their baseline, y 110% → 0, 900ms expo-out, 40ms stagger, once (`MaskText`) |
+| Frame reveal        | clip-path inset 6%/18% → 0 from the edge facing the copy, 1.1s expo-out, once (`FrameReveal`) |
+| Hero exit           | scroll-linked, desktop only: text y 0 → -48 and fades by 480px; stage y 0 → 96, scale → .94, opacity → .35 by 640px |
+| Media parallax      | scroll-linked: cover holds top-aligned until past mid-viewport, then drifts up 7% of its layer (layer overhangs 8% below) |
+| Timeline rail       | scroll-linked: ember fill draws to a line at 60% of the viewport; dots fill on a `380 / 32` spring as it passes |
+| Contact slab        | scroll-linked: scale .92 → 1, radius 72 → 40px as it enters |
 | Stagger             | 90ms between children |
 | Interactive springs | `stiffness 100, damping 20`; snappy UI (toggle) `380 / 32`; liquid glass moving between spots `320 / 22 / mass .9` |
 | Button press        | CSS `translateY(1px) scale(.98)`; magnetic buttons spring to `scale(.96)` |
 | Liquid fill         | `.btn-primary` hover: ember rises from below as a dome and levels flat, 600ms expo-out |
 | Specular            | panel highlight follows the mouse (rAF, CSS vars), fades in 500ms; off for touch and reduced motion |
 | Loops               | Marquee 48s / 56s linear; ambient drift 28s / 34s; widgets tick every 2.2-2.6s and only while in view |
+
+Scroll-linked values live in `scroll-motion.tsx`. They are bound through `style`, which `MotionConfig reducedMotion` does not reach, so each component checks `useReducedMotion()` itself and renders static. Animate transform, opacity and clip-path only.

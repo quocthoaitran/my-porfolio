@@ -1,6 +1,7 @@
 import type { Experience as ExperienceItem } from '@/lib/types'
 
-import { Reveal } from './motion'
+import { MaskText, Reveal } from './motion'
+import { RailDot, TimelineRail } from './scroll-motion'
 
 /** "Role · Company" in the CMS; split so the company can carry the weight. */
 function splitRole(role: string) {
@@ -22,7 +23,9 @@ export function Experience({ items }: { items: ExperienceItem[] }) {
               Career
             </p>
             <h2 className="title mt-5">
-              Six years, five teams<span className="text-ember">.</span>
+              <MaskText>
+                Six years, five teams<span className="text-ember">.</span>
+              </MaskText>
             </h2>
             <p className="muted mt-6 max-w-[40ch] leading-relaxed">
               From automation scripts to owning the frontend architecture of a national credit platform.
@@ -43,29 +46,26 @@ export function Experience({ items }: { items: ExperienceItem[] }) {
           </div>
         </Reveal>
 
-        {/* before: draws the rail the dots sit on */}
-        <ol className="relative before:absolute before:bottom-2 before:left-1.25 before:top-2 before:w-px before:bg-(--line-strong) md:col-span-7 md:col-start-6">
-          {items.map((item, i) => {
-            const { title, org } = splitRole(item.role)
-            return (
-              <Reveal key={item._id} as="li" delay={i * 0.05} className="relative pb-12 pl-10 last:pb-0">
-                <span
-                  className={`absolute left-0 top-1.5 h-2.75 w-2.75 rounded-full border-2 ${
-                    item.current ? 'border-ember bg-ember shadow-[0_0_0_5px_var(--ember-soft)]' : 'border-(--line-strong) bg-(--bg)'
-                  }`}
-                  aria-hidden="true"
-                />
-                <p className="meta tabular-nums">
-                  {item.period}
-                  {item.current && <span className="ml-2 text-ember">current</span>}
-                </p>
-                <h3 className="strong mt-2 text-xl font-semibold tracking-tight md:text-2xl">{org || title}</h3>
-                {org && <p className="mt-1 text-sm font-medium text-(--text)">{title}</p>}
-                <p className="muted mt-4 max-w-[62ch] text-[15px] leading-relaxed">{item.description}</p>
-              </Reveal>
-            )
-          })}
-        </ol>
+        {/* the rail fills with ember as it scrolls past the reading line */}
+        <TimelineRail className="md:col-span-7 md:col-start-6">
+          <ol>
+            {items.map((item, i) => {
+              const { title, org } = splitRole(item.role)
+              return (
+                <Reveal key={item._id} as="li" delay={i * 0.05} className="relative pb-12 pl-10 last:pb-0">
+                  <RailDot current={item.current} />
+                  <p className="meta tabular-nums">
+                    {item.period}
+                    {item.current && <span className="ml-2 text-ember">current</span>}
+                  </p>
+                  <h3 className="strong mt-2 text-xl font-semibold tracking-tight md:text-2xl">{org || title}</h3>
+                  {org && <p className="mt-1 text-sm font-medium text-(--text)">{title}</p>}
+                  <p className="muted mt-4 max-w-[62ch] text-[15px] leading-relaxed">{item.description}</p>
+                </Reveal>
+              )
+            })}
+          </ol>
+        </TimelineRail>
       </div>
     </section>
   )

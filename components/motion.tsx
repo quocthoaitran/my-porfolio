@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useReducedMotion, type Transition, type Variants } from 'motion/react'
-import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
+import { Children, Fragment, isValidElement, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react'
 
 /**
  * Motion primitives for the whole site.
@@ -11,6 +11,8 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
  *   physics spring, stiffness 100 / damping 20 (all interactive elements)
  *   liquid  underdamped spring for glass that moves between positions, so it
  *           overshoots a touch and settles like a droplet
+ *   mask    words rise from behind their own baseline (section titles)
+ *   frame   clip-path inset opens to full size (project media)
  *
  * Sections stay server components; they pass children into these wrappers.
  */
@@ -122,5 +124,99 @@ export function StaggerItem<T extends ElementType = 'div'>({
     <Tag className={className} variants={fadeUp}>
       {children}
     </Tag>
+  )
+}
+
+/**
+ * Splits a title into word units. Whitespace separates units; an element glued
+ * to a word (the ember period after a title) rides with that word so the line
+ * can never break between them.
+ */
+function wordUnits(children: ReactNode): ReactNode[][] {
+  const units: ReactNode[][] = [[]]
+  const walk = (node: ReactNode) => {
+    if (typeof node === 'string' || typeof node === 'number') {
+      for (const part of String(node).split(/(\s+)/)) {
+        if (!part) continue
+        if (/^\s+$/.test(part)) {
+          if (units[units.length - 1].length) units.push([])
+        } else {
+          units[units.length - 1].push(part)
+        }
+      }
+    } else if (isValidElement<{ children?: ReactNode }>(node) && node.type === Fragment) {
+      Children.forEach(node.props.children, walk)
+    } else if (node != null && typeof node !== 'boolean') {
+      units[units.length - 1].push(node)
+    }
+  }
+  Children.forEach(children, walk)
+  return units.filter((unit) => unit.length > 0)
+}
+
+const wordRise: Variants = {
+  hidden: { y: '110%' },
+  show: { y: '0%', transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
+}
+
+/** Each word rises from behind its own baseline, staggered, once. Put it inside the heading. */
+export function MaskText({ children }: { children: ReactNode }) {
+  const reduced = useReducedMotion()
+  if (reduced) return <>{children}</>
+
+  return (
+    <motion.span
+      className="block"
+      initial="hidden"
+      whileInView="show"
+      viewport={VIEWPORT}
+      variants={{ show: { transition: { staggerChildren: 0.04 } } }}
+    >
+      {wordUnits(children).map((unit, i) => (
+        <Fragment key={i}>
+          {i > 0 && ' '}
+          {/* clip only the bottom edge, padded for descenders, so tight tracking never shaves glyphs */}
+          <span className="-mb-[0.12em] inline-block pb-[0.12em] align-top [clip-path:inset(-0.5em_-0.25em_0_-0.25em)]">
+            <motion.span className="inline-block" variants={wordRise}>
+              {unit.map((node, j) => (
+                <Fragment key={j}>{node}</Fragment>
+              ))}
+            </motion.span>
+          </span>
+        </Fragment>
+      ))}
+    </motion.span>
+  )
+}
+
+/**
+ * Opens from a cropped inset to full size, once. `anchor` is the edge that
+ * stays put — the frame grows away from it.
+ */
+export function FrameReveal({
+  children,
+  className,
+  anchor = 'left',
+}: {
+  children: ReactNode
+  className?: string
+  anchor?: 'left' | 'right'
+}) {
+  const reduced = useReducedMotion()
+  // clip-path is not a transform, so MotionConfig would still play it
+  if (reduced) return <div className={className}>{children}</div>
+
+  const from = anchor === 'left' ? 'inset(6% 18% 6% 0% round 2.5rem)' : 'inset(6% 0% 6% 18% round 2.5rem)'
+  return (
+    <motion.div
+      className={className}
+      initial={{ clipPath: from, opacity: 0.4 }}
+      // a lingering clip-path makes this a backdrop root, which would starve the glass blur inside
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 2.5rem)', opacity: 1, transitionEnd: { clipPath: 'none' } }}
+      viewport={VIEWPORT}
+      transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
   )
 }
