@@ -22,7 +22,7 @@ export default async function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: settings.name,
-    jobTitle: 'Fullstack Engineer',
+    jobTitle: settings.role,
     email: `mailto:${settings.email}`,
     url: settings.siteUrl,
     address: { '@type': 'PostalAddress', addressLocality: 'Da Nang', addressCountry: 'VN' },

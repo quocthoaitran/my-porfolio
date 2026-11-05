@@ -32,7 +32,7 @@ sanity/
   schemas/                   siteSettings, project, capability, experience,
                              testimonial
   queries.ts client.ts image.ts env.ts
-public/ThoaiTran.docx.pdf    résumé download
+public/Tran-Quoc-Thoai-*.pdf résumé downloads (site links the Senior Frontend one)
 ```
 
 ## Connecting the CMS
@@ -116,13 +116,19 @@ dependencies — the site keeps reading content through `next-sanity` alone.
 
 ## Résumé
 
-`resume/resume.html` is the source. It is print-first (A4, selectable text, no images, ATS-parseable) and
-renders to the PDF the site links from `public/`:
+Two print-first sources (A4, selectable text, ATS-parseable), each rendering to a PDF in `public/`:
+
+- `resume/resume-senior-frontend.html` → `Tran-Quoc-Thoai-Senior-Frontend-Engineer.pdf` (the one the site
+  links; frontend-focused, keeps the fullstack background)
+- `resume/resume.html` → `Tran-Quoc-Thoai-Fullstack-Engineer.pdf` (general fullstack version)
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
-  --print-to-pdf="$PWD/public/Tran-Quoc-Thoai-Fullstack-Engineer.pdf" "file://$PWD/resume/resume.html"
+  --print-to-pdf="$PWD/public/Tran-Quoc-Thoai-Senior-Frontend-Engineer.pdf" \
+  "file://$PWD/resume/resume-senior-frontend.html"
 ```
+
+Keep `lib/fallback-content.ts` (role, intro, SEO, project and experience copy) in step with the résumé.
 
 Edit the HTML, re-run the command, and the download updates. The original
 `ThoaiTran.docx.pdf` is kept at the repo root as the pre-rewrite reference.

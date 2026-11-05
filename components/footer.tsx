@@ -57,7 +57,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             </a>
 
             <p className="muted mt-5 max-w-[38ch] text-sm leading-relaxed">
-              Fullstack engineer building multi-tenant platforms, micro-frontends and design systems from{' '}
+              Senior frontend engineer with fullstack depth, building multi-tenant platforms and micro-frontends from{' '}
               {settings.location}.
             </p>
 
@@ -115,7 +115,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         </div>
 
         <div className="rule my-10" />
-        <p className="meta">Hire a fullstack engineer for</p>
+        <p className="meta">Hire a senior frontend engineer for</p>
         <ul className="mt-4 flex flex-wrap gap-1.5">
           {settings.seoLinks.map((label) => (
             <li key={label}>
