@@ -29,7 +29,10 @@ export function HeroHeadline({
   const ready = useIntroDone()
   // the accent always leads; blanks and repeats would show as empty or duplicate turns
   const words = [...new Set([accent, ...(alternates ?? [])].map((w) => w.trim()).filter(Boolean))]
+  const rotates = words.length > 1
   const leadSeconds = lead.length * CHAR_STAGGER
+  // a static accent sweeps in with the lead and tail; a rotating one enters as a unit
+  const tailDelay = rotates ? leadSeconds + 0.2 : (lead.length + 1 + accent.length) * CHAR_STAGGER
 
   return (
     <h1
@@ -48,7 +51,25 @@ export function HeroHeadline({
         >
           {lead}
         </TextAnimate>{' '}
-        <WordRotate words={words} duration={ROTATE_MS} play={ready} delay={leadSeconds} className="text-ember" />{' '}
+        {/* the rotator's grid box reserves the longest word but cannot flow across
+            lines; a lone accent stays plain inline text so the headline keeps its wrap */}
+        {rotates ? (
+          <WordRotate words={words} duration={ROTATE_MS} play={ready} delay={leadSeconds} className="text-ember" />
+        ) : (
+          <TextAnimate
+            as="span"
+            by="character"
+            animation="blurInUp"
+            accessible={false}
+            startOnView={false}
+            animate={ready ? 'show' : 'hidden'}
+            delay={leadSeconds}
+            duration={accent.length * CHAR_STAGGER}
+            className="text-ember"
+          >
+            {accent}
+          </TextAnimate>
+        )}{' '}
         <TextAnimate
           as="span"
           by="character"
@@ -56,7 +77,7 @@ export function HeroHeadline({
           accessible={false}
           startOnView={false}
           animate={ready ? 'show' : 'hidden'}
-          delay={leadSeconds + 0.2}
+          delay={tailDelay}
           duration={tail.length * CHAR_STAGGER}
           className="faint"
         >

@@ -50,8 +50,10 @@ const instantVariants: Variants = {
 /**
  * Cycles through `words` in one grid cell. Every word also sits in that cell
  * as an invisible sizer, so the box is always as wide and tall as the longest
- * one and nothing after it moves when the word changes. Pauses off-screen;
- * under reduced motion the first word stays put.
+ * one and nothing after it moves when the word changes. The box is an atomic
+ * inline and cannot flow across lines, so a single word is better rendered as
+ * plain inline text by the caller. Pauses off-screen; under reduced motion the
+ * first word stays put.
  */
 export function WordRotate({
   words,
@@ -83,9 +85,11 @@ export function WordRotate({
         </span>
       ))}
       <AnimatePresence>
+        {/* centred: when the box wraps to two lines (narrow screens) a one-line
+            word sits in the middle instead of leaving a hole on one side */}
         <motion.span
           key={turn}
-          className="col-start-1 row-start-1"
+          className="col-start-1 row-start-1 self-center"
           variants={reduced ? instantVariants : variants}
           custom={turn === 0 ? delay : 0}
           initial="hidden"
