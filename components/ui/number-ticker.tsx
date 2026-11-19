@@ -53,11 +53,14 @@ export function NumberTicker({
   // The server renders the final value, so crawlers and no-JS readers get the
   // real number. Before the first client paint the ticker rewinds to its start
   // (it sits inside a hidden entrance at that point, so nothing flashes).
-  // Reduced motion keeps the final value and never ticks.
+  // Reduced motion keeps the final value and never ticks. Hydration always
+  // runs with reduced = false (the server cannot know it), so the rewind has
+  // already happened when the real preference arrives: write the final value
+  // back, since React leaves text it did not change alone.
   useLayoutEffect(() => {
-    if (reduced || !ref.current) return
-    ref.current.textContent = formatTicker(from, decimalPlaces)
-  }, [reduced, decimalPlaces])
+    if (!ref.current) return
+    ref.current.textContent = formatTicker(reduced ? to : from, decimalPlaces)
+  }, [reduced, to, decimalPlaces])
 
   useEffect(() => {
     if (reduced || !play || !isInView) return
