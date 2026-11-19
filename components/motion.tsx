@@ -24,7 +24,7 @@ export const LIQUID: Transition = { type: 'spring', stiffness: 320, damping: 22,
 
 const VIEWPORT = { once: true, margin: '0px 0px -60px 0px' } as const
 
-export const blurFade: Variants = {
+const blurFade: Variants = {
   hidden: { opacity: 0, y: 12, filter: 'blur(8px)' },
   // a lingering filter makes the element a backdrop root, which would starve glass blur inside it
   show: {
@@ -44,7 +44,7 @@ const blurFadeInstant: Variants = {
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0 }, transitionEnd: { filter: 'none' } },
 }
 
-export const staggerParent: Variants = {
+const staggerParent: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
 }

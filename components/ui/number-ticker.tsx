@@ -16,9 +16,8 @@ import { cn } from "@/lib/utils"
 import { usePrefersReducedMotion } from "@/lib/motion/reduced"
 
 interface NumberTickerProps extends ComponentPropsWithoutRef<"span"> {
+  /** Counts up from 0 to this. */
   value: number
-  startValue?: number
-  direction?: "up" | "down"
   delay?: number
   decimalPlaces?: number
   /** False holds the start value even in view (e.g. behind a preloader). */
@@ -34,8 +33,6 @@ export function formatTicker(value: number, decimalPlaces: number) {
 
 export function NumberTicker({
   value,
-  startValue = 0,
-  direction = "up",
   delay = 0,
   className,
   decimalPlaces = 0,
@@ -44,8 +41,8 @@ export function NumberTicker({
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null)
   const reduced = usePrefersReducedMotion()
-  const from = direction === "down" ? value : startValue
-  const to = direction === "down" ? startValue : value
+  const from = 0
+  const to = value
   const motionValue = useMotionValue(from)
   const springValue = useSpring(motionValue, {
     damping: 60,
@@ -60,7 +57,7 @@ export function NumberTicker({
   useLayoutEffect(() => {
     if (reduced || !ref.current) return
     ref.current.textContent = formatTicker(from, decimalPlaces)
-  }, [reduced, from, decimalPlaces])
+  }, [reduced, decimalPlaces])
 
   useEffect(() => {
     if (reduced || !play || !isInView) return

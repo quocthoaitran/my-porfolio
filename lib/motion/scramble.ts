@@ -1,4 +1,4 @@
-export const SCRAMBLE_CHARS = 'abcdefghijklmnopqrstuvwxyz'
+const SCRAMBLE_CHARS = 'abcdefghijklmnopqrstuvwxyz'
 
 /**
  * One frame of a left-to-right scramble: characters before the reveal point

@@ -40,7 +40,7 @@ export function ProjectStack({ children }: { children: ReactNode[] }) {
   )
 }
 
-export function StackCard({
+function StackCard({
   index,
   total,
   progress,

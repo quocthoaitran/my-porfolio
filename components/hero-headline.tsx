@@ -40,15 +40,7 @@ export function HeroHeadline({
       className="strong mt-8 max-w-[15ch] text-4xl font-semibold leading-none tracking-tighter sm:text-5xl md:text-6xl"
     >
       <span aria-hidden="true">
-        <TextAnimate
-          as="span"
-          by="character"
-          animation="blurInUp"
-          accessible={false}
-          startOnView={false}
-          animate={ready ? 'show' : 'hidden'}
-          duration={leadSeconds}
-        >
+        <TextAnimate play={ready} duration={leadSeconds}>
           {lead}
         </TextAnimate>{' '}
         {/* the rotator's grid box reserves the longest word but cannot flow across
@@ -56,31 +48,11 @@ export function HeroHeadline({
         {rotates ? (
           <WordRotate words={words} duration={ROTATE_MS} play={ready} delay={leadSeconds} className="text-ember" />
         ) : (
-          <TextAnimate
-            as="span"
-            by="character"
-            animation="blurInUp"
-            accessible={false}
-            startOnView={false}
-            animate={ready ? 'show' : 'hidden'}
-            delay={leadSeconds}
-            duration={accent.length * CHAR_STAGGER}
-            className="text-ember"
-          >
+          <TextAnimate play={ready} delay={leadSeconds} duration={accent.length * CHAR_STAGGER} className="text-ember">
             {accent}
           </TextAnimate>
         )}{' '}
-        <TextAnimate
-          as="span"
-          by="character"
-          animation="blurInUp"
-          accessible={false}
-          startOnView={false}
-          animate={ready ? 'show' : 'hidden'}
-          delay={tailDelay}
-          duration={tail.length * CHAR_STAGGER}
-          className="faint"
-        >
+        <TextAnimate play={ready} delay={tailDelay} duration={tail.length * CHAR_STAGGER} className="faint">
           {tail}
         </TextAnimate>
       </span>

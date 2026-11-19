@@ -1,487 +1,97 @@
 "use client"
 
 import { Fragment, memo } from "react"
-import {
-  AnimatePresence,
-  motion,
-  type DOMMotionComponents,
-  type MotionProps,
-  type Transition,
-  type Variants,
-} from "motion/react"
+import { motion, type Variants } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { usePrefersReducedMotion } from "@/lib/motion/reduced"
 
-type AnimationType = "text" | "word" | "character" | "line"
-type AnimationVariant =
-  | "fadeIn"
-  | "blurIn"
-  | "blurInUp"
-  | "blurInDown"
-  | "slideUp"
-  | "slideDown"
-  | "slideLeft"
-  | "slideRight"
-  | "scaleUp"
-  | "scaleDown"
+/*
+ * Magic UI Text Animate, trimmed to the one preset the site uses: characters
+ * blur in and rise ("blurInUp"). The other presets, split modes, element types
+ * and the built-in screen-reader copy were dropped; the caller (the hero h1)
+ * owns the accessible name and hides this span from assistive tech.
+ */
 
-const motionElements = {
-  article: motion.article,
-  div: motion.div,
-  h1: motion.h1,
-  h2: motion.h2,
-  h3: motion.h3,
-  h4: motion.h4,
-  h5: motion.h5,
-  h6: motion.h6,
-  li: motion.li,
-  p: motion.p,
-  section: motion.section,
-  span: motion.span,
-} as const
-
-type MotionElementType = Extract<
-  keyof DOMMotionComponents,
-  keyof typeof motionElements
->
-
-interface TextAnimateProps extends Omit<MotionProps, "children"> {
-  /**
-   * The text content to animate
-   */
+interface TextAnimateProps {
   children: string
-  /**
-   * The class name to be applied to the component
-   */
   className?: string
-  /**
-   * The class name to be applied to each segment
-   */
-  segmentClassName?: string
-  /**
-   * The delay before the animation starts
-   */
+  /** False holds every character in its hidden state (e.g. behind the preloader). */
+  play: boolean
+  /** Seconds before the first character starts. */
   delay?: number
-  /**
-   * The duration of the animation
-   */
+  /** Seconds from the first character starting to the last one starting. */
   duration?: number
-  /**
-   * Custom motion variants for the animation
-   */
-  variants?: Variants
-  /**
-   * The element type to render
-   */
-  as?: MotionElementType
-  /**
-   * How to split the text ("text", "word", "character")
-   */
-  by?: AnimationType
-  /**
-   * Whether to start animation when component enters viewport
-   */
-  startOnView?: boolean
-  /**
-   * Whether to animate only once
-   */
-  once?: boolean
-  /**
-   * The animation preset to use
-   */
-  animation?: AnimationVariant
-  /**
-   * Whether to enable accessibility features (default: true)
-   */
-  accessible?: boolean
 }
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const
 
-const staggerTimings: Record<AnimationType, number> = {
-  text: 0.06,
-  word: 0.05,
-  character: 0.03,
-  line: 0.06,
-}
-
-const defaultContainerVariants = {
-  hidden: { opacity: 1 },
+const item: Variants = {
+  hidden: { opacity: 0, filter: "blur(10px)", y: 20 },
+  // site entry curve (expo-out); a lingering filter would keep every glyph on its own layer
   show: {
     opacity: 1,
-    transition: {
-      delayChildren: 0,
-      staggerChildren: 0.05,
-    },
-  },
-  exit: {
-    opacity: 0,
-    transition: {
-      staggerChildren: 0.05,
-      staggerDirection: -1,
-    },
+    filter: "blur(0px)",
+    y: 0,
+    transition: { duration: 0.6, ease: EXPO_OUT },
+    transitionEnd: { filter: "none" },
   },
 }
 
-const defaultItemVariants: Variants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-  },
-  exit: {
-    opacity: 0,
-  },
+// Reduced motion: same states, zero duration, so the tree matches the server render.
+const itemInstant: Variants = {
+  hidden: item.hidden,
+  show: { ...(item.show as object), transition: { duration: 0 } },
 }
 
-const defaultItemAnimationVariants: Record<
-  AnimationVariant,
-  { container: Variants; item: Variants }
-> = {
-  fadeIn: {
-    container: defaultContainerVariants,
-    item: {
-      hidden: { opacity: 0, y: 20 },
-      show: {
-        opacity: 1,
-        y: 0,
-        transition: {
-          duration: 0.3,
-        },
-      },
-      exit: {
-        opacity: 0,
-        y: 20,
-        transition: { duration: 0.3 },
-      },
-    },
-  },
-  blurIn: {
-    container: defaultContainerVariants,
-    item: {
-      hidden: { opacity: 0, filter: "blur(10px)" },
-      show: {
-        opacity: 1,
-        filter: "blur(0px)",
-        transition: {
-          duration: 0.3,
-        },
-      },
-      exit: {
-        opacity: 0,
-        filter: "blur(10px)",
-        transition: { duration: 0.3 },
-      },
-    },
-  },
-  blurInUp: {
-    container: defaultContainerVariants,
-    item: {
-      hidden: { opacity: 0, filter: "blur(10px)", y: 20 },
-      // site entry curve (expo-out); a lingering filter would keep every glyph on its own layer
-      show: {
-        opacity: 1,
-        filter: "blur(0px)",
-        y: 0,
-        transition: { duration: 0.6, ease: EXPO_OUT },
-        transitionEnd: { filter: "none" },
-      },
-      exit: {
-        opacity: 0,
-        filter: "blur(10px)",
-        y: 20,
-        transition: {
-          y: { duration: 0.3 },
-          opacity: { duration: 0.4 },
-          filter: { duration: 0.3 },
-        },
-      },
-    },
-  },
-  blurInDown: {
-    container: defaultContainerVariants,
-    item: {
-      hidden: { opacity: 0, filter: "blur(10px)", y: -20 },
-      show: {
-        opacity: 1,
-        filter: "blur(0px)",
-        y: 0,
-        transition: {
-          y: { duration: 0.3 },
-          opacity: { duration: 0.4 },
-          filter: { duration: 0.3 },
-        },
-      },
-    },
-  },
-  slideUp: {
-    container: defaultContainerVariants,
-    item: {
-      hidden: { y: 20, opacity: 0 },
-      show: {
-        y: 0,
-        opacity: 1,
-        transition: {
-          duration: 0.3,
-        },
-      },
-      exit: {
-        y: -20,
-        opacity: 0,
-        transition: {
-          duration: 0.3,
-        },
-      },
-    },
-  },
-  slideDown: {
-    container: defaultContainerVariants,
-    item: {
-      hidden: { y: -20, opacity: 0 },
-      show: {
-        y: 0,
-        opacity: 1,
-        transition: { duration: 0.3 },
-      },
-      exit: {
-        y: 20,
-        opacity: 0,
-        transition: { duration: 0.3 },
-      },
-    },
-  },
-  slideLeft: {
-    container: defaultContainerVariants,
-    item: {
-      hidden: { x: 20, opacity: 0 },
-      show: {
-        x: 0,
-        opacity: 1,
-        transition: { duration: 0.3 },
-      },
-      exit: {
-        x: -20,
-        opacity: 0,
-        transition: { duration: 0.3 },
-      },
-    },
-  },
-  slideRight: {
-    container: defaultContainerVariants,
-    item: {
-      hidden: { x: -20, opacity: 0 },
-      show: {
-        x: 0,
-        opacity: 1,
-        transition: { duration: 0.3 },
-      },
-      exit: {
-        x: 20,
-        opacity: 0,
-        transition: { duration: 0.3 },
-      },
-    },
-  },
-  scaleUp: {
-    container: defaultContainerVariants,
-    item: {
-      hidden: { scale: 0.5, opacity: 0 },
-      show: {
-        scale: 1,
-        opacity: 1,
-        transition: {
-          duration: 0.3,
-          scale: {
-            type: "spring",
-            damping: 15,
-            stiffness: 300,
-          },
-        },
-      },
-      exit: {
-        scale: 0.5,
-        opacity: 0,
-        transition: { duration: 0.3 },
-      },
-    },
-  },
-  scaleDown: {
-    container: defaultContainerVariants,
-    item: {
-      hidden: { scale: 1.5, opacity: 0 },
-      show: {
-        scale: 1,
-        opacity: 1,
-        transition: {
-          duration: 0.3,
-          scale: {
-            type: "spring",
-            damping: 15,
-            stiffness: 300,
-          },
-        },
-      },
-      exit: {
-        scale: 1.5,
-        opacity: 0,
-        transition: { duration: 0.3 },
-      },
-    },
-  },
-}
-
-const TextAnimateBase = ({
-  children,
-  delay = 0,
-  duration = 0.3,
-  variants,
-  className,
-  segmentClassName,
-  as: Component = "p",
-  startOnView = true,
-  once = false,
-  by = "word",
-  animation = "fadeIn",
-  accessible = true,
-  ...props
-}: TextAnimateProps) => {
-  const MotionComponent = motionElements[Component]
+const TextAnimateBase = ({ children, className, play, delay = 0, duration = 0.3 }: TextAnimateProps) => {
   // MotionConfig's reducedMotion only skips transforms; opacity and blur would still play
   const reduced = usePrefersReducedMotion()
 
-  let segments: string[] = []
-  switch (by) {
-    case "word":
-      segments = children.split(/(\s+)/)
-      break
-    case "character":
-      segments = children.split("")
-      break
-    case "line":
-      segments = children.split("\n")
-      break
-    case "text":
-    default:
-      segments = [children]
-      break
+  const container: Variants = {
+    hidden: { opacity: 1 },
+    show: {
+      opacity: 1,
+      transition: reduced
+        ? { duration: 0, delayChildren: 0, staggerChildren: 0 }
+        : { delayChildren: delay, staggerChildren: duration / Math.max(1, children.length) },
+    },
   }
-
-  const finalVariants = variants
-    ? {
-        container: {
-          hidden: { opacity: 0 },
-          show: {
-            opacity: 1,
-            transition: {
-              opacity: { duration: 0.01, delay },
-              delayChildren: delay,
-              staggerChildren: duration / segments.length,
-            },
-          },
-          exit: {
-            opacity: 0,
-            transition: {
-              staggerChildren: duration / segments.length,
-              staggerDirection: -1,
-            },
-          },
-        },
-        item: variants,
-      }
-    : animation
-      ? {
-          container: {
-            ...defaultItemAnimationVariants[animation].container,
-            show: {
-              ...defaultItemAnimationVariants[animation].container.show,
-              transition: {
-                delayChildren: delay,
-                staggerChildren: duration / segments.length,
-              },
-            },
-            exit: {
-              ...defaultItemAnimationVariants[animation].container.exit,
-              transition: {
-                staggerChildren: duration / segments.length,
-                staggerDirection: -1,
-              },
-            },
-          },
-          item: defaultItemAnimationVariants[animation].item,
-        }
-      : { container: defaultContainerVariants, item: defaultItemVariants }
-
-  const variantsToUse = reduced
-    ? {
-        container: instant(finalVariants.container as Variants, {
-          duration: 0,
-          delayChildren: 0,
-          staggerChildren: 0,
-        }),
-        item: instant(finalVariants.item, { duration: 0 }),
-      }
-    : finalVariants
-
-  const renderSegment = (segment: string, i: number) => (
-    <motion.span
-      key={`${by}-${segment}-${i}`}
-      variants={variantsToUse.item}
-      custom={i * staggerTimings[by]}
-      className={cn(
-        by === "line" ? "block" : "inline-block whitespace-pre",
-        by === "character" && "",
-        segmentClassName
-      )}
-      aria-hidden={accessible ? true : undefined}
-    >
-      {segment}
-    </motion.span>
-  )
+  const variants = reduced ? itemInstant : item
 
   // Characters are inline-blocks, and the browser may wrap between any two of
   // them. Grouping each word in a nowrap box keeps line breaks at the spaces.
-  const renderCharacters = () => {
-    let index = 0
-    return children.split(/(\s+)/).map((word, w) => {
-      if (word === "") return null
-      if (/^\s+$/.test(word)) {
-        index += word.length
-        return <Fragment key={`space-${w}`}>{word}</Fragment>
-      }
-      return (
-        <span key={`word-${w}`} className="inline-block whitespace-nowrap">
-          {word.split("").map((char) => renderSegment(char, index++))}
-        </span>
-      )
-    })
-  }
+  let index = 0
+  const words = children.split(/(\s+)/).map((word, w) => {
+    if (word === "") return null
+    if (/^\s+$/.test(word)) {
+      index += word.length
+      return <Fragment key={`space-${w}`}>{word}</Fragment>
+    }
+    return (
+      <span key={`word-${w}`} className="inline-block whitespace-nowrap">
+        {word.split("").map((char) => {
+          const i = index++
+          return (
+            <motion.span key={`character-${char}-${i}`} variants={variants} className="inline-block whitespace-pre">
+              {char}
+            </motion.span>
+          )
+        })}
+      </span>
+    )
+  })
 
   return (
-    <AnimatePresence mode="popLayout">
-      <MotionComponent
-        variants={variantsToUse.container as Variants}
-        initial="hidden"
-        whileInView={startOnView ? "show" : undefined}
-        animate={startOnView ? undefined : "show"}
-        exit="exit"
-        className={cn("whitespace-pre-wrap", className)}
-        viewport={{ once }}
-        aria-label={accessible ? children : undefined}
-        {...props}
-      >
-        {accessible && <span className="sr-only">{children}</span>}
-        {by === "character" ? renderCharacters() : segments.map(renderSegment)}
-      </MotionComponent>
-    </AnimatePresence>
+    <motion.span
+      variants={container}
+      initial="hidden"
+      animate={play ? "show" : "hidden"}
+      className={cn("whitespace-pre-wrap", className)}
+    >
+      {words}
+    </motion.span>
   )
 }
 
-/** Same states, the `show` transition swapped for an instant one. */
-function instant(variants: Variants, transition: Transition): Variants {
-  const show = variants.show
-  if (!show || typeof show === "function") return variants
-  return { ...variants, show: { ...show, transition } }
-}
-
-// Export the memoized version
 export const TextAnimate = memo(TextAnimateBase)

@@ -18,10 +18,9 @@ interface ScrollVelocityRowProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
   baseVelocity?: number
   direction?: 1 | -1
-  scrollReactivity?: boolean
 }
 
-export const wrap = (min: number, max: number, v: number) => {
+const wrap = (min: number, max: number, v: number) => {
   const rangeSize = max - min
   return ((((v - min) % rangeSize) + rangeSize) % rangeSize) + min
 }
@@ -56,29 +55,16 @@ export function ScrollVelocityContainer({
   )
 }
 
-export function ScrollVelocityRow(props: ScrollVelocityRowProps) {
-  const sharedVelocityFactor = useContext(ScrollVelocityContext)
-  if (sharedVelocityFactor) {
-    return (
-      <ScrollVelocityRowImpl {...props} velocityFactor={sharedVelocityFactor} />
-    )
-  }
-  return <ScrollVelocityRowLocal {...props} />
-}
-
-interface ScrollVelocityRowImplProps extends ScrollVelocityRowProps {
-  velocityFactor: MotionValue<number>
-}
-
-function ScrollVelocityRowImpl({
+/** One drifting row. Must sit inside a ScrollVelocityContainer, which owns the scroll velocity. */
+export function ScrollVelocityRow({
   children,
   baseVelocity = 5,
   direction = 1,
   className,
-  velocityFactor,
-  scrollReactivity = true,
   ...props
-}: ScrollVelocityRowImplProps) {
+}: ScrollVelocityRowProps) {
+  const velocityFactor = useContext(ScrollVelocityContext)
+  if (!velocityFactor) throw new Error("ScrollVelocityRow must be inside a ScrollVelocityContainer")
   const containerRef = useRef<HTMLDivElement>(null)
   const blockRef = useRef<HTMLDivElement>(null)
   const [numCopies, setNumCopies] = useState(1)
@@ -89,22 +75,17 @@ function ScrollVelocityRowImpl({
   const unitWidth = useMotionValue(0)
 
   const isInViewRef = useRef(true)
+  // reduced motion needs no check here: the marquee hides these rows with CSS,
+  // and a display:none row never intersects, so the loop below never moves it
   const isPageVisibleRef = useRef(true)
-  const prefersReducedMotionRef = useRef(false)
 
   useEffect(() => {
     const container = containerRef.current
     const block = blockRef.current
     let ro: ResizeObserver | null = null
     let io: IntersectionObserver | null = null
-    let mq: MediaQueryList | null = null
     const handleVisibility = () => {
       isPageVisibleRef.current = document.visibilityState === "visible"
-    }
-    const handlePRM = () => {
-      if (mq) {
-        prefersReducedMotionRef.current = mq.matches
-      }
     }
 
     if (container && block) {
@@ -131,10 +112,6 @@ function ScrollVelocityRowImpl({
         passive: true,
       })
       handleVisibility()
-
-      mq = window.matchMedia("(prefers-reduced-motion: reduce)")
-      mq.addEventListener("change", handlePRM)
-      handlePRM()
     }
 
     return () => {
@@ -145,9 +122,6 @@ function ScrollVelocityRowImpl({
         io.disconnect()
       }
       document.removeEventListener("visibilitychange", handleVisibility)
-      if (mq) {
-        mq.removeEventListener("change", handlePRM)
-      }
     }
   }, [children, unitWidth])
 
@@ -160,9 +134,9 @@ function ScrollVelocityRowImpl({
   useAnimationFrame((_, delta) => {
     if (!isInViewRef.current || !isPageVisibleRef.current) return
     const dt = delta / 1000
-    const vf = scrollReactivity ? velocityFactor.get() : 0
+    const vf = velocityFactor.get()
     const absVf = Math.min(5, Math.abs(vf))
-    const speedMultiplier = prefersReducedMotionRef.current ? 1 : 1 + absVf
+    const speedMultiplier = 1 + absVf
 
     if (absVf > 0.1) {
       const scrollDirection = vf >= 0 ? 1 : -1
@@ -199,22 +173,5 @@ function ScrollVelocityRowImpl({
         ))}
       </motion.div>
     </div>
-  )
-}
-
-function ScrollVelocityRowLocal(props: ScrollVelocityRowProps) {
-  const { scrollY } = useScroll()
-  const localVelocity = useVelocity(scrollY)
-  const localSmoothVelocity = useSpring(localVelocity, {
-    damping: 50,
-    stiffness: 400,
-  })
-  const localVelocityFactor = useTransform(localSmoothVelocity, (v) => {
-    const sign = v < 0 ? -1 : 1
-    const magnitude = Math.min(5, (Math.abs(v) / 1000) * 5)
-    return sign * magnitude
-  })
-  return (
-    <ScrollVelocityRowImpl {...props} velocityFactor={localVelocityFactor} />
   )
 }

@@ -21,12 +21,6 @@ export interface AnimatedBeamProps {
   gradientStopColor?: string
   delay?: number
   duration?: number
-  repeat?: number
-  repeatDelay?: number
-  startXOffset?: number
-  startYOffset?: number
-  endXOffset?: number
-  endYOffset?: number
 }
 
 export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
@@ -44,12 +38,6 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   pathOpacity = 0.2,
   gradientStartColor = "var(--ember)",
   gradientStopColor = "var(--ember)",
-  repeat = Infinity,
-  repeatDelay = 0,
-  startXOffset = 0,
-  startYOffset = 0,
-  endXOffset = 0,
-  endYOffset = 0,
 }) => {
   const id = useId()
   const [pathD, setPathD] = useState("")
@@ -76,14 +64,11 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
         const svgHeight = containerRect.height
         setSvgDimensions({ width: svgWidth, height: svgHeight })
 
-        const startX =
-          rectA.left - containerRect.left + rectA.width / 2 + startXOffset
-        const startY =
-          rectA.top - containerRect.top + rectA.height / 2 + startYOffset
-        const endX =
-          rectB.left - containerRect.left + rectB.width / 2 + endXOffset
-        const endY =
-          rectB.top - containerRect.top + rectB.height / 2 + endYOffset
+        // beams run centre to centre
+        const startX = rectA.left - containerRect.left + rectA.width / 2
+        const startY = rectA.top - containerRect.top + rectA.height / 2
+        const endX = rectB.left - containerRect.left + rectB.width / 2
+        const endY = rectB.top - containerRect.top + rectB.height / 2
 
         const controlY = startY - curvature
         const d = `M ${startX},${startY} Q ${
@@ -111,16 +96,7 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
     return () => {
       resizeObserver.disconnect()
     }
-  }, [
-    containerRef,
-    fromRef,
-    toRef,
-    curvature,
-    startXOffset,
-    startYOffset,
-    endXOffset,
-    endYOffset,
-  ])
+  }, [containerRef, fromRef, toRef, curvature])
 
   return (
     <svg
@@ -172,8 +148,7 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
             delay,
             duration,
             ease: [0.16, 1, 0.3, 1], // https://easings.net/#easeOutExpo
-            repeat,
-            repeatDelay,
+            repeat: Infinity,
           }}
         >
           <stop stopColor={gradientStartColor} stopOpacity="0"></stop>
