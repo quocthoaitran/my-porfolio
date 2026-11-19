@@ -171,6 +171,32 @@ body::after {
   opacity: 0.05;
 }
 
+/* Intro preloader stand-in: the inline init script sets intro-pending on a first
+   home-page visit, so this covers the page from the first paint until the React
+   panel mounts and drops the class. If the JS never arrives, it gives up at 2.5s.
+   Same colour and layer as the panel, under the film grain. */
+html.intro-pending body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: var(--strong);
+  animation: intro-cover-out 0s 2.5s forwards;
+}
+
+@keyframes intro-cover-out {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* lenis.stop() clips <html>, which drops a classic scrollbar and shifts the page
+   sideways twice (CLS). During the intro Lenis already swallows wheel and touch,
+   so the scrollbar can stay. */
+html.intro-active.lenis.lenis-stopped {
+  overflow: visible;
+}
+
 ::selection {
   background: var(--ember-soft);
   color: var(--strong);

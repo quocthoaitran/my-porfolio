@@ -6,6 +6,7 @@ import { useReducedMotion } from 'motion/react'
 import { usePathname } from 'next/navigation'
 import { useEffect, type ReactNode } from 'react'
 import { ContextCursor } from '@/components/context-cursor'
+import { Preloader } from '@/components/preloader'
 import { isSiteRoute, NAV_OFFSET } from '@/lib/motion/site'
 
 const SMOOTH = { lerp: 0.1, smoothWheel: true, anchors: { offset: -NAV_OFFSET } }
@@ -15,7 +16,8 @@ const SMOOTH = { lerp: 0.1, smoothWheel: true, anchors: { offset: -NAV_OFFSET } 
 const INERT = { smoothWheel: false, syncTouch: false, anchors: false, autoRaf: false }
 
 /**
- * Site-only motion shell: Lenis smooth scroll. Skipped on /studio.
+ * Site-only motion shell: Lenis smooth scroll, context cursor and the intro
+ * preloader. Skipped on /studio.
  */
 export function SiteMotion({ children }: { children: ReactNode }) {
   const pathname = usePathname()
@@ -26,6 +28,7 @@ export function SiteMotion({ children }: { children: ReactNode }) {
     <ReactLenis root options={reduced ? INERT : SMOOTH}>
       {!reduced && <HashOnArrival />}
       <ContextCursor />
+      <Preloader />
       {children}
     </ReactLenis>
   )

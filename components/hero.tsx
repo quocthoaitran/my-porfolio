@@ -18,7 +18,7 @@ export function Hero({ settings }: { settings: SiteSettings }) {
     // track would grow to the widest child's min-content and scroll sideways
     <section className="shell grid min-h-dvh grid-cols-1 items-center gap-12 pb-16 pt-28 md:pt-32 lg:grid-cols-12 lg:gap-6 lg:pb-12">
       <HeroExit layer="text" className="lg:col-span-7">
-        <Stagger immediate>
+        <Stagger immediate waitForIntro>
           <StaggerItem>
             <p className="chip gap-2.5 py-2! pl-2.5! pr-3!">
               <span className="relative flex h-2 w-2" aria-hidden="true">

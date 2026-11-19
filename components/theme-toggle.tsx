@@ -4,6 +4,8 @@ import { Moon, Sun } from '@phosphor-icons/react/ssr'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
+import { PENDING_CLASS, SEEN_KEY } from '@/lib/motion/intro'
+
 import { SNAPPY } from './motion'
 
 export function ThemeToggle() {
@@ -58,6 +60,10 @@ export function ThemeToggle() {
 /**
  * Applies the stored theme before paint so there is no light/dark flash.
  * Injected inline at the top of <body> by the root layout.
+ *
+ * Also marks a first home-page visit as intro-pending, so a CSS cover hides
+ * the hero until the preloader panel mounts (no hero flash before hydration).
+ * Same conditions as `shouldShowPreloader`; storage that throws skips the intro.
  */
 export const themeInitScript = `
 (function(){
@@ -67,6 +73,12 @@ export const themeInitScript = `
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     var dark = stored ? stored === 'dark' : prefersDark;
     document.documentElement.classList.toggle('dark', dark);
+  } catch (e) {}
+  try {
+    if (location.pathname === '/' && !sessionStorage.getItem('${SEEN_KEY}') &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('${PENDING_CLASS}');
+    }
   } catch (e) {}
 })();
 `

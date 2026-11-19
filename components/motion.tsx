@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion, type Transition, type Variants } from 'motion/react'
 import { Children, Fragment, isValidElement, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react'
+import { useIntroDone } from '@/lib/motion/intro'
 
 /**
  * Motion primitives for the whole site.
@@ -91,6 +92,7 @@ export function Stagger<T extends ElementType = 'div'>({
   className,
   id,
   immediate = false,
+  waitForIntro = false,
 }: {
   children: ReactNode
   as?: T
@@ -98,15 +100,20 @@ export function Stagger<T extends ElementType = 'div'>({
   id?: string
   /** Animate on mount instead of on scroll — for above-the-fold content. */
   immediate?: boolean
+  /** With `immediate`: hold the hidden state until the intro preloader has wiped away. */
+  waitForIntro?: boolean
 }) {
+  const introDone = useIntroDone()
   const Tag = (motion[(as ?? 'div') as 'div'] ?? motion.div) as typeof motion.div
+  // only the non-DOM `animate` target depends on the intro, so the markup matches the server
+  const ready = !waitForIntro || introDone
   return (
     <Tag
       id={id}
       className={className}
       variants={staggerParent}
       initial="hidden"
-      {...(immediate ? { animate: 'show' } : { whileInView: 'show', viewport: VIEWPORT })}
+      {...(immediate ? { animate: ready ? 'show' : 'hidden' } : { whileInView: 'show', viewport: VIEWPORT })}
     >
       {children}
     </Tag>
