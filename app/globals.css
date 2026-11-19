@@ -683,3 +683,10 @@ body::after {
     background: var(--surface);
   }
 }
+
+/* Context cursor: hide the native pointer over links and buttons only; text, inputs and the rest keep it. */
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [data-cursor]:not(input, textarea) {
+  cursor: none;
+}

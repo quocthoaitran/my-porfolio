@@ -6,7 +6,7 @@ import { Children, Fragment, isValidElement, type ComponentPropsWithoutRef, type
 /**
  * Motion primitives for the whole site.
  *
- *   entry   fade + translateY 20px -> 0, 700ms expo-out
+ *   entry   blur fade: opacity + translateY 12px + blur 8px -> 0, 600ms expo-out
  *   stagger 90ms between items
  *   physics spring, stiffness 100 / damping 20 (all interactive elements)
  *   liquid  underdamped spring for glass that moves between positions, so it
@@ -20,13 +20,27 @@ import { Children, Fragment, isValidElement, type ComponentPropsWithoutRef, type
 export const SPRING: Transition = { type: 'spring', stiffness: 100, damping: 20 }
 export const SNAPPY: Transition = { type: 'spring', stiffness: 380, damping: 32 }
 export const LIQUID: Transition = { type: 'spring', stiffness: 320, damping: 22, mass: 0.9 }
-export const EASE_OUT: Transition = { duration: 0.7, ease: [0.16, 1, 0.3, 1] }
 
 const VIEWPORT = { once: true, margin: '0px 0px -60px 0px' } as const
 
-export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: EASE_OUT },
+export const blurFade: Variants = {
+  hidden: { opacity: 0, y: 12, filter: 'blur(8px)' },
+  // a lingering filter makes the element a backdrop root, which would starve glass blur inside it
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+    transitionEnd: { filter: 'none' },
+  },
+}
+
+// Reduced motion: same hidden/show states, zero duration. The element tree and
+// props stay identical to the server render (the server cannot know the
+// preference), only the non-DOM transition differs, so hydration never mismatches.
+const blurFadeInstant: Variants = {
+  hidden: blurFade.hidden,
+  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0 }, transitionEnd: { filter: 'none' } },
 }
 
 export const staggerParent: Variants = {
@@ -43,7 +57,7 @@ type RevealProps<T extends ElementType> = {
   id?: string
 } & Omit<ComponentPropsWithoutRef<T>, 'children' | 'className' | 'id'>
 
-/** Fade + rise as the element scrolls into view, once. */
+/** Blur fade + rise as the element scrolls into view, once. */
 export function Reveal<T extends ElementType = 'div'>({
   children,
   as,
@@ -55,25 +69,14 @@ export function Reveal<T extends ElementType = 'div'>({
   const reduced = useReducedMotion()
   const Tag = (motion[(as ?? 'div') as 'div'] ?? motion.div) as typeof motion.div
 
-  if (reduced) {
-    // typed as a plain HTML tag: R3F adds three.js elements to JSX.IntrinsicElements,
-    // which collapses a bare ElementType's props to never
-    const Plain = (as ?? 'div') as 'div'
-    return (
-      <Plain className={className} id={id} {...rest}>
-        {children}
-      </Plain>
-    )
-  }
-
   return (
     <Tag
       id={id}
       className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 12, filter: 'blur(8px)' }}
+      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
       viewport={VIEWPORT}
-      transition={{ ...EASE_OUT, delay }}
+      transition={reduced ? { duration: 0 } : { duration: 0.6, ease: [0.16, 1, 0.3, 1], delay }}
       {...rest}
     >
       {children}
@@ -119,9 +122,10 @@ export function StaggerItem<T extends ElementType = 'div'>({
   as?: T
   className?: string
 }) {
+  const reduced = useReducedMotion()
   const Tag = (motion[(as ?? 'div') as 'div'] ?? motion.div) as typeof motion.div
   return (
-    <Tag className={className} variants={fadeUp}>
+    <Tag className={className} variants={reduced ? blurFadeInstant : blurFade}>
       {children}
     </Tag>
   )
@@ -159,10 +163,12 @@ const wordRise: Variants = {
   show: { y: '0%', transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
 }
 
+const wordRiseInstant: Variants = { hidden: wordRise.hidden, show: { y: '0%', transition: { duration: 0 } } }
+
 /** Each word rises from behind its own baseline, staggered, once. Put it inside the heading. */
 export function MaskText({ children }: { children: ReactNode }) {
+  // same tree under reduced motion (only the non-DOM variants differ) so hydration matches the server
   const reduced = useReducedMotion()
-  if (reduced) return <>{children}</>
 
   return (
     <motion.span
@@ -177,7 +183,7 @@ export function MaskText({ children }: { children: ReactNode }) {
           {i > 0 && ' '}
           {/* clip only the bottom edge, padded for descenders, so tight tracking never shaves glyphs */}
           <span className="-mb-[0.12em] inline-block pb-[0.12em] align-top [clip-path:inset(-0.5em_-0.25em_0_-0.25em)]">
-            <motion.span className="inline-block" variants={wordRise}>
+            <motion.span className="inline-block" variants={reduced ? wordRiseInstant : wordRise}>
               {unit.map((node, j) => (
                 <Fragment key={j}>{node}</Fragment>
               ))}
@@ -203,9 +209,8 @@ export function FrameReveal({
   anchor?: 'left' | 'right'
 }) {
   const reduced = useReducedMotion()
-  // clip-path is not a transform, so MotionConfig would still play it
-  if (reduced) return <div className={className}>{children}</div>
-
+  // clip-path is not a transform, so MotionConfig would still play it; reduced
+  // motion zeroes the duration but keeps the tree identical to the server render
   const from = anchor === 'left' ? 'inset(6% 18% 6% 0% round 2.5rem)' : 'inset(6% 0% 6% 18% round 2.5rem)'
   return (
     <motion.div
@@ -214,7 +219,7 @@ export function FrameReveal({
       // a lingering clip-path makes this a backdrop root, which would starve the glass blur inside
       whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 2.5rem)', opacity: 1, transitionEnd: { clipPath: 'none' } }}
       viewport={VIEWPORT}
-      transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+      transition={reduced ? { duration: 0 } : { duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>

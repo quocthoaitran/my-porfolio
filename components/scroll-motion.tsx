@@ -74,7 +74,7 @@ export function ParallaxLayer({
   const y = useTransform(scrollYProgress, [0.4, 1], ['0%', `-${shift}%`])
 
   return (
-    <motion.div ref={ref} className={className} style={reduced ? undefined : { y }}>
+    <motion.div ref={ref} className={className} style={{ y: reduced ? 0 : y }}>
       {children}
     </motion.div>
   )

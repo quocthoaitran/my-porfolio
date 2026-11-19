@@ -5,6 +5,7 @@ import 'lenis/dist/lenis.css'
 import { useReducedMotion } from 'motion/react'
 import { usePathname } from 'next/navigation'
 import { useEffect, type ReactNode } from 'react'
+import { ContextCursor } from '@/components/context-cursor'
 import { isSiteRoute, NAV_OFFSET } from '@/lib/motion/site'
 
 const SMOOTH = { lerp: 0.1, smoothWheel: true, anchors: { offset: -NAV_OFFSET } }
@@ -24,6 +25,7 @@ export function SiteMotion({ children }: { children: ReactNode }) {
   return (
     <ReactLenis root options={reduced ? INERT : SMOOTH}>
       {!reduced && <HashOnArrival />}
+      <ContextCursor />
       {children}
     </ReactLenis>
   )
