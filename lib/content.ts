@@ -47,6 +47,11 @@ export async function getSiteContent(): Promise<SiteContent> {
         mergedSettings[key] = value
       }
     }
+    // Alternates rotate with the accent they were written for: a CMS accent
+    // with no alternates stays static rather than borrowing the seed list.
+    if (settings.headlineAccent && !settings.headlineAccentAlternates?.length) {
+      mergedSettings.headlineAccentAlternates = []
+    }
   }
 
   return {

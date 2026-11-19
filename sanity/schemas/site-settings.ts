@@ -40,6 +40,15 @@ export default defineType({
     defineField({ name: 'availability', title: 'Availability badge', type: 'string', group: 'hero' }),
     defineField({ name: 'headlineLead', title: 'Headline — lead', type: 'string', group: 'hero' }),
     defineField({ name: 'headlineAccent', title: 'Headline — gradient words', type: 'string', group: 'hero' }),
+    defineField({
+      name: 'headlineAccentAlternates',
+      title: 'Headline — rotating alternates',
+      description: 'Shown in turn after the gradient words, every 2.6s. Leave empty to keep them fixed.',
+      type: 'array',
+      of: [{ type: 'string' }],
+      group: 'hero',
+      options: { layout: 'tags' },
+    }),
     defineField({ name: 'headlineTail', title: 'Headline — tail', type: 'string', group: 'hero' }),
     defineField({ name: 'intro', title: 'Intro paragraph', type: 'text', rows: 5, group: 'hero' }),
     defineField({

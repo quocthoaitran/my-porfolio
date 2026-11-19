@@ -4,11 +4,14 @@ import Image from 'next/image'
 import { portraitSrc } from '@/sanity/image'
 import type { SiteSettings } from '@/lib/types'
 
+import { BorderBeam } from './ui/border-beam'
+import { HeroHeadline } from './hero-headline'
 import { HeroStage } from './hero-stage'
 import { LocalTime } from './local-time'
 import { MagneticLink } from './magnetic'
 import { Stagger, StaggerItem } from './motion'
 import { HeroExit } from './scroll-motion'
+import { StatTicker } from './stat-ticker'
 
 export function Hero({ settings }: { settings: SiteSettings }) {
   const portrait = portraitSrc(settings, 900)
@@ -33,12 +36,13 @@ export function Hero({ settings }: { settings: SiteSettings }) {
             </p>
           </StaggerItem>
 
-          <StaggerItem>
-            <h1 className="strong mt-8 max-w-[15ch] text-4xl font-semibold leading-none tracking-tighter sm:text-5xl md:text-6xl">
-              {settings.headlineLead} <span className="text-ember">{settings.headlineAccent}</span>{' '}
-              <span className="faint">{settings.headlineTail}</span>
-            </h1>
-          </StaggerItem>
+          {/* not a StaggerItem: the headline runs its own per-character entrance */}
+          <HeroHeadline
+            lead={settings.headlineLead}
+            accent={settings.headlineAccent}
+            alternates={settings.headlineAccentAlternates}
+            tail={settings.headlineTail}
+          />
 
           <StaggerItem>
             <p className="muted mt-7 max-w-[58ch] text-base leading-relaxed md:text-lg">{settings.intro}</p>
@@ -66,7 +70,9 @@ export function Hero({ settings }: { settings: SiteSettings }) {
                   className={`flex flex-col-reverse justify-end gap-1.5 ${i % 2 === 1 ? 'border-l border-(--line) pl-5' : ''} ${i > 0 ? 'sm:border-l sm:border-(--line) sm:pl-5' : ''}`}
                 >
                   <dt className="meta">{stat.label}</dt>
-                  <dd className="strong font-mono text-2xl font-medium tracking-tight">{stat.value}</dd>
+                  <dd className="strong font-mono text-2xl font-medium tracking-tight">
+                    <StatTicker value={stat.value} />
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -87,6 +93,8 @@ export function Hero({ settings }: { settings: SiteSettings }) {
                 // multiply drops the photo's white backdrop into the frame's warm wash
                 className="origin-[50%_30%] scale-[1.1] object-cover object-[50%_22%] mix-blend-multiply contrast-[1.06] saturate-[1.06]"
               />
+              {/* ember light circling the frame; paused off-screen, absent under reduced motion */}
+              <BorderBeam size={120} duration={8} colorFrom="var(--ember)" colorTo="transparent" />
               <div className="portrait-caption">
                 <p className="truncate font-semibold tracking-tight">
                   {settings.name}

@@ -3,7 +3,7 @@ import { groq } from 'next-sanity'
 export const siteSettingsQuery = groq`*[_type == "siteSettings"][0]{
   name, nickname, role, initials, location, timezone, email, phone, phoneHref,
   github, linkedin, availability, avatar,
-  headlineLead, headlineAccent, headlineTail, intro,
+  headlineLead, headlineAccent, headlineAccentAlternates, headlineTail, intro,
   stats[]{ label, value },
   stack,
   seoTitle, seoDescription, seoKeywords, siteUrl, seoLinks,

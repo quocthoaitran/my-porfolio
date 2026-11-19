@@ -29,6 +29,7 @@ export const fallbackSettings: SiteSettings = {
   availability: 'Open to senior frontend & fullstack roles',
   headlineLead: 'I build',
   headlineAccent: 'multi-tenant platforms',
+  headlineAccentAlternates: ['booking SaaS', 'credit platforms', 'micro-frontends'],
   headlineTail: 'that survive real traffic.',
   intro:
     "I'm Thoai — a fullstack engineer in Da Nang, Vietnam with a strong frontend focus. Six years shipping web apps, four-plus on Next.js and React with TypeScript: Server / Client Component boundaries, data flow, state management and re-render control, backed by Node.js / Nest.js APIs and SQL. I review code for logic, conventions, performance and security, and have shipped booking SaaS, credit-reporting apps at million-user scale and micro-frontend migrations for teams in the UK, Malaysia, Australia and Hong Kong.",

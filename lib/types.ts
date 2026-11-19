@@ -28,6 +28,8 @@ export interface SiteSettings {
   availability: string
   headlineLead: string
   headlineAccent: string
+  /** Rotated in after the accent. Empty or missing: the accent stays put. */
+  headlineAccentAlternates?: string[]
   headlineTail: string
   intro: string
   stats: Stat[]
