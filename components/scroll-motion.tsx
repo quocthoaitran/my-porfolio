@@ -3,6 +3,8 @@
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import { useRef, useSyncExternalStore, type ReactNode } from 'react'
 
+import { usePrefersReducedMotion } from '@/lib/motion/reduced'
+
 /**
  * Scroll-linked motion: values follow the scroll position instead of playing once.
  *
@@ -87,7 +89,7 @@ const RAIL_LINE = ['start 60%', 'end 60%'] as const
 /** Timeline wrapper: a hairline rail with an ember fill drawn by scroll. */
 export function TimelineRail({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: [...RAIL_LINE] })
 
   return (
@@ -106,7 +108,7 @@ export function TimelineRail({ children, className }: { children: ReactNode; cla
 /** Timeline marker that fills with ember once the rail reaches it. */
 export function RailDot({ current = false }: { current?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: [...RAIL_LINE] })
   const scale = useSpring(scrollYProgress, { stiffness: 380, damping: 32 })
 

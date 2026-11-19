@@ -1,10 +1,11 @@
 'use client'
 
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView } from 'motion/react'
 import dynamic from 'next/dynamic'
 import { useMemo, useRef, useSyncExternalStore } from 'react'
 
 import { CLIENT_LOCATIONS, toCobeMarkers } from '@/lib/motion/geo'
+import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 
 // cobe + WebGL stay out of the main bundle until the section is near the viewport.
 const Globe = dynamic(() => import('./ui/globe').then((m) => m.Globe), { ssr: false })
@@ -16,6 +17,11 @@ function subscribeTheme(onChange: () => void) {
   return () => observer.disconnect()
 }
 const isDark = () => document.documentElement.classList.contains('dark')
+
+// cobe's documented location -> angles mapping, for the home marker.
+const HOME = CLIENT_LOCATIONS.find((l) => l.home) ?? CLIENT_LOCATIONS[0]
+const HOME_PHI = Math.PI - ((HOME.lng * Math.PI) / 180 - Math.PI / 2)
+const HOME_THETA = (HOME.lat * Math.PI) / 180
 
 type RGB = [number, number, number]
 
@@ -35,10 +41,10 @@ function tokenColor(name: string, scale = 1): RGB {
  */
 export function ClientGlobe({ className }: { className?: string }) {
   const boxRef = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   const near = useInView(boxRef, { margin: '200px' })
   const dark = useSyncExternalStore(subscribeTheme, isDark, () => false)
-  const active = near && !reduced
+  const active = near
 
   // New config object on theme change makes the Globe re-init with new colours.
   const config = useMemo(() => {
@@ -48,8 +54,9 @@ export function ClientGlobe({ className }: { className?: string }) {
       height: 800,
       onRender: () => {},
       devicePixelRatio: 2,
-      phi: 0,
-      theta: 0.3,
+      // Reduced motion holds still, so start with Da Nang facing the viewer.
+      phi: reduced ? HOME_PHI : 0,
+      theta: reduced ? HOME_THETA : 0.3,
       dark: dark ? 1 : 0,
       diffuse: dark ? 1.2 : 0.6,
       mapSamples: 16000,
@@ -59,13 +66,13 @@ export function ClientGlobe({ className }: { className?: string }) {
       glowColor: tokenColor(dark ? '--sunken' : '--bg'),
       markers: toCobeMarkers(CLIENT_LOCATIONS),
     }
-  }, [active, dark])
+  }, [active, dark, reduced])
 
   return (
     <figure className={className}>
       {/* Fixed square: the box is identical on server and client, so nothing shifts when the canvas arrives. */}
       <div ref={boxRef} className="relative aspect-square w-full" aria-hidden="true">
-        {active && config && <Globe config={config} />}
+        {active && config && <Globe config={config} rotate={!reduced} />}
       </div>
       <figcaption className="meta mt-3 text-center">UK · France · Malaysia · Australia · Hong Kong</figcaption>
     </figure>
