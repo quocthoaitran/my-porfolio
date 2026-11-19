@@ -147,11 +147,6 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 96px;
-}
-
 body {
   background: var(--bg);
   color: var(--text);
@@ -640,6 +635,9 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+    /* Native anchor path only: Lenis reads scroll-padding too, so setting it
+       outside this query double-offsets its anchors. */
+    scroll-padding-top: 88px;
   }
 
   *,

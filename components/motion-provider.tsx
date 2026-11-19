@@ -1,7 +1,10 @@
 'use client'
 
 import { MotionConfig, motion, useScroll, useSpring } from 'motion/react'
+import { usePathname } from 'next/navigation'
 import { useEffect, type ReactNode } from 'react'
+import { isSiteRoute } from '@/lib/motion/site'
+import { SiteMotion } from './site-motion'
 
 /**
  * App-wide motion settings, the scroll progress bar and the liquid-glass
@@ -11,12 +14,19 @@ import { useEffect, type ReactNode } from 'react'
  * setting, so individual components do not each have to check.
  */
 export function MotionProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname()
+  const site = isSiteRoute(pathname)
+
   return (
     <MotionConfig reducedMotion="user">
-      <Ambient />
-      <GlassSpecular />
-      <ScrollProgress />
-      {children}
+      {site && (
+        <>
+          <Ambient />
+          <GlassSpecular />
+          <ScrollProgress />
+        </>
+      )}
+      <SiteMotion>{children}</SiteMotion>
     </MotionConfig>
   )
 }
