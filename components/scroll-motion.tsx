@@ -10,7 +10,8 @@ import { useRef, useSyncExternalStore, type ReactNode } from 'react'
  * so every component here checks `useReducedMotion()` and renders static.
  */
 
-function useMediaQuery(query: string) {
+/** Live media query match. False on the server and during hydration, so the first client render matches. */
+export function useMediaQuery(query: string) {
   return useSyncExternalStore(
     (onChange) => {
       const mq = window.matchMedia(query)

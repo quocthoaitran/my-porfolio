@@ -13,7 +13,6 @@ import { useIntroDone } from '@/lib/motion/intro'
  *   liquid  underdamped spring for glass that moves between positions, so it
  *           overshoots a touch and settles like a droplet
  *   mask    words rise from behind their own baseline (section titles)
- *   frame   clip-path inset opens to full size (project media)
  *
  * Sections stay server components; they pass children into these wrappers.
  */
@@ -199,36 +198,5 @@ export function MaskText({ children }: { children: ReactNode }) {
         </Fragment>
       ))}
     </motion.span>
-  )
-}
-
-/**
- * Opens from a cropped inset to full size, once. `anchor` is the edge that
- * stays put — the frame grows away from it.
- */
-export function FrameReveal({
-  children,
-  className,
-  anchor = 'left',
-}: {
-  children: ReactNode
-  className?: string
-  anchor?: 'left' | 'right'
-}) {
-  const reduced = useReducedMotion()
-  // clip-path is not a transform, so MotionConfig would still play it; reduced
-  // motion zeroes the duration but keeps the tree identical to the server render
-  const from = anchor === 'left' ? 'inset(6% 18% 6% 0% round 2.5rem)' : 'inset(6% 0% 6% 18% round 2.5rem)'
-  return (
-    <motion.div
-      className={className}
-      initial={{ clipPath: from, opacity: 0.4 }}
-      // a lingering clip-path makes this a backdrop root, which would starve the glass blur inside
-      whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 2.5rem)', opacity: 1, transitionEnd: { clipPath: 'none' } }}
-      viewport={VIEWPORT}
-      transition={reduced ? { duration: 0 } : { duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </motion.div>
   )
 }

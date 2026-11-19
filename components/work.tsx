@@ -2,8 +2,9 @@ import { ArrowUpRight } from '@phosphor-icons/react/ssr'
 
 import type { Project } from '@/lib/types'
 
-import { FrameReveal, Reveal } from './motion'
+import { Reveal } from './motion'
 import { ProjectMedia } from './project-media'
+import { ProjectStack } from './project-stack'
 import { SectionHeader } from './section-header'
 
 function TechList({ tech }: { tech: string[] }) {
@@ -35,17 +36,19 @@ export function Work({ projects }: { projects: Project[] }) {
       {features.length === 0 ? (
         <p className="glass meta mt-16 rounded-[2.5rem] p-10 text-center">Case studies are being written up. The résumé has the full list for now.</p>
       ) : (
-        <div className="mt-16 flex flex-col gap-[clamp(4.5rem,9vw,8rem)] md:mt-24">
+        <ProjectStack>
           {features.map((project, i) => {
             const reversed = i % 2 === 1
             return (
-              <article key={project._id} className="grid items-center gap-8 md:grid-cols-12 md:gap-10 lg:gap-14">
-                {/* the frame grows toward its copy */}
-                <FrameReveal anchor={reversed ? 'right' : 'left'} className={`md:col-span-7 ${reversed ? 'md:order-2' : ''}`}>
+              <article
+                key={project._id}
+                className="grid items-center gap-8 p-5 sm:p-7 md:grid-cols-12 md:gap-10 lg:gap-14 lg:p-10"
+              >
+                <div className={`md:col-span-7 ${reversed ? 'md:order-2' : ''}`}>
                   <ProjectMedia project={project} />
-                </FrameReveal>
+                </div>
 
-                <Reveal delay={0.12} className={`md:col-span-5 ${reversed ? 'md:order-1' : ''}`}>
+                <div className={`md:col-span-5 ${reversed ? 'md:order-1' : ''}`}>
                   <div className="flex items-baseline gap-4 border-b border-(--line) pb-4">
                     <span className="font-mono text-sm text-ember">{String(i + 1).padStart(2, '0')}</span>
                     <p className="meta">{project.meta}</p>
@@ -68,11 +71,11 @@ export function Work({ projects }: { projects: Project[] }) {
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
                     </a>
                   )}
-                </Reveal>
+                </div>
               </article>
             )
           })}
-        </div>
+        </ProjectStack>
       )}
 
       {compact.length > 0 && (
