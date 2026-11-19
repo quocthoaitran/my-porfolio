@@ -1,7 +1,9 @@
 import type { Experience as ExperienceItem } from '@/lib/types'
 
+import { ClientGlobe } from './client-globe'
 import { MaskText, Reveal } from './motion'
 import { RailDot, TimelineRail } from './scroll-motion'
+import { ScrollWords } from './scroll-words'
 
 /** "Role · Company" in the CMS; split so the company can carry the weight. */
 function splitRole(role: string) {
@@ -27,9 +29,10 @@ export function Experience({ items }: { items: ExperienceItem[] }) {
                 Six years, five teams<span className="text-ember">.</span>
               </MaskText>
             </h2>
-            <p className="muted mt-6 max-w-[40ch] leading-relaxed">
-              From automation scripts to owning the frontend architecture of a national credit platform.
-            </p>
+            <ScrollWords
+              className="muted mt-6 max-w-[40ch] leading-relaxed"
+              text="From automation scripts to owning the frontend architecture of a national credit platform."
+            />
             {current && (
               <div className="panel mt-10 max-w-sm rounded-3xl! p-5">
                 <p className="meta flex items-center gap-2">
@@ -43,6 +46,7 @@ export function Experience({ items }: { items: ExperienceItem[] }) {
                 <p className="meta mt-1">{current.period}</p>
               </div>
             )}
+            <ClientGlobe className="mt-6 hidden max-w-56 md:block" />
           </div>
         </Reveal>
 

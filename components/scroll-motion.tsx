@@ -93,13 +93,11 @@ export function TimelineRail({ children, className }: { children: ReactNode; cla
   return (
     <div ref={ref} className={`relative ${className ?? ''}`}>
       <span aria-hidden="true" className="absolute bottom-2 left-1.25 top-2 w-px bg-(--line-strong)" />
-      {!reduced && (
-        <motion.span
-          aria-hidden="true"
-          style={{ scaleY: scrollYProgress }}
-          className="absolute bottom-2 left-1.25 top-2 w-px origin-top bg-ember"
-        />
-      )}
+      <motion.span
+        aria-hidden="true"
+        style={{ scaleY: reduced ? 1 : scrollYProgress }}
+        className="absolute bottom-2 left-1.25 top-2 w-px origin-top bg-ember"
+      />
       {children}
     </div>
   )
@@ -120,7 +118,9 @@ export function RailDot({ current = false }: { current?: boolean }) {
         current ? 'border-ember bg-ember shadow-[0_0_0_5px_var(--ember-soft)]' : 'border-(--line-strong) bg-(--bg)'
       }`}
     >
-      {!current && !reduced && <motion.span style={{ scale }} className="absolute -inset-0.5 rounded-full bg-ember" />}
+      {!current && (
+        <motion.span style={{ scale: reduced ? 0 : scale }} className="absolute -inset-0.5 rounded-full bg-ember" />
+      )}
     </span>
   )
 }

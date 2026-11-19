@@ -1,0 +1,73 @@
+'use client'
+
+import { useInView, useReducedMotion } from 'motion/react'
+import dynamic from 'next/dynamic'
+import { useMemo, useRef, useSyncExternalStore } from 'react'
+
+import { CLIENT_LOCATIONS, toCobeMarkers } from '@/lib/motion/geo'
+
+// cobe + WebGL stay out of the main bundle until the section is near the viewport.
+const Globe = dynamic(() => import('./ui/globe').then((m) => m.Globe), { ssr: false })
+
+/** Dark mode is the `.dark` class on <html>; observe it rather than adding a theme context. */
+function subscribeTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  return () => observer.disconnect()
+}
+const isDark = () => document.documentElement.classList.contains('dark')
+
+type RGB = [number, number, number]
+
+function tokenColor(name: string, scale = 1): RGB {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+  const hex = raw.replace('#', '')
+  const full = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex
+  const n = parseInt(full, 16)
+  if (full.length !== 6 || Number.isNaN(n)) return [scale, scale, scale]
+  return [((n >> 16) & 255) / 255 * scale, ((n >> 8) & 255) / 255 * scale, (n & 255) / 255 * scale]
+}
+
+/**
+ * Client locations on a slowly turning globe. Installed cobe has no arcs, so
+ * Da Nang is the larger marker. Mounted only once near the viewport and
+ * unmounted again when it leaves, which stops the WebGL loop off-screen.
+ */
+export function ClientGlobe({ className }: { className?: string }) {
+  const boxRef = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+  const near = useInView(boxRef, { margin: '200px' })
+  const dark = useSyncExternalStore(subscribeTheme, isDark, () => false)
+  const active = near && !reduced
+
+  // New config object on theme change makes the Globe re-init with new colours.
+  const config = useMemo(() => {
+    if (!active) return undefined
+    return {
+      width: 800,
+      height: 800,
+      onRender: () => {},
+      devicePixelRatio: 2,
+      phi: 0,
+      theta: 0.3,
+      dark: dark ? 1 : 0,
+      diffuse: dark ? 1.2 : 0.6,
+      mapSamples: 16000,
+      mapBrightness: dark ? 4 : 1.2,
+      baseColor: tokenColor(dark ? '--faint' : '--line-strong', dark ? 0.6 : 1),
+      markerColor: tokenColor('--ember'),
+      glowColor: tokenColor(dark ? '--sunken' : '--bg'),
+      markers: toCobeMarkers(CLIENT_LOCATIONS),
+    }
+  }, [active, dark])
+
+  return (
+    <figure className={className}>
+      {/* Fixed square: the box is identical on server and client, so nothing shifts when the canvas arrives. */}
+      <div ref={boxRef} className="relative aspect-square w-full" aria-hidden="true">
+        {active && config && <Globe config={config} />}
+      </div>
+      <figcaption className="meta mt-3 text-center">UK · France · Malaysia · Australia · Hong Kong</figcaption>
+    </figure>
+  )
+}
