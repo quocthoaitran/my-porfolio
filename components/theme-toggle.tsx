@@ -3,8 +3,10 @@
 import { Moon, Sun } from '@phosphor-icons/react/ssr'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 import { PENDING_CLASS, SEEN_KEY } from '@/lib/motion/intro'
+import { revealRadius } from '@/lib/motion/theme'
 
 import { SNAPPY } from './motion'
 
@@ -17,10 +19,7 @@ export function ThemeToggle() {
     setMounted(true)
   }, [])
 
-  function toggle() {
-    // Read the DOM rather than state so the button can never desync from the
-    // class the init script applied.
-    const next = !document.documentElement.classList.contains('dark')
+  function applyTheme(next: boolean) {
     setDark(next)
     document.documentElement.classList.toggle('dark', next)
     try {
@@ -29,6 +28,46 @@ export function ThemeToggle() {
     document
       .querySelectorAll('meta[name="theme-color"]')
       .forEach((meta) => meta.setAttribute('content', next ? '#09090b' : '#fafafa'))
+  }
+
+  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
+    // Read the DOM rather than state so the button can never desync from the
+    // class the init script applied.
+    const next = !document.documentElement.classList.contains('dark')
+    const root = document.documentElement
+
+    // Keyboard activation reports 0,0 coordinates; fall back to the button centre.
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = event.clientX || rect.left + rect.width / 2
+    const y = event.clientY || rect.top + rect.height / 2
+
+    // Checked at click time so server and client render the same tree.
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced || typeof document.startViewTransition !== 'function') {
+      applyTheme(next)
+      return
+    }
+
+    // Scoped class keeps the root view-transition rules away from route transitions.
+    root.classList.add('theme-transition')
+    const transition = document.startViewTransition(() => {
+      flushSync(() => applyTheme(next))
+    })
+    transition.ready
+      .then(() => {
+        const radius = revealRadius(x, y, window.innerWidth, window.innerHeight)
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          {
+            duration: 500,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          },
+        )
+      })
+      .catch(() => {})
+    const cleanup = () => root.classList.remove('theme-transition')
+    transition.finished.then(cleanup, cleanup)
   }
 
   return (

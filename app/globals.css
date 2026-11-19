@@ -726,3 +726,16 @@ html.has-cursor button,
 html.has-cursor [data-cursor]:not(input, textarea) {
   cursor: none;
 }
+
+/* Circular theme reveal (see ThemeToggle). Scoped so route view transitions keep their own rules. */
+html.theme-transition::view-transition-old(root),
+html.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-transition::view-transition-old(root) {
+  z-index: 1;
+}
+html.theme-transition::view-transition-new(root) {
+  z-index: 2;
+}
