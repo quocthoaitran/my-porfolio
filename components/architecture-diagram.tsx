@@ -3,7 +3,7 @@
 import { useInView } from 'motion/react'
 import { useRef, type RefObject } from 'react'
 
-import { cn } from '@/lib/utils'
+import { clsx } from 'clsx'
 
 import { AnimatedBeam } from './ui/animated-beam'
 import { usePrefersReducedMotion } from '@/lib/motion/reduced'
@@ -32,10 +32,10 @@ function Node({
   accent?: boolean
 }) {
   return (
-    <div className={cn('flex justify-center', className)}>
+    <div className={clsx('flex justify-center', className)}>
       <div
         ref={nodeRef}
-        className={cn(
+        className={clsx(
           'glass-pill relative z-10 justify-center px-4 py-2.5 font-mono text-xs tracking-tight strong sm:text-[13px]',
           accent && 'border-ember/60',
         )}

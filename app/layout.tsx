@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Motion renders its `initial` state into the SSR markup, so without JS
             every animated element would stay at opacity 0. This reveals them. */}
         <noscript>
-          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[style*="opacity:0"],[style*="opacity: 0"],[style*="blur("]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
         </noscript>
 
         <MotionProvider>{children}</MotionProvider>

@@ -28,7 +28,7 @@ function Word({
 export function ScrollWords({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null)
   const reduced = usePrefersReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 45%'] })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 92%', 'start 66%'] })
   const words = text.split(/\s+/).filter(Boolean)
 
   // Spaces stay as real text nodes between the spans, so it reads as one sentence.

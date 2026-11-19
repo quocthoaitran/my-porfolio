@@ -76,7 +76,7 @@ export function ContextCursor() {
   // The ring is laid out at its labelled size and scaled down at rest, so a
   // state change only springs transform and opacity, never width or colour.
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[100]" style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.2s' }}>
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-[120]" style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.2s' }}>
       <motion.div
         className="absolute top-0 left-0 grid size-[72px] place-items-center"
         style={{ x: ringX, y: ringY, translateX: '-50%', translateY: '-50%' }}

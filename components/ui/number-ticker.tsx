@@ -12,7 +12,7 @@ import {
   useSpring,
 } from "motion/react"
 
-import { cn } from "@/lib/utils"
+import { clsx } from 'clsx'
 import { usePrefersReducedMotion } from "@/lib/motion/reduced"
 
 interface NumberTickerProps extends ComponentPropsWithoutRef<"span"> {
@@ -81,7 +81,7 @@ export function NumberTicker({
   return (
     <span
       ref={ref}
-      className={cn("inline-block tabular-nums", className)}
+      className={clsx("inline-block tabular-nums", className)}
       {...props}
     >
       {formatTicker(to, decimalPlaces)}

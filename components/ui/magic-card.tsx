@@ -3,7 +3,7 @@
 import { motion, useMotionTemplate, useMotionValue } from 'motion/react'
 import type { PointerEvent, ReactNode } from 'react'
 
-import { cn } from '@/lib/utils'
+import { clsx } from 'clsx'
 
 interface MagicCardProps {
   children?: ReactNode
@@ -51,7 +51,7 @@ export function MagicCard({
   }
 
   return (
-    <div className={cn('group relative rounded-[inherit]', className)} onPointerMove={onMove} onPointerLeave={onLeave}>
+    <div className={clsx('group relative rounded-[inherit]', className)} onPointerMove={onMove} onPointerLeave={onLeave}>
       <motion.div
         aria-hidden="true"
         style={{ background: surface }}

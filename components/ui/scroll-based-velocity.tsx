@@ -12,7 +12,7 @@ import {
 } from "motion/react"
 import type { MotionValue } from "motion/react"
 
-import { cn } from "@/lib/utils"
+import { clsx } from 'clsx'
 
 interface ScrollVelocityRowProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
@@ -48,7 +48,7 @@ export function ScrollVelocityContainer({
 
   return (
     <ScrollVelocityContext.Provider value={velocityFactor}>
-      <div className={cn("relative w-full", className)} {...props}>
+      <div className={clsx("relative w-full", className)} {...props}>
         {children}
       </div>
     </ScrollVelocityContext.Provider>
@@ -154,7 +154,7 @@ export function ScrollVelocityRow({
   return (
     <div
       ref={containerRef}
-      className={cn("w-full overflow-hidden whitespace-nowrap", className)}
+      className={clsx("w-full overflow-hidden whitespace-nowrap", className)}
       {...props}
     >
       <motion.div

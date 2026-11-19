@@ -3,7 +3,7 @@
 import { Fragment, memo } from "react"
 import { motion, type Variants } from "motion/react"
 
-import { cn } from "@/lib/utils"
+import { clsx } from 'clsx'
 import { usePrefersReducedMotion } from "@/lib/motion/reduced"
 
 /*
@@ -87,7 +87,7 @@ const TextAnimateBase = ({ children, className, play, delay = 0, duration = 0.3 
       variants={container}
       initial="hidden"
       animate={play ? "show" : "hidden"}
-      className={cn("whitespace-pre-wrap", className)}
+      className={clsx("whitespace-pre-wrap", className)}
     >
       {words}
     </motion.span>

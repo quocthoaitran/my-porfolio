@@ -50,7 +50,7 @@ export function HeroExit({
   const scale = useTransform(scrollY, [0, 640], [1, stage ? 0.94 : 1])
 
   return (
-    <motion.div className={className} style={reduced || !wide ? undefined : { y, opacity, scale }}>
+    <motion.div className={className} style={reduced || !wide ? { y: 0, opacity: 1, scale: 1 } : { y, opacity, scale }}>
       {children}
     </motion.div>
   )

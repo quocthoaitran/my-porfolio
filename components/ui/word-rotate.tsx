@@ -8,7 +8,7 @@ import {
   type Variants,
 } from "motion/react"
 
-import { cn } from "@/lib/utils"
+import { clsx } from 'clsx'
 import { usePrefersReducedMotion } from "@/lib/motion/reduced"
 
 interface WordRotateProps {
@@ -78,11 +78,15 @@ export function WordRotate({
   const word = words[turn % words.length]
 
   return (
-    <span ref={ref} className={cn("inline-grid", className)}>
+    <span ref={ref} className={clsx("inline-grid", className)}>
       {words.map((w) => (
-        <span key={w} className="invisible col-start-1 row-start-1">
-          {w}
-        </span>
+        // data-text + ::before reserves the width without text nodes, so the h1's textContent stays the visible headline
+        <span
+          key={w}
+          aria-hidden="true"
+          data-text={w}
+          className="invisible col-start-1 row-start-1 before:content-[attr(data-text)]"
+        />
       ))}
       <AnimatePresence>
         {/* centred: when the box wraps to two lines (narrow screens) a one-line

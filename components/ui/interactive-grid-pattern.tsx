@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 
 import { cellAt, type Cell } from '@/lib/motion/grid'
 import { usePrefersReducedMotion } from '@/lib/motion/reduced'
-import { cn } from '@/lib/utils'
+import { clsx } from 'clsx'
 
 interface Lit extends Cell {
   key: number
@@ -79,7 +79,7 @@ export function InteractiveGridPattern({
     <svg
       ref={ref}
       aria-hidden="true"
-      className={cn('pointer-events-none absolute inset-0 h-full w-full', className)}
+      className={clsx('pointer-events-none absolute inset-0 h-full w-full', className)}
     >
       <defs>
         <pattern id={patternId} width={size} height={size} patternUnits="userSpaceOnUse">
@@ -91,7 +91,7 @@ export function InteractiveGridPattern({
         <rect
           key={cell.key}
           {...square(cell)}
-          className={cn('animate-grid-fade', cellClassName)}
+          className={clsx('animate-grid-fade', cellClassName)}
           onAnimationEnd={() => setTrail((t) => t.filter((c) => c.key !== cell.key))}
         />
       ))}

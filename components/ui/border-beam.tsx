@@ -8,7 +8,7 @@ import {
   type Transition,
 } from "motion/react"
 
-import { cn } from "@/lib/utils"
+import { clsx } from 'clsx'
 import { usePrefersReducedMotion } from "@/lib/motion/reduced"
 
 interface BorderBeamProps {
@@ -126,7 +126,7 @@ export const BorderBeam = ({
     >
       <div
         ref={beamRef}
-        className={cn(
+        className={clsx(
           "absolute aspect-square",
           "bg-linear-to-l from-(--color-from) via-(--color-to) to-transparent",
           className

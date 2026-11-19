@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 import { scrambleFrame } from '@/lib/motion/scramble'
-import { cn } from '@/lib/utils'
+import { clsx } from 'clsx'
 
 /**
  * Magic UI Hyper Text, rewritten for inline link labels: the letters scramble
@@ -62,7 +62,7 @@ export function HyperText({
   }, [children, duration, reduced])
 
   return (
-    <span ref={ref} className={cn('relative inline-block whitespace-nowrap', className)}>
+    <span ref={ref} className={clsx('relative inline-block whitespace-nowrap', className)}>
       {/* one readable label; the churning letters stay out of the accessibility tree */}
       <span className="sr-only">{children}</span>
       <span aria-hidden="true" className="invisible">

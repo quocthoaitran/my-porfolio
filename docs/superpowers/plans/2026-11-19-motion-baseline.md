@@ -35,6 +35,7 @@ Same command and server (`npx next start -p 3100`). This machine now builds with
 | Trial: preloader removed | 92 / 92 / 92 | 92 | 3325 | 0 | 6 | hero intro `<p>` | ~965 |
 | Trial: 3 greetings + hero intro `<p>` never faded | 92 / 92 / 92 | 92 | 3307 | 0 | 14 | hero intro `<p>` | ~110 |
 | **Final:** 5 greetings / 1.6s, opaque hero intro, beam lazy-loaded near the viewport, carousel in its own chunk | 92 / 92 / 91 | **92** | **3294** | **0** | **10** | hero intro `<p>` | **~105** |
+| **Final review fix wave:** cursor z-index, no-JS blur, word reveal, tailwind-merge removed from client JS | 92 / 92 / 92 | **92** | **3222** | **0** | n/a | n/a | n/a |
 
 Gate:
 

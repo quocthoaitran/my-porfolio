@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react"
 import createGlobe, { type COBEOptions } from "cobe"
 import { useMotionValue, useSpring } from "motion/react"
 
-import { cn } from "@/lib/utils"
+import { clsx } from 'clsx'
 
 const MOVEMENT_DAMPING = 1400
 
@@ -96,22 +96,27 @@ export function Globe({
       },
     })
 
-    setTimeout(() => (canvasRef.current!.style.opacity = "1"), 0)
+    const canvas = canvasRef.current!
+    const fade = setTimeout(() => (canvas.style.opacity = "1"), 0)
     return () => {
+      clearTimeout(fade)
       globe.destroy()
+      // destroy() leaves the context alive until GC; release it so re-entry never piles up contexts
+      const gl = (canvas.getContext("webgl2") ?? canvas.getContext("webgl")) as WebGLRenderingContext | null
+      gl?.getExtension("WEBGL_lose_context")?.loseContext()
       window.removeEventListener("resize", onResize)
     }
   }, [rs, config, rotate])
 
   return (
     <div
-      className={cn(
+      className={clsx(
         "absolute inset-0 mx-auto aspect-square w-full max-w-150",
         className
       )}
     >
       <canvas
-        className={cn(
+        className={clsx(
           "size-full opacity-0 transition-opacity duration-500 contain-[layout_paint_size]"
         )}
         ref={canvasRef}

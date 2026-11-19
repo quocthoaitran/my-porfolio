@@ -27,7 +27,6 @@
     "react-dom": "^19.2.8",
     "sanity": "^6.9.2",
     "styled-components": "^6.5.3",
-    "tailwind-merge": "^3.7.0",
     "three": "^0.186.1"
   },
   "devDependencies": {

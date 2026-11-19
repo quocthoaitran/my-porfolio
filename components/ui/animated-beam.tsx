@@ -3,7 +3,7 @@
 import { useEffect, useId, useState, type RefObject } from "react"
 import { motion } from "motion/react"
 
-import { cn } from "@/lib/utils"
+import { clsx } from 'clsx'
 
 export interface AnimatedBeamProps {
   className?: string
@@ -104,7 +104,7 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
       width={svgDimensions.width}
       height={svgDimensions.height}
       xmlns="http://www.w3.org/2000/svg"
-      className={cn(
+      className={clsx(
         "pointer-events-none absolute top-0 left-0 transform-gpu stroke-2",
         className
       )}
