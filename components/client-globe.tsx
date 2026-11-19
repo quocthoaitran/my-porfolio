@@ -36,15 +36,17 @@ function tokenColor(name: string, scale = 1): RGB {
 
 /**
  * Client locations on a slowly turning globe. Installed cobe has no arcs, so
- * Da Nang is the larger marker. Mounted only once near the viewport and
- * unmounted again when it leaves, which stops the WebGL loop off-screen.
+ * Da Nang is the larger marker. Mounted the first time it comes near the
+ * viewport and kept mounted after that; the WebGL loop is paused off-screen
+ * instead of tearing the context down and rebuilding it on every re-entry.
  */
 export function ClientGlobe({ className }: { className?: string }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const reduced = usePrefersReducedMotion()
   const near = useInView(boxRef, { margin: '200px' })
+  const reached = useInView(boxRef, { margin: '200px', once: true })
   const dark = useSyncExternalStore(subscribeTheme, isDark, () => false)
-  const active = near
+  const active = reached
 
   // New config object on theme change makes the Globe re-init with new colours.
   const config = useMemo(() => {
@@ -72,7 +74,7 @@ export function ClientGlobe({ className }: { className?: string }) {
     <figure className={className}>
       {/* Fixed square: the box is identical on server and client, so nothing shifts when the canvas arrives. */}
       <div ref={boxRef} className="relative aspect-square w-full" aria-hidden="true">
-        {active && config && <Globe config={config} rotate={!reduced} />}
+        {active && config && <Globe config={config} rotate={!reduced} paused={!near} />}
       </div>
       <figcaption className="meta mt-3 text-center">UK · France · Malaysia · Australia · Hong Kong</figcaption>
     </figure>

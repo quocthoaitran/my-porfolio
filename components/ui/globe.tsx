@@ -40,17 +40,22 @@ export function Globe({
   className,
   config = GLOBE_CONFIG,
   rotate = true,
+  paused = false,
 }: {
   className?: string
   config?: COBEOptions
   /** False holds the globe at `config.phi` (reduced motion); dragging still turns it. */
   rotate?: boolean
+  /** Stops the WebGL render loop (off-screen) without tearing the globe down. */
+  paused?: boolean
 }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const hostRef = useRef<HTMLDivElement>(null)
+  const globeRef = useRef<ReturnType<typeof createGlobe> | null>(null)
+  const pausedRef = useRef(paused)
+  pausedRef.current = paused
   const phiRef = useRef(config.phi)
   const widthRef = useRef(0)
   const pointerInteracting = useRef<number | null>(null)
-  const pointerInteractionMovement = useRef(0)
 
   const r = useMotionValue(0)
   const rs = useSpring(r, {
@@ -59,32 +64,45 @@ export function Globe({
     stiffness: 100,
   })
 
-  const updatePointerInteraction = (value: number | null) => {
-    pointerInteracting.current = value
-    if (canvasRef.current) {
-      canvasRef.current.style.cursor = value !== null ? "grabbing" : "grab"
-    }
-  }
-
-  const updateMovement = (clientX: number) => {
-    if (pointerInteracting.current !== null) {
-      const delta = clientX - pointerInteracting.current
-      pointerInteractionMovement.current = delta
-      r.set(r.get() + delta / MOVEMENT_DAMPING)
-    }
-  }
-
   useEffect(() => {
+    const host = hostRef.current
+    if (!host) return
+
+    // A fresh canvas per run (theme change, Strict Mode re-run): the old one is
+    // removed with its globe and its context is garbage-collected. Never call
+    // loseContext here — cobe compiles its program after the map texture loads
+    // asynchronously, and a lost context makes that late compile throw.
+    const canvas = document.createElement("canvas")
+    canvas.className =
+      "size-full opacity-0 transition-opacity duration-500 contain-[layout_paint_size] cursor-grab"
+    host.appendChild(canvas)
+
+    const setGrab = (value: number | null) => {
+      pointerInteracting.current = value
+      canvas.style.cursor = value !== null ? "grabbing" : "grab"
+    }
+    const move = (clientX: number) => {
+      if (pointerInteracting.current === null) return
+      r.set(r.get() + (clientX - pointerInteracting.current) / MOVEMENT_DAMPING)
+    }
+    const onPointerDown = (e: PointerEvent) => setGrab(e.clientX)
+    const onPointerUp = () => setGrab(null)
+    const onMouseMove = (e: MouseEvent) => move(e.clientX)
+    const onTouchMove = (e: TouchEvent) => e.touches[0] && move(e.touches[0].clientX)
+    canvas.addEventListener("pointerdown", onPointerDown)
+    canvas.addEventListener("pointerup", onPointerUp)
+    canvas.addEventListener("pointerout", onPointerUp)
+    canvas.addEventListener("mousemove", onMouseMove)
+    canvas.addEventListener("touchmove", onTouchMove, { passive: true })
+
     const onResize = () => {
-      if (canvasRef.current) {
-        widthRef.current = canvasRef.current.offsetWidth
-      }
+      widthRef.current = canvas.offsetWidth
     }
 
     window.addEventListener("resize", onResize)
     onResize()
 
-    const globe = createGlobe(canvasRef.current!, {
+    const globe = createGlobe(canvas, {
       ...config,
       width: widthRef.current * 2,
       height: widthRef.current * 2,
@@ -96,41 +114,31 @@ export function Globe({
       },
     })
 
-    const canvas = canvasRef.current!
+    globeRef.current = globe
+    if (pausedRef.current) globe.toggle(false)
+
     const fade = setTimeout(() => (canvas.style.opacity = "1"), 0)
     return () => {
       clearTimeout(fade)
       globe.destroy()
-      // destroy() leaves the context alive until GC; release it so re-entry never piles up contexts
-      const gl = (canvas.getContext("webgl2") ?? canvas.getContext("webgl")) as WebGLRenderingContext | null
-      gl?.getExtension("WEBGL_lose_context")?.loseContext()
+      globeRef.current = null
       window.removeEventListener("resize", onResize)
+      pointerInteracting.current = null
+      canvas.remove()
     }
-  }, [rs, config, rotate])
+  }, [r, rs, config, rotate])
+
+  useEffect(() => {
+    globeRef.current?.toggle(!paused)
+  }, [paused])
 
   return (
     <div
+      ref={hostRef}
       className={clsx(
         "absolute inset-0 mx-auto aspect-square w-full max-w-150",
         className
       )}
-    >
-      <canvas
-        className={clsx(
-          "size-full opacity-0 transition-opacity duration-500 contain-[layout_paint_size]"
-        )}
-        ref={canvasRef}
-        onPointerDown={(e) => {
-          pointerInteracting.current = e.clientX
-          updatePointerInteraction(e.clientX)
-        }}
-        onPointerUp={() => updatePointerInteraction(null)}
-        onPointerOut={() => updatePointerInteraction(null)}
-        onMouseMove={(e) => updateMovement(e.clientX)}
-        onTouchMove={(e) =>
-          e.touches[0] && updateMovement(e.touches[0].clientX)
-        }
-      />
-    </div>
+    />
   )
 }
