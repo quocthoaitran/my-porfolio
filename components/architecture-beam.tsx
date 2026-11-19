@@ -1,11 +1,12 @@
 'use client'
 
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView } from 'motion/react'
 import { useRef, type RefObject } from 'react'
 
 import { cn } from '@/lib/utils'
 
 import { AnimatedBeam } from './ui/animated-beam'
+import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 
 const GRADIENT_STOP = 'color-mix(in srgb, var(--ember) 25%, transparent)'
 
@@ -59,7 +60,7 @@ export function ArchitectureBeam() {
   const stripe = useRef<HTMLDivElement>(null)
 
   const inView = useInView(container, { margin: '-10% 0px' })
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   const animated = inView && !reduced
 
   const shared = {

@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle, type MotionValue } from 'motion/react'
+import { motion, useScroll, useTransform, type MotionStyle, type MotionValue } from 'motion/react'
 import { Children, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { NAV_OFFSET } from '@/lib/motion/site'
@@ -8,6 +8,7 @@ import { STACK_PEEK, stackPinTop, stackTargetScale } from '@/lib/motion/stack'
 
 import { Reveal } from './motion'
 import { useMediaQuery } from './scroll-motion'
+import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 
 const DIM = 0.85
 
@@ -51,7 +52,7 @@ export function StackCard({
   children: ReactNode
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   const wide = useMediaQuery('(min-width: 1024px)')
   // server and first client render use the plain offset; the measured one
   // (lower for a card taller than the room) arrives after mount

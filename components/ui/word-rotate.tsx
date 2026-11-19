@@ -5,11 +5,11 @@ import {
   AnimatePresence,
   motion,
   useInView,
-  useReducedMotion,
   type Variants,
 } from "motion/react"
 
 import { cn } from "@/lib/utils"
+import { usePrefersReducedMotion } from "@/lib/motion/reduced"
 
 interface WordRotateProps {
   words: string[]
@@ -64,7 +64,7 @@ export function WordRotate({
 }: WordRotateProps) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref)
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   // a running count rather than an index, so the first word's delay applies once
   const [turn, setTurn] = useState(0)
   const rotating = play && inView && !reduced && words.length > 1

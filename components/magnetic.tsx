@@ -1,7 +1,8 @@
 'use client'
 
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 import type { ComponentPropsWithoutRef, PointerEvent } from 'react'
+import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 
 const PULL = 0.28
 // light and underdamped: the pill wobbles back like a droplet, not a weight
@@ -13,7 +14,7 @@ const PRESS_SPRING = { type: 'spring', stiffness: 400, damping: 25 } as const
  * so the pull never re-renders React; it runs entirely on the compositor.
  */
 export function MagneticLink({ children, className, ...rest }: ComponentPropsWithoutRef<typeof motion.a>) {
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const sx = useSpring(x, PULL_SPRING)

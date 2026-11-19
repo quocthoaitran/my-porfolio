@@ -2,12 +2,12 @@
 
 import { ReactLenis, useLenis } from 'lenis/react'
 import 'lenis/dist/lenis.css'
-import { useReducedMotion } from 'motion/react'
 import { usePathname } from 'next/navigation'
 import { useEffect, type ReactNode } from 'react'
 import { ContextCursor } from '@/components/context-cursor'
 import { Preloader } from '@/components/preloader'
 import { isSiteRoute, NAV_OFFSET } from '@/lib/motion/site'
+import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 
 const SMOOTH = { lerp: 0.1, smoothWheel: true, anchors: { offset: -NAV_OFFSET } }
 // Reduced motion: Lenis stays mounted but inert (native wheel, native anchors
@@ -21,7 +21,7 @@ const INERT = { smoothWheel: false, syncTouch: false, anchors: false, autoRaf: f
  */
 export function SiteMotion({ children }: { children: ReactNode }) {
   const pathname = usePathname()
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
 
   if (!isSiteRoute(pathname)) return <>{children}</>
   return (

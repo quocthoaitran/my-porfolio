@@ -1,12 +1,13 @@
 'use client'
 
 import { Check } from '@phosphor-icons/react/ssr'
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useInView } from 'motion/react'
 import { memo, useEffect, useRef, useState } from 'react'
 
 import type { IconName } from '@/lib/types'
 
 import { SPRING } from './motion'
+import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 
 /**
  * Small "alive" illustrations for the capability bento. Each one is memoized
@@ -16,7 +17,7 @@ import { SPRING } from './motion'
 
 function useLooping(ref: React.RefObject<Element | null>) {
   const inView = useInView(ref, { margin: '-10% 0px' })
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   return inView && !reduced
 }
 

@@ -4,12 +4,12 @@ import { useEffect, useRef } from "react"
 import {
   animate,
   useInView,
-  useReducedMotion,
   type AnimationPlaybackControls,
   type Transition,
 } from "motion/react"
 
 import { cn } from "@/lib/utils"
+import { usePrefersReducedMotion } from "@/lib/motion/reduced"
 
 interface BorderBeamProps {
   /**
@@ -79,7 +79,7 @@ export const BorderBeam = ({
   const beamRef = useRef<HTMLDivElement>(null)
   const controlsRef = useRef<AnimationPlaybackControls | null>(null)
   const inView = useInView(frameRef)
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
     if (reduced || !beamRef.current) return

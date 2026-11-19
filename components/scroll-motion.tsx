@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
+import { motion, useScroll, useSpring, useTransform } from 'motion/react'
 import { useRef, useSyncExternalStore, type ReactNode } from 'react'
 
 import { usePrefersReducedMotion } from '@/lib/motion/reduced'
@@ -9,7 +9,7 @@ import { usePrefersReducedMotion } from '@/lib/motion/reduced'
  * Scroll-linked motion: values follow the scroll position instead of playing once.
  *
  * MotionConfig's `reducedMotion` does not reach values bound through `style`,
- * so every component here checks `useReducedMotion()` and renders static.
+ * so every component here checks `usePrefersReducedMotion()` and renders static.
  */
 
 /** Live media query match. False on the server and during hydration, so the first client render matches. */
@@ -39,7 +39,7 @@ export function HeroExit({
   className?: string
   layer: 'text' | 'stage'
 }) {
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   const wide = useMediaQuery('(min-width: 1024px)')
   const { scrollY } = useScroll()
   const stage = layer === 'stage'
@@ -72,7 +72,7 @@ export function ParallaxLayer({
   shift?: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0.4, 1], ['0%', `-${shift}%`])
 
@@ -130,7 +130,7 @@ export function RailDot({ current = false }: { current?: boolean }) {
 /** Grows into place as it enters: scale up while the corners tighten. */
 export function SlabEnter({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 35%'] })
   const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1])
   const borderRadius = useTransform(scrollYProgress, [0, 1], [72, 40])

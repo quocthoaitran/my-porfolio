@@ -1,8 +1,9 @@
 'use client'
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
+import { motion, useMotionValue, useSpring } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { cursorLabelFor, type CursorLabel } from '@/lib/motion/cursor'
+import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 
 const DOT = { stiffness: 1000, damping: 50 }
 const RING = { stiffness: 300, damping: 30 }
@@ -13,7 +14,7 @@ const RING = { stiffness: 300, damping: 30 }
  * Pointer position goes straight into motion values: no React state per move.
  */
 export function ContextCursor() {
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   // matchMedia is client-only; start false so the server and first client render agree
   const [fine, setFine] = useState(false)
   const [label, setLabel] = useState<CursorLabel | null>(null)

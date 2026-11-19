@@ -4,7 +4,6 @@ import { Fragment, memo } from "react"
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
   type DOMMotionComponents,
   type MotionProps,
   type Transition,
@@ -12,6 +11,7 @@ import {
 } from "motion/react"
 
 import { cn } from "@/lib/utils"
+import { usePrefersReducedMotion } from "@/lib/motion/reduced"
 
 type AnimationType = "text" | "word" | "character" | "line"
 type AnimationVariant =
@@ -347,7 +347,7 @@ const TextAnimateBase = ({
 }: TextAnimateProps) => {
   const MotionComponent = motionElements[Component]
   // MotionConfig's reducedMotion only skips transforms; opacity and blur would still play
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
 
   let segments: string[] = []
   switch (by) {

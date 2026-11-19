@@ -1,8 +1,9 @@
 'use client'
 
-import { motion, useReducedMotion, type Transition, type Variants } from 'motion/react'
+import { motion, type Transition, type Variants } from 'motion/react'
 import { Children, Fragment, isValidElement, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react'
 import { useIntroDone } from '@/lib/motion/intro'
+import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 
 /**
  * Motion primitives for the whole site.
@@ -66,7 +67,7 @@ export function Reveal<T extends ElementType = 'div'>({
   id,
   ...rest
 }: RevealProps<T>) {
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   const Tag = (motion[(as ?? 'div') as 'div'] ?? motion.div) as typeof motion.div
 
   return (
@@ -128,7 +129,7 @@ export function StaggerItem<T extends ElementType = 'div'>({
   as?: T
   className?: string
 }) {
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
   const Tag = (motion[(as ?? 'div') as 'div'] ?? motion.div) as typeof motion.div
   return (
     <Tag className={className} variants={reduced ? blurFadeInstant : blurFade}>
@@ -174,7 +175,7 @@ const wordRiseInstant: Variants = { hidden: wordRise.hidden, show: { y: '0%', tr
 /** Each word rises from behind its own baseline, staggered, once. Put it inside the heading. */
 export function MaskText({ children }: { children: ReactNode }) {
   // same tree under reduced motion (only the non-DOM variants differ) so hydration matches the server
-  const reduced = useReducedMotion()
+  const reduced = usePrefersReducedMotion()
 
   return (
     <motion.span
