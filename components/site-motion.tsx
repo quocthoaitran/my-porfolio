@@ -47,7 +47,14 @@ function HashOnArrival() {
     if (!lenis) return
     const id = decodeURIComponent(window.location.hash.slice(1))
     const target = id ? document.getElementById(id) : null
-    if (target) lenis.scrollTo(target, { offset: -NAV_OFFSET, immediate: true })
+    if (!target) return
+    // On a client navigation (next/link) the router has just jumped to the hash
+    // natively and Lenis has not seen that scroll yet, nor the new page height.
+    // So: re-measure, and pass an absolute position from the real scrollY
+    // instead of the element (Lenis would add its stale scroll to the rect).
+    lenis.resize()
+    const top = target.getBoundingClientRect().top + window.scrollY - NAV_OFFSET
+    lenis.scrollTo(top, { immediate: true, force: true })
   }, [lenis, pathname])
 
   return null

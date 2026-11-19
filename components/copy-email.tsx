@@ -4,7 +4,18 @@ import { Check, Copy, WarningCircle } from '@phosphor-icons/react/ssr'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
+import { usePrefersReducedMotion } from '@/lib/motion/reduced'
+
 import { SNAPPY } from './motion'
+import { burstFrom } from './ui/confetti'
+
+// A small burst in the slab's own palette: ember, its lighter tint, white.
+const BURST = {
+  particleCount: 40,
+  spread: 60,
+  colors: ['#e0592a', '#ec6a3c', '#ffffff'],
+  disableForReducedMotion: true,
+}
 
 type Status = 'idle' | 'copied' | 'error'
 
@@ -17,6 +28,7 @@ const LABEL: Record<Status, string> = {
 /** Copies the address with a visible confirm, and says so when the browser refuses. */
 export function CopyEmail({ email }: { email: string }) {
   const [status, setStatus] = useState<Status>('idle')
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
     if (status === 'idle') return
@@ -24,10 +36,14 @@ export function CopyEmail({ email }: { email: string }) {
     return () => clearTimeout(id)
   }, [status])
 
-  async function copy() {
+  async function copy(event: React.MouseEvent<HTMLButtonElement>) {
+    // React clears currentTarget once the handler returns, before the await resolves.
+    const button = event.currentTarget
     try {
       await navigator.clipboard.writeText(email)
       setStatus('copied')
+      // Decoration only: a failed burst must not turn a successful copy into an error.
+      if (!reduced) burstFrom(button, BURST).catch(() => {})
     } catch {
       setStatus('error')
     }
@@ -39,6 +55,7 @@ export function CopyEmail({ email }: { email: string }) {
     <motion.button
       type="button"
       onClick={copy}
+      data-cursor="Copy"
       whileTap={{ scale: 0.97 }}
       transition={SNAPPY}
       className="btn-glass-dark inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 font-mono text-xs transition-colors"

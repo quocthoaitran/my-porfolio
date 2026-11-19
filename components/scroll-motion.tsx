@@ -136,7 +136,37 @@ export function SlabEnter({ children, className }: { children: ReactNode; classN
   const borderRadius = useTransform(scrollYProgress, [0, 1], [72, 40])
 
   return (
-    <motion.div ref={ref} className={className} style={reduced ? undefined : { scale, borderRadius }}>
+    // Static values, not `undefined`: dropping the style would leave the SSR'd
+    // start state (scale 0.92) stuck on the element once reduced motion resolves.
+    <motion.div
+      ref={ref}
+      className={className}
+      style={{ scale: reduced ? 1 : scale, borderRadius: reduced ? 40 : borderRadius }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/**
+ * Headline that grows into place as its section enters: scale up from 85%
+ * while drifting in from the left. Tracking stays put; letter-spacing would
+ * reflow the text on every frame, a transform does not.
+ */
+export function ScrollScaleText({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduced = usePrefersReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 30%'] })
+  const scale = useTransform(scrollYProgress, [0, 1], [0.85, 1])
+  const x = useTransform(scrollYProgress, [0, 1], ['-4%', '0%'])
+
+  return (
+    <motion.div
+      ref={ref}
+      className={`origin-left ${className ?? ''}`}
+      // static values, not `undefined`, for the same reason as SlabEnter
+      style={{ scale: reduced ? 1 : scale, x: reduced ? 0 : x }}
+    >
       {children}
     </motion.div>
   )

@@ -5,7 +5,8 @@ import type { SiteSettings } from '@/lib/types'
 import { CopyEmail } from './copy-email'
 import { LocalTime } from './local-time'
 import { MagneticLink } from './magnetic'
-import { SlabEnter } from './scroll-motion'
+import { ScrollScaleText, SlabEnter } from './scroll-motion'
+import { InteractiveGridPattern } from './ui/interactive-grid-pattern'
 
 export function FinalCta({ settings }: { settings: SiteSettings }) {
   return (
@@ -17,6 +18,13 @@ export function FinalCta({ settings }: { settings: SiteSettings }) {
           <span className="absolute -bottom-1/3 -right-1/4 h-[44rem] w-[44rem] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgba(236,106,60,0.28),transparent)]" />
           <span className="absolute -left-1/4 -top-1/2 h-[36rem] w-[36rem] animate-drift-a rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.06),transparent)]" />
         </div>
+        {/* hairline grid over the pools; the square under the pointer warms to ember */}
+        <InteractiveGridPattern
+          size={48}
+          className="-z-10"
+          lineClassName="stroke-white/[0.04]"
+          cellClassName="fill-ember/20"
+        />
 
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
@@ -24,9 +32,11 @@ export function FinalCta({ settings }: { settings: SiteSettings }) {
               <span className="text-white/80">05</span>
               Next step
             </p>
-            <h2 className="mt-6 max-w-[16ch] text-4xl font-semibold leading-none tracking-tighter md:text-6xl">
-              Have a platform that needs building <span className="text-white/45">or rescuing?</span>
-            </h2>
+            <ScrollScaleText className="mt-6">
+              <h2 className="max-w-[16ch] text-4xl font-semibold leading-none tracking-tighter md:text-6xl">
+                Have a platform that needs building <span className="text-white/45">or rescuing?</span>
+              </h2>
+            </ScrollScaleText>
             <p className="mt-8 max-w-[52ch] leading-relaxed text-white/65">
               Send me the problem, messy version and all. I&apos;ll come back with how I&apos;d approach it, what I&apos;d
               need, and an honest read on whether I&apos;m the right person for it.

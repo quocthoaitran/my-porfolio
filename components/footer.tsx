@@ -1,6 +1,10 @@
 import { ArrowUp, EnvelopeSimple, GithubLogo, LinkedinLogo, Phone } from '@phosphor-icons/react/ssr'
+import Link from 'next/link'
 
 import type { SiteSettings } from '@/lib/types'
+
+import { RollText } from './roll-text'
+import { HyperText } from './ui/hyper-text'
 
 const portfolioLinks = [
   { href: '/#work', label: 'Selected work' },
@@ -22,10 +26,13 @@ const moreLinks = [
   { href: '/#feedback', label: 'References' },
   { href: '/privacy', label: 'Privacy policy' },
   { href: '/terms', label: 'Terms of use' },
-  { href: '/sitemap.xml', label: 'Sitemap' },
+  // a file, not a route: a plain link, so the router does not try to render it
+  { href: '/sitemap.xml', label: 'Sitemap', file: true },
 ]
 
 const linkClass = 'muted transition-colors duration-300 hover:text-(--strong)'
+
+// One effect per link: the Portfolio column rolls (like the navbar), the More column scrambles.
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -49,12 +56,12 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       <div className="shell pb-10 pt-16 md:pt-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <a href="/#top" className="group inline-flex items-center gap-2.5">
+            <Link href="/#top" className="group inline-flex items-center gap-2.5">
               <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-(--strong) font-mono text-[12px] font-semibold text-(--bg) transition-colors duration-300 group-hover:bg-ember group-hover:text-white">
                 {settings.initials}
               </span>
               <span className="strong text-[15px] font-semibold tracking-[-0.02em]">{settings.name}</span>
-            </a>
+            </Link>
 
             <p className="muted mt-5 max-w-[38ch] text-sm leading-relaxed">
               Senior frontend engineer with fullstack depth, building multi-tenant platforms and micro-frontends from{' '}
@@ -80,14 +87,14 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             <Column title="Portfolio">
               {portfolioLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className={linkClass}>
-                    {link.label}
-                  </a>
+                  <Link href={link.href} className={`group ${linkClass}`}>
+                    <RollText>{link.label}</RollText>
+                  </Link>
                 </li>
               ))}
               <li>
-                <a href={settings.resumeUrl} download className={linkClass}>
-                  Résumé (PDF)
+                <a href={settings.resumeUrl} download className={`group ${linkClass}`}>
+                  <RollText>Résumé (PDF)</RollText>
                 </a>
               </li>
             </Column>
@@ -95,21 +102,24 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             <Column title="Services">
               {serviceLinks.map((label) => (
                 <li key={label}>
-                  <a href="/#capabilities" className={linkClass}>
+                  <Link href="/#capabilities" className={linkClass}>
                     {label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </Column>
 
             <Column title="More">
-              {moreLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className={linkClass}>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+              {moreLinks.map((link) => {
+                const Anchor = link.file ? 'a' : Link
+                return (
+                  <li key={link.href}>
+                    <Anchor href={link.href} className={linkClass}>
+                      <HyperText>{link.label}</HyperText>
+                    </Anchor>
+                  </li>
+                )
+              })}
             </Column>
           </div>
         </div>
@@ -119,9 +129,9 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         <ul className="mt-4 flex flex-wrap gap-1.5">
           {settings.seoLinks.map((label) => (
             <li key={label}>
-              <a href="/#work" className="chip transition-colors duration-300 hover:border-(--line-strong) hover:text-(--strong)">
+              <Link href="/#work" className="chip transition-colors duration-300 hover:border-(--line-strong) hover:text-(--strong)">
                 {label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -138,20 +148,20 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           <p className="meta">© 2026 {settings.name}. All rights reserved.</p>
           <ul className="meta flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <li>
-              <a href="/privacy" className="transition-colors hover:text-(--strong)">
+              <Link href="/privacy" className="transition-colors hover:text-(--strong)">
                 Privacy
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/terms" className="transition-colors hover:text-(--strong)">
+              <Link href="/terms" className="transition-colors hover:text-(--strong)">
                 Terms
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-(--strong)">
+              <Link href="/#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-(--strong)">
                 Back to top
                 <ArrowUp className="h-3 w-3" />
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

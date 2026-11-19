@@ -1,3 +1,5 @@
+import { ViewTransition } from 'react'
+
 import { Capabilities } from '@/components/capabilities'
 import { Experience } from '@/components/experience'
 import { FinalCta } from '@/components/final-cta'
@@ -34,19 +36,28 @@ export default async function HomePage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+      {/* Native <script> in the page, per Next's JSON-LD guide; `<` is escaped so
+          CMS text can never close the tag early. A data block, so React does not
+          warn about it when the page renders on a client navigation. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
+      />
 
       <Navbar settings={settings} />
 
-      <main id="top">
-        <Hero settings={settings} />
-        <StackMarquee stack={settings.stack} />
-        <Work projects={projects} />
-        <Capabilities items={capabilities} />
-        <Experience items={experience} />
-        <Testimonials items={testimonials} />
-        <FinalCta settings={settings} />
-      </main>
+      {/* Route wipe to and from the legal pages (see `.page-in` / `.page-out` in globals.css). */}
+      <ViewTransition enter="page-in" exit="page-out" default="none">
+        <main id="top">
+          <Hero settings={settings} />
+          <StackMarquee stack={settings.stack} />
+          <Work projects={projects} />
+          <Capabilities items={capabilities} />
+          <Experience items={experience} />
+          <Testimonials items={testimonials} />
+          <FinalCta settings={settings} />
+        </main>
+      </ViewTransition>
 
       <Footer settings={settings} />
     </>
