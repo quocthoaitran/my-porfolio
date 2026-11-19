@@ -44,7 +44,8 @@ export function Hero({ settings }: { settings: SiteSettings }) {
             tail={settings.headlineTail}
           />
 
-          <StaggerItem>
+          {/* the mobile LCP element: never faded, so it counts from first paint */}
+          <StaggerItem opaque>
             <p className="muted mt-7 max-w-[58ch] text-base leading-relaxed md:text-lg">{settings.intro}</p>
           </StaggerItem>
 

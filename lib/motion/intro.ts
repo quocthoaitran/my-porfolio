@@ -6,13 +6,14 @@ import { useSyncExternalStore } from 'react'
  * only, never under reduced motion.
  */
 
-export const GREETINGS = ['Hello', 'Xin chào', 'Bonjour', 'Hola', 'こんにちは'] as const
-export const GREETING_MS = 220
-export const WIPE_MS = 600
+// Three greetings, not five: the full 1.6s cycle cost the mobile Lighthouse
+// gate (spec fallback 1, see docs/superpowers/plans/2026-11-19-motion-baseline.md).
+export const GREETINGS = ['Hello', 'Xin chào', 'Bonjour'] as const
+export const GREETING_MS = 180
+export const WIPE_MS = 450
 /**
- * The last greeting holds for half a beat before the wipe starts: it stays
- * readable while the panel rises, and the whole intro fits the 1.6s budget
- * (five full beats plus the wipe would be 1.7s).
+ * The last greeting holds for half a beat before the wipe starts, so it stays
+ * readable while the panel rises; the whole intro fits the 0.9s budget.
  */
 export const WIPE_AT_MS = (GREETINGS.length - 1) * GREETING_MS + GREETING_MS / 2
 export const INTRO_TOTAL_MS = WIPE_AT_MS + WIPE_MS

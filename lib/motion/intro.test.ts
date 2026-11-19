@@ -30,9 +30,10 @@ describe('shouldShowPreloader', () => {
 })
 
 describe('intro timing', () => {
-  it('cycles every greeting and wipes within 1.6s', () => {
-    expect(GREETINGS.length).toBe(5)
-    expect(INTRO_TOTAL_MS).toBeLessThanOrEqual(1600)
+  // cut from five greetings / 1.6s by the Lighthouse gate (spec fallback 1)
+  it('cycles three greetings and wipes within 0.9s', () => {
+    expect(GREETINGS.length).toBe(3)
+    expect(INTRO_TOTAL_MS).toBeLessThanOrEqual(900)
   })
 })
 

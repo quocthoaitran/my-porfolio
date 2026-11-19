@@ -44,6 +44,22 @@ const blurFadeInstant: Variants = {
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0 }, transitionEnd: { filter: 'none' } },
 }
 
+/**
+ * Blur fade without the fade, for the hero's largest text block: it is the
+ * mobile LCP element, and Chrome does not count a paint at opacity 0, so a
+ * fade would hold LCP back until the stagger reaches it. Blurred text is a
+ * real paint, so LCP lands at first paint and the entrance still reads.
+ */
+const blurFocus: Variants = {
+  hidden: { y: 12, filter: 'blur(8px)' },
+  show: blurFade.show,
+}
+
+const blurFocusInstant: Variants = {
+  hidden: blurFocus.hidden,
+  show: { y: 0, filter: 'blur(0px)', transition: { duration: 0 }, transitionEnd: { filter: 'none' } },
+}
+
 const staggerParent: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
@@ -124,15 +140,19 @@ export function StaggerItem<T extends ElementType = 'div'>({
   children,
   as,
   className,
+  opaque = false,
 }: {
   children: ReactNode
   as?: T
   className?: string
+  /** Blur and rise but never fade: for the above-the-fold LCP element. */
+  opaque?: boolean
 }) {
   const reduced = usePrefersReducedMotion()
   const Tag = (motion[(as ?? 'div') as 'div'] ?? motion.div) as typeof motion.div
+  const variants = opaque ? (reduced ? blurFocusInstant : blurFocus) : reduced ? blurFadeInstant : blurFade
   return (
-    <Tag className={className} variants={reduced ? blurFadeInstant : blurFade}>
+    <Tag className={className} variants={variants}>
       {children}
     </Tag>
   )
