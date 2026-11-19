@@ -12,22 +12,11 @@
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --animate-marquee: marquee 48s linear infinite;
-  --animate-marquee-reverse: marquee 56s linear infinite reverse;
   --animate-caret: caret 1.05s steps(1) infinite;
   --animate-breathe: breathe 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   --animate-shimmer: shimmer 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-drift-a: drift-a 28s ease-in-out infinite alternate;
   --animate-drift-b: drift-b 34s ease-in-out infinite alternate;
-
-  @keyframes marquee {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
 
   @keyframes caret {
     50% {
@@ -630,10 +619,6 @@ html.intro-active.lenis.lenis-stopped {
   .marquee-mask {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  }
-
-  .marquee-mask:hover .marquee-track {
-    animation-play-state: paused;
   }
 
   /* ---------- Hero 3D stage ---------- */
