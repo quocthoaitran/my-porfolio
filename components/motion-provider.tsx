@@ -39,7 +39,8 @@ function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-110 h-[2px] origin-left bg-ember"
+      // scroll-bound style is out of MotionConfig's reach; CSS hides it under reduced motion, same tree
+      className="fixed inset-x-0 top-0 z-110 h-[2px] origin-left bg-ember motion-reduce:hidden"
     />
   )
 }

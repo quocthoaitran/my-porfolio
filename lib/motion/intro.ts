@@ -22,6 +22,8 @@ export const INTRO_SAFETY_MS = 2500
 export const SEEN_KEY = 'intro-seen'
 /** Set on <html> by the inline init script; paints the pre-hydration cover. */
 export const PENDING_CLASS = 'intro-pending'
+/** Set on <html> while the preloader panel is up; keeps the scrollbar while Lenis is stopped. */
+export const ACTIVE_CLASS = 'intro-active'
 
 export function shouldShowPreloader({
   reduced,

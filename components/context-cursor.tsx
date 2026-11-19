@@ -7,6 +7,8 @@ import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 
 const DOT = { stiffness: 1000, damping: 50 }
 const RING = { stiffness: 300, damping: 30 }
+/** Resting ring is 36px: half of the 72px labelled pill. */
+const RING_REST_SCALE = 0.5
 
 /**
  * Dot + trailing ring that follows a fine pointer and grows into a labelled
@@ -59,40 +61,51 @@ export function ContextCursor() {
 
     window.addEventListener('pointermove', onMove, { passive: true })
     window.addEventListener('pointerover', onOver, { passive: true })
-    document.documentElement.addEventListener('pointerleave', onLeave)
+    // pointerleave on <html> does not fire reliably when the pointer exits the window; mouseleave does
+    root.addEventListener('mouseleave', onLeave)
     return () => {
       root.classList.remove('has-cursor')
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerover', onOver)
-      document.documentElement.removeEventListener('pointerleave', onLeave)
+      root.removeEventListener('mouseleave', onLeave)
     }
   }, [active, x, y])
 
   if (!active) return null
 
-  const size = label ? 72 : 36
+  // The ring is laid out at its labelled size and scaled down at rest, so a
+  // state change only springs transform and opacity, never width or colour.
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[100]" style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.2s' }}>
       <motion.div
-        className="absolute top-0 left-0 flex items-center justify-center rounded-full border"
+        className="absolute top-0 left-0 grid size-[72px] place-items-center"
         style={{ x: ringX, y: ringY, translateX: '-50%', translateY: '-50%' }}
-        animate={{
-          width: size,
-          height: size,
-          backgroundColor: label ? 'var(--ember)' : 'rgba(224, 89, 42, 0)',
-          borderColor: label ? 'var(--ember)' : 'var(--strong)',
-        }}
-        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+        initial={false}
+        animate={{ scale: label ? 1 : RING_REST_SCALE }}
+        transition={{ type: 'spring', ...RING }}
       >
+        {/* 2px outline renders as 1px at rest scale */}
+        <motion.span
+          className="absolute inset-0 rounded-full border-2 border-(--strong)"
+          initial={false}
+          animate={{ opacity: label ? 0 : 1 }}
+          transition={{ duration: 0.15 }}
+        />
+        <motion.span
+          className="absolute inset-0 rounded-full bg-ember"
+          initial={false}
+          animate={{ opacity: label ? 1 : 0 }}
+          transition={{ duration: 0.15 }}
+        />
         <span
-          className="font-mono text-[11px] font-medium tracking-wider text-white uppercase"
+          className="relative font-mono text-[11px] font-medium tracking-wider text-white uppercase"
           style={{ opacity: label ? 1 : 0, transition: 'opacity 0.15s' }}
         >
           {label}
         </span>
       </motion.div>
       <motion.div
-        className="absolute top-0 left-0 size-2 rounded-full bg-[var(--ember)]"
+        className="absolute top-0 left-0 size-2 rounded-full bg-ember"
         style={{ x: dotX, y: dotY, translateX: '-50%', translateY: '-50%', opacity: label ? 0 : 1 }}
       />
     </div>

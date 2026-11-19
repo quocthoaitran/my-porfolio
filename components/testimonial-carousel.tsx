@@ -1,7 +1,7 @@
 'use client'
 
 import { CaretLeft, CaretRight, Quotes } from '@phosphor-icons/react'
-import { animate, motion, useMotionValue, useTransform } from 'motion/react'
+import { animate, motion, useMotionValue, useTransform, type AnimationPlaybackControls } from 'motion/react'
 import Image from 'next/image'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import type { MotionValue } from 'motion/react'
@@ -81,6 +81,15 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
   const [step, setStep] = useState(0)
+  // the snap in flight, so a new target, a resize or unmount can stop it
+  const snapRef = useRef<AnimationPlaybackControls | null>(null)
+
+  const stopSnap = useCallback(() => {
+    snapRef.current?.stop()
+    snapRef.current = null
+  }, [])
+
+  useEffect(() => stopSnap, [stopSnap])
 
   // Card width is CSS-driven; measure it so snapping follows responsive resizes.
   useLayoutEffect(() => {
@@ -97,16 +106,19 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
     (next: number) => {
       const clamped = Math.min(count - 1, Math.max(0, next))
       setIndex(clamped)
+      stopSnap()
       if (step <= 0) return
       if (reduced) x.set(-clamped * step)
-      else animate(x, -clamped * step, SNAPPY)
+      else snapRef.current = animate(x, -clamped * step, SNAPPY)
     },
-    [count, step, reduced, x],
+    [count, step, reduced, x, stopSnap],
   )
 
   // Keep the track on the current card when the card width changes.
   useEffect(() => {
-    if (step > 0) x.set(-index * step)
+    if (step <= 0) return
+    stopSnap()
+    x.set(-index * step)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step])
 
@@ -137,6 +149,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
           dragMomentum={false}
           dragElastic={0.12}
           dragConstraints={{ left: -(count - 1) * step, right: 0 }}
+          onDragStart={stopSnap}
           onDragEnd={(_, info) => goTo(snapIndex(x.get(), info.velocity.x, step, count))}
           className="flex w-max cursor-grab [--card:min(82vw,520px)] px-[calc(50%-var(--card)/2)] touch-pan-y active:cursor-grabbing"
           style={{ x, gap: GAP, touchAction: 'pan-y', transformStyle: 'preserve-3d' }}
@@ -151,9 +164,13 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
         <button
           type="button"
           aria-label="Previous testimonial"
-          onClick={() => goTo(index - 1)}
-          disabled={index === 0}
-          className="grid h-11 w-11 place-items-center rounded-full border border-(--line) text-(--text) transition-opacity disabled:opacity-30"
+          // aria-disabled, not disabled: a disabled button drops keyboard focus at the end of the track
+          aria-disabled={index === 0}
+          onClick={() => {
+            if (index === 0) return
+            goTo(index - 1)
+          }}
+          className="grid h-11 w-11 place-items-center rounded-full border border-(--line) text-(--text) transition-opacity aria-disabled:cursor-default aria-disabled:opacity-30"
         >
           <CaretLeft className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -163,9 +180,13 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
         <button
           type="button"
           aria-label="Next testimonial"
-          onClick={() => goTo(index + 1)}
-          disabled={index === count - 1}
-          className="grid h-11 w-11 place-items-center rounded-full border border-(--line) text-(--text) transition-opacity disabled:opacity-30"
+          // aria-disabled, not disabled: a disabled button drops keyboard focus at the end of the track
+          aria-disabled={index === count - 1}
+          onClick={() => {
+            if (index === count - 1) return
+            goTo(index + 1)
+          }}
+          className="grid h-11 w-11 place-items-center rounded-full border border-(--line) text-(--text) transition-opacity aria-disabled:cursor-default aria-disabled:opacity-30"
         >
           <CaretRight className="h-4 w-4" aria-hidden="true" />
         </button>

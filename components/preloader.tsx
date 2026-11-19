@@ -4,6 +4,7 @@ import { useLenis } from 'lenis/react'
 import { motion } from 'motion/react'
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import {
+  ACTIVE_CLASS,
   GREETING_MS,
   GREETINGS,
   INTRO_SAFETY_MS,
@@ -80,13 +81,13 @@ export function Preloader() {
   }, [finish])
 
   // The panel is in the DOM now; drop the CSS cover before the next paint.
-  // `intro-active` keeps the scrollbar while Lenis is stopped (see globals.css).
+  // ACTIVE_CLASS keeps the scrollbar while Lenis is stopped (see globals.css).
   useLayoutEffect(() => {
     if (!active) return
     const root = document.documentElement
     root.classList.remove(PENDING_CLASS)
-    root.classList.add('intro-active')
-    return () => root.classList.remove('intro-active')
+    root.classList.add(ACTIVE_CLASS)
+    return () => root.classList.remove(ACTIVE_CLASS)
   }, [active])
 
   useEffect(() => {

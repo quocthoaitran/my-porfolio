@@ -10,6 +10,9 @@ import { revealRadius } from '@/lib/motion/theme'
 
 import { SNAPPY } from './motion'
 
+// Module scope: there is one document, so one in-flight theme transition at a time.
+let latestTransition: ViewTransition | null = null
+
 export function ThemeToggle() {
   const [dark, setDark] = useState(false)
   const [mounted, setMounted] = useState(false)
@@ -66,7 +69,14 @@ export function ThemeToggle() {
         )
       })
       .catch(() => {})
-    const cleanup = () => root.classList.remove('theme-transition')
+    latestTransition = transition
+    // A second click starts a new transition before this one finishes; only the
+    // latest may drop the class, or the newer reveal would lose its rules mid-way.
+    const cleanup = () => {
+      if (latestTransition !== transition) return
+      latestTransition = null
+      root.classList.remove('theme-transition')
+    }
     transition.finished.then(cleanup, cleanup)
   }
 

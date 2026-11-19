@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useScroll, useSpring, useTransform } from 'motion/react'
-import { useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { useCallback, useRef, useSyncExternalStore, type ReactNode } from 'react'
 
 import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 
@@ -14,15 +14,16 @@ import { usePrefersReducedMotion } from '@/lib/motion/reduced'
 
 /** Live media query match. False on the server and during hydration, so the first client render matches. */
 export function useMediaQuery(query: string) {
-  return useSyncExternalStore(
-    (onChange) => {
+  // stable per query: a new subscribe function each render would make React resubscribe every render
+  const subscribe = useCallback(
+    (onChange: () => void) => {
       const mq = window.matchMedia(query)
       mq.addEventListener('change', onChange)
       return () => mq.removeEventListener('change', onChange)
     },
-    () => window.matchMedia(query).matches,
-    () => false,
+    [query],
   )
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false)
 }
 
 /**
