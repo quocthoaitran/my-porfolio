@@ -4,7 +4,8 @@ import type { Testimonial } from '@/lib/types'
 
 import { Reveal } from './motion'
 import { SectionHeader } from './section-header'
-import { Monogram, TestimonialCarousel } from './testimonial-carousel'
+import { Monogram } from './monogram'
+import { TestimonialCarousel } from './testimonial-carousel-lazy'
 
 export function Testimonials({ items }: { items: Testimonial[] }) {
   const [lead, ...rest] = items

@@ -86,7 +86,7 @@ Fallbacks: `prefers-reduced-transparency` and browsers without `backdrop-filter`
 | Hero                | `hero.tsx`, `hero-headline.tsx`, `stat-ticker.tsx` | Text 7/12, portrait frame 5/12 (the WebGL slab stack in `hero-stage.tsx` stands in when there is no portrait). Per-character headline, rotating accent, counting stats |
 | Stack marquee       | `stack-marquee.tsx`          | Two rows on Scroll Based Velocity, drifting in opposite directions; a static wrapped list under reduced motion |
 | Work                | `work.tsx`, `project-stack.tsx`, `project-media.tsx` | Featured projects (7/5) as a sticky card stack on desktop, a plain list below `lg`; media in a Safari mockup showing the project's host; then an "Also shipped" divided list |
-| Capabilities        | `capabilities.tsx`, `architecture-beam.tsx` | Bento of Magic Cards: tall lead tile + two tiles, each with a live widget, then a full-width Animated Beam request-path diagram |
+| Capabilities        | `capabilities.tsx`, `architecture-beam.tsx`, `architecture-diagram.tsx` | Bento of Magic Cards: tall lead tile + two tiles, each with a live widget, then a full-width Animated Beam request-path diagram |
 | Capability widgets  | `capability-widgets.tsx`     | Tenant switcher (`layout` reorder), typewriter terminal, Web Vitals budget bars |
 | Experience          | `experience.tsx`, `scroll-words.tsx`, `client-globe.tsx` | Sticky intro column (current role panel, client globe from `md`) beside a railed timeline; the rail fills with ember on scroll |
 | Testimonials        | `testimonials.tsx`, `testimonial-carousel.tsx` | Draggable perspective carousel with arrow buttons and arrow keys; a single testimonial renders as one static quote |
@@ -122,7 +122,7 @@ Curves and springs used everywhere:
 | --- | --- | --- |
 | Smooth scroll | `site-motion.tsx` | Lenis on site routes, `lerp 0.1`. Anchor links scroll through Lenis and land `NAV_OFFSET` (88px) below the top; arriving from another route (`/privacy` -> `/#stack`) is re-placed once with the same offset |
 | Scroll progress | `motion-provider.tsx` | 2px ember bar, `scaleX` from page scroll on a 120 / 20 spring |
-| Preloader | `preloader.tsx`, `lib/motion/intro.ts` | "Hello", "Xin chào", "Bonjour" every 180ms over a full-screen `--strong` panel, then the panel wipes up by `clip-path` in 450ms (`0.76, 0, 0.24, 1`): 0.9s in all. Home page, once per session (`sessionStorage`), never under reduced motion. An inline script paints a CSS cover before hydration and gives up at 2.5s; a 2.5s safety timer always releases the hero. The hero stagger and headline wait for it (`useIntroDone`) |
+| Preloader | `preloader.tsx`, `lib/motion/intro.ts` | "Hello", "Xin chào", "Bonjour", "Hola", "こんにちは" every 220ms over a full-screen `--strong` panel; half a beat into the last greeting the panel wipes up by `clip-path` in 600ms (`0.76, 0, 0.24, 1`): 1.59s in all. Home page, once per session (`sessionStorage`), never under reduced motion. An inline script paints a CSS cover before hydration and gives up at 2.5s; a 2.5s safety timer always releases the hero. The hero stagger and headline wait for it (`useIntroDone`) |
 | Blur fade | `motion.tsx` (`Reveal`, `Stagger`, `StaggerItem`) | opacity 0 -> 1, y 12 -> 0, blur 8px -> 0, 600ms expo-out, once, 90ms stagger. The filter is dropped when done (a lingering filter would make the element a backdrop root and flatten glass inside it). The hero intro paragraph uses the `opaque` variant (blur and rise, no fade) because it is the mobile LCP element |
 | Title mask | `motion.tsx` (`MaskText`) | Section titles: words rise from behind their baseline, y 110% -> 0, 900ms expo-out, 40ms stagger, once |
 | Context cursor | `context-cursor.tsx` | Fine pointer only. Ember dot (spring 1000 / 50) and a trailing ring (300 / 30). The ring is laid out at 72px and scaled to .5 at rest; over a `data-cursor` target it springs to scale 1 and cross-fades from a `--strong` outline to an ember fill with the label. Transform and opacity only. Native cursor stays on text and inputs |
@@ -145,11 +145,11 @@ Curves and springs used everywhere:
 | Work | Sticky card stack | `project-stack.tsx`, `lib/motion/stack.ts` | From `lg`: each card pins 88px + 24px per card; as the next slides over, the ones beneath scale down 0.04 per card above (min .8) and dim to brightness .85. A card taller than the viewport pins higher so its end stays readable. Below `lg` a plain list with blur fades |
 | Work | Browser mockup + parallax | `project-media.tsx`, `ui/safari.tsx` | Safari frame showing the project host; the screenshot drifts up 7% of its layer as it scrolls out; "View" cursor |
 | Capabilities | Magic Card bento | `capabilities.tsx`, `ui/magic-card.tsx` | Pointer spotlight (260px) on the border and surface of each glass tile, mouse and pen only; widgets tick every 2.4-2.6s while in view |
-| Capabilities | Request-path beam | `architecture-beam.tsx`, `ui/animated-beam.tsx` | Next.js -> Nest.js API -> Kafka -> PostgreSQL / Redis, Stripe into the API; ember pulses travel each path every 2.6s, staggered 0-1.3s, only while in view |
+| Capabilities | Request-path beam | `architecture-beam.tsx`, `architecture-diagram.tsx`, `ui/animated-beam.tsx` | Next.js -> Nest.js API -> Kafka -> PostgreSQL / Redis, Stripe into the API; ember pulses travel each path every 2.6s, staggered 0-1.3s, only while in view. The diagram is a `next/dynamic` (`ssr: false`) chunk loaded once the tile is within 200px of the viewport, into a fixed-height box (no layout shift) |
 | Experience | Word-by-word intro | `scroll-words.tsx` | Each word's opacity goes .2 -> 1 across its slice of the scroll from "start 85%" to "end 45%" |
 | Experience | Client globe | `client-globe.tsx`, `ui/globe.tsx` | cobe globe, from `md` only, mounted within 200px of the viewport and unmounted when it leaves; markers for the client regions, Da Nang larger (installed cobe has no arcs) |
 | Experience | Timeline rail | `scroll-motion.tsx` (`TimelineRail`, `RailDot`) | Ember fill draws to a line at 60% of the viewport; dots fill on a `SNAPPY` spring as it passes |
-| Testimonials | Perspective carousel | `testimonial-carousel.tsx`, `lib/motion/carousel.ts` | Drag with snap (a fling over 500px/s moves one more card), arrow buttons and arrow keys; cards rotate 25° per slot from centre (max 50°), scale -.08 and opacity -.3 per slot; `SNAPPY`; "Drag" cursor |
+| Testimonials | Perspective carousel | `testimonial-carousel.tsx` (own chunk via `testimonial-carousel-lazy.tsx`, still server-rendered), `lib/motion/carousel.ts` | Drag with snap (a fling over 500px/s moves one more card), arrow buttons and arrow keys; cards rotate 25° per slot from centre (max 50°), scale -.08 and opacity -.3 per slot; `SNAPPY`; "Drag" cursor |
 | Final CTA | Scroll-scaled headline | `scroll-motion.tsx` (`ScrollScaleText`, `SlabEnter`) | Headline scale .85 -> 1 and x -4% -> 0 as the section enters; slab scale .92 -> 1, radius 72 -> 40px |
 | Final CTA | Interactive grid | `ui/interactive-grid-pattern.tsx` | 48px squares light under the pointer and fade over 1s, trail of 24 |
 | Final CTA | Copy confetti | `copy-email.tsx`, `ui/confetti.tsx` | 40 ember particles from the Copy button on success; canvas-confetti loads on first copy; "Copy" cursor on that button only |
@@ -173,6 +173,8 @@ Curves and springs used everywhere:
 - **Touch.** Fine-pointer effects (context cursor, magnetic pull, Magic Card spotlight, panel
   specular, interactive grid) check `(pointer: fine)` or the pointer type and stay off on touch. No
   affordance is hover-only; the carousel drags by touch and has buttons.
+- **Heavy pieces load late.** The globe and the beam diagram are `next/dynamic` chunks mounted only near
+  the viewport; the carousel is split into its own chunk but server-rendered, since its quotes are content.
 - **Off-screen.** Loops and canvas/WebGL pause or unmount out of view (`useInView` or
   `IntersectionObserver`): widgets, beam, border beam, marquee rows, rotating accent, globe.
 - **`data-cursor`.** Mark a hover target for the context cursor with `data-cursor="View" | "Drag" |

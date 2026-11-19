@@ -2,34 +2,17 @@
 
 import { CaretLeft, CaretRight, Quotes } from '@phosphor-icons/react'
 import { animate, motion, useMotionValue, useTransform, type AnimationPlaybackControls } from 'motion/react'
-import Image from 'next/image'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import type { MotionValue } from 'motion/react'
 
 import { cardTilt, snapIndex } from '@/lib/motion/carousel'
 import { usePrefersReducedMotion } from '@/lib/motion/reduced'
-import { urlForImage } from '@/sanity/image'
 import type { Testimonial } from '@/lib/types'
 
+import { Monogram } from './monogram'
 import { SNAPPY } from './motion'
 
 const GAP = 20
-
-export function Monogram({ item, size }: { item: Testimonial; size: number }) {
-  const avatar = urlForImage(item.avatar, size * 2)
-  if (avatar) {
-    return <Image src={avatar} alt="" width={size} height={size} className="rounded-full object-cover" style={{ width: size, height: size }} />
-  }
-  return (
-    <span
-      className="grid shrink-0 place-items-center rounded-full border border-white/10 bg-linear-to-br from-zinc-700 to-zinc-900 font-mono text-xs font-medium text-zinc-50 shadow-inner"
-      style={{ width: size, height: size }}
-      aria-hidden="true"
-    >
-      {item.initials}
-    </span>
-  )
-}
 
 function Card({
   item,
