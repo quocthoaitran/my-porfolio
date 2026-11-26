@@ -129,19 +129,32 @@ export const fallbackCapabilities: Capability[] = [
 export const fallbackProjects: Project[] = [
   {
     _id: 'proj-1',
-    title: 'Sell it today',
-    meta: 'Digital Unicorn · 05/2026 – Present · Team of 20',
+    title: 'DentoSphere — Dental Lab Platform',
+    meta: 'Digital Unicorn · 11/2026 – Present · Team of 6',
     description:
-      'One system to sell, get paid and run a business: CRM with pages and funnels, payments, invoicing and accounts, plus automations and AI on top. The wider platform also covers marketing campaigns, LMS, booking and calendar management, an affiliate program, subscriptions, workspace and user management, feedback, RSVP and settings. Google and Microsoft SSO, multi-language, light and dark themes, GDPR-compliant and hosted in Europe. I design and implement features across the Next.js frontend and the Nest.js microservice backend, split Server and Client Components so only interactive parts ship JavaScript, and review teammates’ pull requests for logic, conventions, re-renders and regression risk on shared code.',
-    tech: ['Next.js', 'Nest.js microservices', 'GrapesJS', 'Stripe.js', 'Kafka', 'Redis'],
-    coverUrl: '/projects/sell-it-today.jpg',
-    coverAlt: 'Sell it today sign-in screen: one system to sell, get paid and run your business',
-    url: 'https://app.sell.it.today/',
+      'The professional platform that connects French dental practices — practitioners, centres and assistants — with the laboratories that make their prostheses: catalogues and negotiated price lists, orders, traceability sheets, invoicing and real-time messaging. I own laboratory subcontracting end to end across the Nest.js / Prisma API and the React app: a main lab hands a case to a partner lab at validation, the sub-order’s status syncs back onto the main order with notifications to both labs, cancellation runs in two levels with the partner’s confirmation once production has started, and a remake links to its original sub-order. Confidentiality is built from allowlist DTO projections and proven by end-to-end tests on a real PostgreSQL database — no partner data reaches the practitioner, no practitioner data reaches the partner. I also built multi-currency pricing on daily ECB exchange rates (converted catalogues, frozen invoice rates, sub-orders priced in the partner’s currency) and an admin switch that hides the marketplace without a deployment.',
+    tech: ['React 19', 'TanStack Query', 'Nest.js', 'Prisma', 'PostgreSQL', 'Turborepo'],
+    coverUrl: '/projects/dentosphere.jpg',
+    coverAlt: 'DentoSphere sign-in screen: the platform linking dental practices and prosthesis laboratories',
+    url: 'https://app.optilab.fr/login',
     layout: 'feature',
     order: 0,
   },
   {
     _id: 'proj-2',
+    title: 'Sell it today',
+    meta: 'Digital Unicorn · 05/2026 – 09/2026 · Team of 20',
+    description:
+      'One system to sell, get paid and run a business: CRM with pages and funnels, payments, invoicing and accounts, plus automations and AI on top. The wider platform also covers marketing campaigns, LMS, booking and calendar management, an affiliate program, subscriptions, workspace and user management, feedback, RSVP and settings. Google and Microsoft SSO, multi-language, light and dark themes, GDPR-compliant and hosted in Europe. I designed and implemented features across the Next.js frontend and the Nest.js microservice backend, split Server and Client Components so only interactive parts ship JavaScript, and reviewed teammates’ pull requests for logic, conventions, re-renders and regression risk on shared code.',
+    tech: ['Next.js', 'Nest.js microservices', 'GrapesJS', 'Stripe.js', 'Kafka', 'Redis'],
+    coverUrl: '/projects/sell-it-today.jpg',
+    coverAlt: 'Sell it today sign-in screen: one system to sell, get paid and run your business',
+    url: 'https://app.sell.it.today/',
+    layout: 'feature',
+    order: 1,
+  },
+  {
+    _id: 'proj-3',
     title: 'MyTry — Test Drive Booking',
     meta: 'Digital Unicorn · 02/2026 – 04/2026 · Team of 10',
     description:
@@ -151,10 +164,10 @@ export const fallbackProjects: Project[] = [
     coverAlt: 'MyTry home page with the test-drive search panel for cars and two-wheelers',
     url: 'https://mytry.volcanly.me/fr',
     layout: 'feature',
-    order: 1,
+    order: 2,
   },
   {
-    _id: 'proj-3',
+    _id: 'proj-4',
     title: 'CTOS Applications',
     meta: 'SmartDev · CTOS (Malaysia) · 11/2023 – 05/2025 · Team of 20–30',
     description:
@@ -164,10 +177,10 @@ export const fallbackProjects: Project[] = [
     coverAlt: 'CTOS consumer products: MyCTOS Score Report, CTOS SecureID and MyCTOS Basic Report',
     url: 'https://ctoscredit.com.my/',
     layout: 'feature',
-    order: 2,
+    order: 3,
   },
   {
-    _id: 'proj-4',
+    _id: 'proj-5',
     title: 'Magic Memories',
     meta: 'SmartDev · Magic Memories (UK) · 01/2025 – 09/2025 · Team of 20',
     description:
@@ -177,37 +190,37 @@ export const fallbackProjects: Project[] = [
     coverAlt: 'Magic Memories photo-code entry screen with QR scan option',
     url: 'https://shop.magicmemories.com/',
     layout: 'feature',
-    order: 3,
+    order: 4,
   },
   {
-    _id: 'proj-5',
+    _id: 'proj-6',
     title: 'Car Comparison Platform',
     meta: 'Drivvn (UK) · 02/2022 – 11/2022',
     description:
       'Multi-tenant comparison and EV recommendation tools for Audi, Volvo and Motability. Built with a UK team, one system serving every brand, Google Maps integration, and a deep accessibility pass for disabled drivers on Motability.',
     tech: ['Next.js', 'Cypress', 'Enzyme', 'Docker'],
     layout: 'compact',
-    order: 4,
+    order: 5,
   },
   {
-    _id: 'proj-6',
+    _id: 'proj-7',
     title: 'Fulfilment Platform',
     meta: 'Selazar (UK) · 02/2023 – 11/2023',
     description:
       'End-to-end fulfilment for eCommerce businesses competing with larger brands. Migrated a dated React app to a modern stack, replaced outdated libraries, removed dead code, fixed listener and effect leaks, rebuilt UI and lifted performance — with Stripe payments wired through.',
     tech: ['React', 'Chakra UI', 'Stripe', 'Jest'],
     layout: 'compact',
-    order: 5,
+    order: 6,
   },
   {
-    _id: 'proj-7',
+    _id: 'proj-8',
     title: 'B2B Shop & Portals',
     meta: 'Digital Unicorn · 12/2025 – 01/2026',
     description:
       'Service management across the whole web hosting lifecycle: domain registration and renewals via TPP/Xano, hosting plans on Stripe subscriptions, maintenance plans with time tracking and hourly billing, Xero invoicing and ClickUp-powered ticketing.',
     tech: ['Webflow', 'Wized', 'Xano', 'Stripe'],
     layout: 'compact',
-    order: 6,
+    order: 7,
   },
 ]
 
@@ -218,7 +231,7 @@ export const fallbackExperience: Experience[] = [
     period: '10/2025 – Present',
     current: true,
     description:
-      'Fullstack JavaScript with a frontend focus across Sell it today, MyTry, B2B Shop & Portals and an internal HR management portal. Next.js App Router on Nest.js microservices with Kafka and Redis, plus pull-request review for logic, conventions, performance and regression risk; Nuxt 3 and Node.js on the HR side, where admins manage employee records, projects, time-off schedules, overtime and holidays while employees file their own leave and OT requests.',
+      'Fullstack JavaScript with a frontend focus across DentoSphere, Sell it today, MyTry, B2B Shop & Portals and an internal HR management portal. Next.js App Router on Nest.js microservices with Kafka and Redis, React and Nest.js / Prisma on PostgreSQL for DentoSphere’s lab-to-lab subcontracting and multi-currency pricing, plus pull-request review for logic, conventions, performance and regression risk; Nuxt 3 and Node.js on the HR side, where admins manage employee records, projects, time-off schedules, overtime and holidays while employees file their own leave and OT requests.',
     accent: 'blue',
     order: 0,
   },
