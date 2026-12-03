@@ -32,9 +32,9 @@ export const fallbackSettings: SiteSettings = {
   headlineAccentAlternates: ['booking SaaS', 'credit platforms', 'micro-frontends'],
   headlineTail: 'that survive real traffic.',
   intro:
-    "I'm Thoai — a fullstack engineer in Da Nang, Vietnam with a strong frontend focus. Six years shipping web apps, four-plus on Next.js and React with TypeScript: Server / Client Component boundaries, data flow, state management and re-render control, backed by Node.js / Nest.js APIs and SQL. I review code for logic, conventions, performance and security, and have shipped booking SaaS, credit-reporting apps at million-user scale and micro-frontend migrations for teams in the UK, Malaysia, Australia and Hong Kong.",
+    "I'm Thoai — a fullstack engineer in Da Nang, Vietnam with a strong frontend focus. Over seven years shipping web apps, four-plus on Next.js and React with TypeScript: Server / Client Component boundaries, data flow, state management and re-render control, backed by Node.js / Nest.js APIs and SQL. I review code for logic, conventions, performance and security, and have shipped booking SaaS, credit-reporting apps at million-user scale and micro-frontend migrations for teams in the UK, Malaysia, Australia and Hong Kong.",
   stats: [
-    { label: 'Experience', value: '6+ yrs' },
+    { label: 'Experience', value: '7+ yrs' },
     { label: 'Projects shipped', value: '14+' },
     { label: 'Largest team', value: '30 devs' },
     { label: 'Client regions', value: '4' },
@@ -61,7 +61,7 @@ export const fallbackSettings: SiteSettings = {
   ],
   seoTitle: 'Tran Quoc Thoai — Senior Frontend Engineer (Next.js / React / Node.js)',
   seoDescription:
-    'Tran Quoc Thoai — Senior Frontend Engineer with fullstack depth in Da Nang, Vietnam. 6+ years building multi-tenant SaaS and micro-frontends with Next.js, React, TypeScript and Nest.js for teams in the UK, Malaysia, Australia and Hong Kong.',
+    'Tran Quoc Thoai — Senior Frontend Engineer with fullstack depth in Da Nang, Vietnam. 7+ years building multi-tenant SaaS and micro-frontends with Next.js, React, TypeScript and Nest.js for teams in the UK, Malaysia, Australia and Hong Kong.',
   seoKeywords: [
     'Tran Quoc Thoai',
     'Senior Frontend Engineer',

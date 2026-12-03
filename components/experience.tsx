@@ -26,7 +26,7 @@ export function Experience({ items }: { items: ExperienceItem[] }) {
             </p>
             <h2 className="title mt-5">
               <MaskText>
-                Six years, five teams<span className="text-ember">.</span>
+                Seven years, five teams<span className="text-ember">.</span>
               </MaskText>
             </h2>
             <ScrollWords

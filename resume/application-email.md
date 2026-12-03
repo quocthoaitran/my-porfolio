@@ -4,7 +4,7 @@ Replace everything in `[brackets]`. Attach `Tran-Quoc-Thoai-Fullstack-Engineer.p
 
 ## Subject line
 
-- `Fullstack Developer — Tran Quoc Thoai (6 yrs, Next.js / Nest.js)`
+- `Fullstack Developer — Tran Quoc Thoai (7+ yrs, Next.js / Nest.js)`
 - With a reference number: `Fullstack Developer [REF-1234] — Tran Quoc Thoai`
 
 ## Body
@@ -12,7 +12,7 @@ Replace everything in `[brackets]`. Attach `Tran-Quoc-Thoai-Fullstack-Engineer.p
 Hi [Name],
 
 I'd like to apply for the Fullstack Developer role at [Company]. I'm a fullstack JavaScript engineer in
-Da Nang, Vietnam, with six years building product for teams in the UK, Malaysia, Australia and Hong Kong.
+Da Nang, Vietnam, with over seven years building product for teams in the UK, Malaysia, Australia and Hong Kong.
 
 - **Stack** — TypeScript across Next.js, React and Nest.js; PostgreSQL, Docker, Kafka, Redis; Jest and Cypress.
 - **Multi-tenant SaaS** — currently Sell it today (CRM, funnels, payments); before that MyTry, a test-drive
