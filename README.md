@@ -32,7 +32,7 @@ sanity/
   schemas/                   siteSettings, project, capability, experience,
                              testimonial
   queries.ts client.ts image.ts env.ts
-public/Tran-Quoc-Thoai-*.pdf résumé downloads (site links the Senior Frontend one)
+public/Tran-Quoc-Thoai-*.pdf résumé downloads (site links the Fullstack one)
 ```
 
 ## Connecting the CMS
@@ -118,14 +118,14 @@ dependencies — the site keeps reading content through `next-sanity` alone.
 
 Two print-first sources (A4, selectable text, ATS-parseable), each rendering to a PDF in `public/`:
 
-- `resume/resume-senior-frontend.html` → `Tran-Quoc-Thoai-Senior-Frontend-Engineer.pdf` (the one the site
-  links; frontend-focused, keeps the fullstack background)
-- `resume/resume.html` → `Tran-Quoc-Thoai-Fullstack-Engineer.pdf` (general fullstack version)
+- `resume/resume.html` → `Tran-Quoc-Thoai-Fullstack-Engineer.pdf` (the main résumé, the one the site links)
+- `resume/resume-senior-frontend.html` → `Tran-Quoc-Thoai-Senior-Frontend-Engineer.pdf` (frontend-focused
+  variant, keeps the fullstack background)
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
-  --print-to-pdf="$PWD/public/Tran-Quoc-Thoai-Senior-Frontend-Engineer.pdf" \
-  "file://$PWD/resume/resume-senior-frontend.html"
+  --print-to-pdf="$PWD/public/Tran-Quoc-Thoai-Fullstack-Engineer.pdf" \
+  "file://$PWD/resume/resume.html"
 ```
 
 Keep `lib/fallback-content.ts` (role, intro, SEO, project and experience copy) in step with the résumé.

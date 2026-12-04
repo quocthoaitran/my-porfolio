@@ -24,7 +24,7 @@ export const fallbackSettings: SiteSettings = {
   phoneHref: 'tel:+84327005115',
   github: 'https://github.com/quocthoaitran',
   linkedin: 'https://www.linkedin.com/in/quocthoaitran',
-  resumeUrl: '/Tran-Quoc-Thoai-Senior-Frontend-Engineer.pdf',
+  resumeUrl: '/Tran-Quoc-Thoai-Fullstack-Engineer.pdf',
   portraitUrl: '/josh.jpeg',
   availability: 'Open to senior frontend & fullstack roles',
   headlineLead: 'I build',
@@ -143,7 +143,7 @@ export const fallbackProjects: Project[] = [
   {
     _id: 'proj-2',
     title: 'Sell it today',
-    meta: 'Digital Unicorn · 05/2026 – 09/2026 · Team of 20',
+    meta: 'Digital Unicorn · 05/2026 – 10/2026 · Team of 20',
     description:
       'One system to sell, get paid and run a business: CRM with pages and funnels, payments, invoicing and accounts, plus automations and AI on top. The wider platform also covers marketing campaigns, LMS, booking and calendar management, an affiliate program, subscriptions, workspace and user management, feedback, RSVP and settings. Google and Microsoft SSO, multi-language, light and dark themes, GDPR-compliant and hosted in Europe. I designed and implemented features across the Next.js frontend and the Nest.js microservice backend, split Server and Client Components so only interactive parts ship JavaScript, and reviewed teammates’ pull requests for logic, conventions, re-renders and regression risk on shared code.',
     tech: ['Next.js', 'Nest.js microservices', 'GrapesJS', 'Stripe.js', 'Kafka', 'Redis'],
